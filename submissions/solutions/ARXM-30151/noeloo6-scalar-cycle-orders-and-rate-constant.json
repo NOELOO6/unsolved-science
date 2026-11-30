@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30151",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an exact rational heavy-ball cycle and order checker"
+  ],
+  "summary": "For scalar heavy-ball tuning, lower the published asymptotic upper bound on the best rate coefficient from 50/3 to 16, attaining the previously proved limit of the single-jump-cycle and slow-quadratic method. Give an explicit finite-condition bound. Disprove the source’s conjecture that one sorting permutation detects all scalar cycles of a fixed period. A rational five-cycle works where all orders with adjacent bottom ranks are impossible. Prove a logarithmic lower bound on the number of necessary orders at every fixed condition number, and an Euler-totient lower bound near condition number one. The exact optimal scalar rate coefficient remains open.",
+  "date": "2026-11-30",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-scalar-cycle-orders-and-rate-constant/README.md",
+  "proof_file": "artifacts/noeloo6-scalar-cycle-orders-and-rate-constant/ScalarCycleOrders.lean",
+  "references": [
+    "https://arxiv.org/abs/2502.19916",
+    "https://arxiv.org/abs/2611.12310",
+    "https://arxiv.org/abs/2610.25104",
+    "https://arxiv.org/abs/2610.09912",
+    "https://odi.inf.ethz.ch/blog/heavy-ball-one-dimension/",
+    "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXM-30151/unbowedgod-heavy-ball-riddle1-lean4.json",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30151/scalar-cycle-orders",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46537268041"
+  ],
+  "supersedes": "ARXM-30151/unbowedgod-heavy-ball-riddle1-lean4"
+}
