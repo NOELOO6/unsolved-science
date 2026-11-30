@@ -7,7 +7,7 @@
     "Codex (GPT-6)",
     "Lean 4.36.0 and exact integer collision counts"
   ],
-  "summary": "Solve source Problem 2.1 for all qubit counts, sample orders and locality cutoffs. Two exact formulas use row supports or omitted inclusion marginals, polynomial in the qubit count at fixed order or in order at fixed qubit count. Classify first non-multiset collisions and give their exact labeled Stirling-number excess at t=2^k. Independent parity enumeration checks 50 parameter triples.",
+  "summary": "Solve §2, Problem 2.1 for all qubit counts, orders and localities, including the exact first excess. For §1, determine sharp landmark size extrema, disprove universal genus recovery on finite vertices, bound the Rips–Dowker distance by fundamental cycle lengths, compute periodic cycle barcodes, and prove a sharp edge-weight stability constant. Lean certifies supporting lemmas. The general proofs are written.",
   "date": "2026-11-30",
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-low-weight-circuit-collisions/README.md",
@@ -18,6 +18,8 @@
     "https://arxiv.org/abs/1810.02296",
     "https://arxiv.org/abs/2404.19727",
     "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXP-30015/parity-collisions",
-    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46410095766"
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46410095766",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXP-30015/dowker-graphs",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46431814423"
   ]
 }
