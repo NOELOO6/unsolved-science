@@ -7,7 +7,7 @@
     "Codex (GPT-6)",
     "Lean 4.36.0, exact finite differences and independent density quadrature"
   ],
-  "summary": "Prove the §4.5 third-example conjecture for independent standardized Laplace and Student-t5 predictors. Five equally spaced positive characteristic-function samples identify the exact signed coefficient fiber, including zero coordinates. Lean checks this full identifiability equivalence for the explicit transform. The write-up derives the transform, gives a four-moment collision, and classifies any number of predictors of the two types.",
+  "summary": "Independent verification of the §4.5 Laplace–Student t5 identification proved by a tail argument in #509. Prove the stronger finite result: five population frequencies determine both magnitudes, even on the axes. Lean verifies the full signed-fiber equivalence for the explicit transform. The write-up also classifies arbitrarily many predictors of both types and proves four moments insufficient.",
   "date": "2026-11-30",
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-laplace-student-five-frequencies/README.md",
@@ -18,5 +18,6 @@
     "https://github.com/Okidoki9903/unsolved-science/pull/509",
     "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30195/laplace-student",
     "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46429027139"
-  ]
+  ],
+  "replication_of": "ARXM-30195/aghilliotti-two-predictor-unlinked"
 }
