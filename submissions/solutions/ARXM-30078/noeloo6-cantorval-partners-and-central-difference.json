@@ -7,7 +7,7 @@
     "Codex (GPT-6)",
     "Lean 4.36.0 and exact rational digit certificates"
   ],
-  "summary": "Resolve both parts of Problems 11 and 12: every infinite achievement set has a Cantorval interval partner, while explicit Cantor and Cantorval examples give multi-interval sums with every positive-Hausdorff-dimensional achievable partner. Disprove the central-interior implication in Problem 14 by two base-nine terms, an explicit interior interval and infinitely many gaps approaching zero. Also give an elementary thinning counterexample for Problem 5 and sharpness for Problem 13.",
+  "summary": "Extend the catalog coverage from three to eight numbered survey questions. Preserve Brean0’s credited results on 9, 24 and 32. Add proofs for both summand types in 11 and 12, the central-interior counterexample in 14, the nongeometric thinning counterexample in 5 and sharpness in 13.",
   "date": "2026-11-30",
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-cantorval-partners-and-central-difference/README.md",
@@ -20,5 +20,6 @@
     "https://github.com/Okidoki9903/unsolved-science/pull/411",
     "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30078/sums-and-differences",
     "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46450898732"
-  ]
+  ],
+  "supersedes": "ARXM-30078/brean0-disproofs-p9-p24-p32-achievement-sets"
 }
