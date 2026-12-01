@@ -29,3 +29,14 @@ For finite closed intervals the hitting number equals the maximum number of pair
 ## Verification and scope
 
 `IntervalBramble.lean` proves the existence of the separating intervals for every real positive radius and every finite order, gives the transversal, and proves the matching lower bound against every list of real hitting points. `check.py` independently computes transversal sizes on rational interval families and compares the finite-scale formula with exact grid optima. The transfer to metric graphs, the infinite-cardinal refinements and the finite-scale formula are proved above. Catalogue submissions [#949](https://github.com/Okidoki9903/unsolved-science/pull/949) and [#1451](https://github.com/Okidoki9903/unsolved-science/pull/1451) address packing, covering and colouring in other sections of the same survey.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30147` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `IntervalBramble.lean` covering `Hits`, `separated_order`, `arbitrary_order` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `IntervalBramble.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30147` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30147/artifacts/noeloo6-continuous-bramble-recognition/IntervalBramble.lean
+(cd submissions/solutions/ARXC-30147/artifacts/noeloo6-continuous-bramble-recognition && python3 check.py)
+```
