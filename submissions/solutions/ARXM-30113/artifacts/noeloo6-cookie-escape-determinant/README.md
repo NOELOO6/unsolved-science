@@ -34,3 +34,14 @@ After the initial right step, the walk reaches level $n$ before returning to zer
 For example, the determinant gives nonreturn about $0.88119$ and speed about $0.87756$ for the three-cookie stack $(0.94,0.97,0.92)$. For $(0.90,0.80,0.95,0.85)$ it gives about $0.78797$ and $0.75736$, respectively. These are numerical evaluations. The checker compares two truncations, recovers the classical two-cookie benchmark, and independently computes stationary quantities for backward chains capped at 15 and 30.
 
 [The speed and stationary tail](SPEED.md) · [Formal identities](BranchingIdentities.lean) · [Finite checker and numerical examples](check.py)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30113` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `BranchingIdentities.lean` covering `iterate_step`, `summed_geometric_coordinate`, `finite_green`, `boundary_maximum`, `two_cookie_normalization` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `BranchingIdentities.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30113` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30113/artifacts/noeloo6-cookie-escape-determinant/BranchingIdentities.lean
+(cd submissions/solutions/ARXM-30113/artifacts/noeloo6-cookie-escape-determinant && python3 check.py)
+```

@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-cookie-escape-determinant/README.md",
   "proof_file": "artifacts/noeloo6-cookie-escape-determinant/BranchingIdentities.lean",
+  "paper": "artifacts/noeloo6-cookie-escape-determinant/README.md",
   "references": [
     "https://arxiv.org/abs/1204.1895",
     "https://arxiv.org/abs/math/0403060",
