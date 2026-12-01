@@ -31,3 +31,14 @@ For $d=4$, four times at the same value have $(q,a)=(4,3)$ and $5-6<0$. Therefor
 [CRITICAL-HITS.md](CRITICAL-HITS.md) proves the opposite finiteness results using a common second-moment argument. A new time block intersects a compact set of possible slice coordinates in another positive-dimensional compact set with probability bounded below in terms of its energy. Conditioning at block endpoints allows retries. Nested nonempty compact sets give one slice with a hit in every successful block. Translating deterministic Cantor sets then gives dimension one for these exceptional slice coordinates.
 
 The formal certificate checks the covariance determinant estimate for two white-noise rectangles and the parameter-count conclusions. The exact checker verifies the covariance lower bound and ranks of the coincidence patterns on rational grids. These finite checks support the estimates; the probability-one statements and the nested construction are proved in the two manuscripts.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30147` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `RectangleCovariance.lean` covering `rectangle_det`, `rectangle_lower`, `symmetric_strips`, `independent_pair_budget`, `subcritical_patterns` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `RectangleCovariance.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30147` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30147/artifacts/noeloo6-brownian-sheet-slice-multiplicity/RectangleCovariance.lean
+(cd submissions/solutions/ARXM-30147/artifacts/noeloo6-brownian-sheet-slice-multiplicity && python3 check.py)
+```

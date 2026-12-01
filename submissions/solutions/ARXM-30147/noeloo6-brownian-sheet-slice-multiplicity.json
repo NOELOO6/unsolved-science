@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-brownian-sheet-slice-multiplicity/README.md",
   "proof_file": "artifacts/noeloo6-brownian-sheet-slice-multiplicity/RectangleCovariance.lean",
+  "paper": "artifacts/noeloo6-brownian-sheet-slice-multiplicity/README.md",
   "references": [
     "https://arxiv.org/abs/math/0510518",
     "https://arxiv.org/abs/1303.0403",
