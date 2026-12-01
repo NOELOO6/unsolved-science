@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "problem_id": "FORM-21939",
-  "contribution_type": "solution",
+  "contribution_type": "reduction",
   "github_handle": "NOELOO6",
   "models_or_engines": [
     "Codex (GPT-6)",
@@ -19,5 +19,9 @@
     "https://www.mpi-sws.org/tr/2018-009.pdf",
     "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21939/fair-bus-blocking",
     "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46636105263"
-  ]
+  ],
+  "reduction": {
+    "target": "Finite timed-automaton reachability for exact all-arrivals schedulability and difference-constraint matching for joint waiting on a trace",
+    "argument": "Encode each phase, release clock, deadline and queue in a finite timed automaton. The first deadline miss is reachable exactly when unsafe. On any feasible discrete event word, flow duality turns the sum of two waits into a two-by-two shortest-path assignment, with strict attainability tested separately."
+  }
 }
