@@ -53,3 +53,14 @@ Both coefficients lie in $[1,3]$, so restriction to each line gives global stron
 ## Verification
 
 Directional.lean checks the chord support identities, positive gap, the uniform-versus-Lipschitz separation arithmetic, and the midpoint inequality. The standard-library checker uses rational arithmetic to enumerate finite chord envelopes and certify all active points for a finite set of knots. The infinite-dimensional limit, residual-set and Hessian arguments are the proofs above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-20629` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Directional.lean` covering `chord`, `vertexGap`, `strictGap`, `midpointMajorant`, `InLower`, `excluded`, and 1 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `Directional.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-20629` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-20629/artifacts/noeloo6-directional-subgradients/Directional.lean
+(cd submissions/solutions/FORM-20629/artifacts/noeloo6-directional-subgradients && python3 check.py)
+```

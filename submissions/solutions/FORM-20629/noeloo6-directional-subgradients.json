@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-directional-subgradients/README.md",
   "proof_file": "artifacts/noeloo6-directional-subgradients/Directional.lean",
+  "paper": "artifacts/noeloo6-directional-subgradients/README.md",
   "references": [
     "https://doi.org/10.1007/s10957-018-1323-4",
     "https://doi.org/10.1007/s10957-018-1276-7",
