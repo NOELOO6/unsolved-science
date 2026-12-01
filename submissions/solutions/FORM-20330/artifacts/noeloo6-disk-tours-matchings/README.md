@@ -63,3 +63,14 @@ For $r\ge1$ it is at most $A(9-r^2)\le8A$ by contraction from the radius-$a$ cir
 ## Verification
 
 DiskEnergy.lean proves the rational disk counterexample, the universal triangle energy identity and bound, the orthocenter matching and tie identities, and the algebra giving both ellipse regimes. The exact Python check exhausts small point sets, all four-point matchings and capped Hamiltonian tours using integer coordinates. The convex-polygon, compactness and sharpness arguments are in the manuscript above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-20330` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `DiskEnergy.lean` covering `sq`, `distSq`, `triangle`, `counterexample`, `triangleIdentity`, `triangleBound`, and 4 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `DiskEnergy.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-20330` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-20330/artifacts/noeloo6-disk-tours-matchings/DiskEnergy.lean
+(cd submissions/solutions/FORM-20330/artifacts/noeloo6-disk-tours-matchings && python3 check.py)
+```

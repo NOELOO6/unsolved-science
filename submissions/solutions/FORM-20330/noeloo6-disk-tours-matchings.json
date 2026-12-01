@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-disk-tours-matchings/README.md",
   "proof_file": "artifacts/noeloo6-disk-tours-matchings/DiskEnergy.lean",
+  "paper": "artifacts/noeloo6-disk-tours-matchings/README.md",
   "references": [
     "https://doi.org/10.18255/1818-1015-2012-5-5-17",
     "https://pub.ista.ac.at/~edels/Papers/2012-07-CurrentOpenProblems.pdf",
