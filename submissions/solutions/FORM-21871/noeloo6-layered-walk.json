@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-layered-walk/README.md",
   "proof_file": "artifacts/noeloo6-layered-walk/LayerEnergy.lean",
+  "paper": "artifacts/noeloo6-layered-walk/README.md",
   "references": [
     "https://doi.org/10.3390/e26121082",
     "https://arxiv.org/abs/1501.02966",

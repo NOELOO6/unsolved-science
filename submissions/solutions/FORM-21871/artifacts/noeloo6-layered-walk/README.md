@@ -92,3 +92,14 @@ The Lean certificate proves the finite path voltage inequality, the weighted thr
 - [Brémont, recurrence criteria for stratified walks under uniform transition hypotheses](https://perso.math.u-pem.fr/bremont.julien/julien_fichiers/Fichiers/stratif.pdf)
 - [Tourigny, continued fractions for discrete strings](https://arxiv.org/abs/1101.2989)
 - [Catalog audit identifying the unspecified collection of targets](https://github.com/Okidoki9903/unsolved-science/pull/1998)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-21871` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `LayerEnergy.lean` covering `path_drop`, `threshold_lower`, `series_square`, `local_shunt` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `LayerEnergy.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-21871` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21871/artifacts/noeloo6-layered-walk/LayerEnergy.lean
+(cd submissions/solutions/FORM-21871/artifacts/noeloo6-layered-walk && python3 check.py)
+```
