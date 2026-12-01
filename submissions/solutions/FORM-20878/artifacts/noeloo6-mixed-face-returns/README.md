@@ -55,3 +55,14 @@ On each interval exact signs exclude \(-1\le t/r\le3\). When \(s>0\) the obstruc
 ## Verification
 
 FaceReturn.lean proves the six-step scalar identity for arbitrary real \(x\) and arbitrary vectors, positivity of its scale on the admissible interval, and the explicit \(1/4\) counterexample. Run the independent classification with Python 3 and verify.py. It uses exact rational arithmetic and no third-party packages. The geometric interpretation, inverse construction and periodic-matrix criterion are proved above. Every sequence in the proof uses the source's labeled face children.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-20878` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `FaceReturn.lean` covering `scale`, `faceA`, `faceB`, `d`, `e`, `triple`, and 8 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `FaceReturn.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-20878` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-20878/artifacts/noeloo6-mixed-face-returns/FaceReturn.lean
+(cd submissions/solutions/FORM-20878/artifacts/noeloo6-mixed-face-returns && python3 verify.py)
+```

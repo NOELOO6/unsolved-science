@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-mixed-face-returns/README.md",
   "proof_file": "artifacts/noeloo6-mixed-face-returns/FaceReturn.lean",
+  "paper": "artifacts/noeloo6-mixed-face-returns/README.md",
   "references": [
     "https://doi.org/10.5281/zenodo.22914967",
     "https://github.com/Okidoki9903/unsolved-science/pull/622",
