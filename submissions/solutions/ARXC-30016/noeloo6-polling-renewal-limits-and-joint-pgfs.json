@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-polling-renewal-limits-and-joint-pgfs/README.md",
   "proof_file": "artifacts/noeloo6-polling-renewal-limits-and-joint-pgfs/Polling.lean",
+  "paper": "artifacts/noeloo6-polling-renewal-limits-and-joint-pgfs/README.md",
   "references": [
     "https://arxiv.org/abs/1408.0142",
     "https://doi.org/10.1239/jap/1032374244",

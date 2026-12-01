@@ -67,3 +67,15 @@ There is a sharp reason for the additional moment condition. In two exhaustive q
 **Reproduction and scope.** Run `python pgf.py` and `python fluid.py`. The latter independently reconstructs the fixed point and checks every column of the contraction for 64 discipline mixtures, and follows exact integer-time deterministic renewal systems at three scales. For the source's symmetric three-queue exhaustive experiment the predicted scaled polling count is 3 and the scaled delay is uniform from 0 to 3. `Polling.lean` verifies the scalar contraction and perturbation inequalities, the drift cancellation, the waiting-time endpoints, and the normalization of certified intervals. The probability and Palm arguments are the written proofs above.
 
 The large-switchover results of van der Mei, Olsen and Winands are important predecessors. Hu, Dong and Perry also derive a globally attracting cycle and establish stationary fluid convergence for a controlled binomial-exhaustive Poisson model. The renewal argument here uses the deterministic gap between polls to transfer an ordinary-time input law to gate Palm. Our FCFS theorem covers all fixed finite generation counts and exhaustive service. Random visit disciplines beyond this class, dynamic visit order, and heavy-traffic scaling require separate hypotheses. The exact occupation formula in §1 uses standard regeneration in addition to the model-specific composition, drift and error certificate. [Van der Mei](https://doi.org/10.1239/jap/1032374244) · [Olsen](https://www.cambridge.org/core/journals/probability-in-the-engineering-and-informational-sciences/article/abs/limit-theorems-for-polling-models-with-increasing-setups/4D279BD9990869B50CDF321F16B7283E) · [Winands](https://www.sciencedirect.com/science/article/abs/pii/S0167637706001192) · [Hu, Dong and Perry](https://arxiv.org/abs/2005.08840) · [Visit-transform relations for other disciplines](https://doi.org/10.1007/s11134-019-09639-6)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30016` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Polling.lean` covering `cycle_contraction`, `stationary_error`, `limited_drift`, `waiting_endpoints`, `normalized_interval` (no `sorry`, no custom axioms). Exact companion verification script(s): `fluid.py`, `pgf.py`.
+- **Limitations and scope:** The Lean 4 artifact `Polling.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30016` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30016/artifacts/noeloo6-polling-renewal-limits-and-joint-pgfs/Polling.lean
+(cd submissions/solutions/ARXC-30016/artifacts/noeloo6-polling-renewal-limits-and-joint-pgfs && python3 fluid.py)
+(cd submissions/solutions/ARXC-30016/artifacts/noeloo6-polling-renewal-limits-and-joint-pgfs && python3 pgf.py)
+```
