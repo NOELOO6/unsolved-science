@@ -52,3 +52,14 @@ For feature vectors $e_1,e_2,3(e_1+e_2)/5$, norm budget 1, and underlying coeffi
 Classical KL-UCB already supplies the unstructured baseline for finite domains. OSSB and DUSA develop general information lower bounds and structured optimal policies. Gupta et al. study bounded pulls based on competition between arms. The result here provides a directly computable RKHS phase boundary, controls tangential alternatives through a vanishing margin, and gives a kernel-dependent KL coefficient via per-arm convex optimizations. Generalized kernelized bandits with a Bernoulli *canonical parameter* in the RKHS use a different model from the success probability in Assumption 2.1. [OSSB](https://arxiv.org/abs/1711.00400) · [DUSA](https://arxiv.org/abs/2007.07302) · [Gupta et al.](https://users.ece.cmu.edu/~oyagan/Conferences/gupta2018structured.pdf) · [Metelli, Drago and Mussi](https://marcomussi.github.io/papers/gkb2025/paper.pdf).
 
 `KernelSlice.lean` verifies the Schur-complement identity, the strict-alternative criterion on a clipped interval, the tangency example and the product likelihood inequality underlying the pooled volume bound. `check.py` checks 2,340 Gram completions (including singular cases), 101 values of the three-arm challenger, 333 exact simplex integrals and 1,890 binomial likelihood identities. The probabilistic and asymptotic arguments are in the manuscripts.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30155` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `KernelSlice.lean` covering `schur_completion`, `strict_alternative`, `example_challenger`, `tangent_budget`, `likelihood_nonneg`, `homothetic_likelihood` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `KernelSlice.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30155` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30155/artifacts/noeloo6-anchored-bernoulli-kernel-bandits/KernelSlice.lean
+(cd submissions/solutions/ARXC-30155/artifacts/noeloo6-anchored-bernoulli-kernel-bandits && python3 check.py)
+```
