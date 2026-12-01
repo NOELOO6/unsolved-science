@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-separator-composition/README.md",
   "proof_file": "artifacts/noeloo6-separator-composition/SeparatorKernel.lean",
+  "paper": "artifacts/noeloo6-separator-composition/README.md",
   "references": [
     "https://isipta13.sipta.org/proceedings/papers/s015.pdf",
     "https://library.utia.cas.cz/separaty/2016/MTR/kratochvil-0464524.pdf",

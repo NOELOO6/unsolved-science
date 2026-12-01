@@ -53,3 +53,14 @@ This is a sufficient convergence class for Problem 3. It does not characterize c
 SeparatorKernel.lean proves the finite difference inversion by a binary include/exclude enumeration and the focal-tail product identity. The independent Python checker compares 100 rational inputs against direct Möbius inversion on the full eight-state joint frame, including 56 improper signed results. It also compares properness for deterministic cylinders, equality for all such cylinders and overlap compatibility on 575 different right laws.
 
 [Jiroušek and Kratochvíl, 2013, Questions 1–3](https://isipta13.sipta.org/proceedings/papers/s015.pdf) · [2016 follow-up on modified fitting operators](https://library.utia.cas.cz/separaty/2016/MTR/kratochvil-0464524.pdf) · [2022 sufficient equality conditions](https://library.utia.cas.cz/separaty/2022/MTR/kratochvil-0558137.pdf) · [2023 graphical compositional models and proper-by-definition convention](https://proceedings.mlr.press/v215/jirousek23a.html).
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-21190` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `SeparatorKernel.lean` covering `diff`, `zetaLeaves`, `inversion`, `factorTails` (no `sorry`, no custom axioms). Exact companion verification script(s): `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `SeparatorKernel.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-21190` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21190/artifacts/noeloo6-separator-composition/SeparatorKernel.lean
+(cd submissions/solutions/FORM-21190/artifacts/noeloo6-separator-composition && python3 verify.py)
+```
