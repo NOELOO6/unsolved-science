@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-two-arm-oracle-rigidity/README.md",
   "proof_file": "artifacts/noeloo6-two-arm-oracle-rigidity/AllocationRigidity.lean",
+  "paper": "artifacts/noeloo6-two-arm-oracle-rigidity/README.md",
   "references": [
     "https://arxiv.org/abs/2303.00950",
     "https://arxiv.org/abs/2308.12000",

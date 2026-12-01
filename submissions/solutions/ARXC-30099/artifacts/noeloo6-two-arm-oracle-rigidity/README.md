@@ -53,3 +53,14 @@ In natural parameters $G_w=wA(\theta_1)+(1-w)A(\theta_2)-A(w\theta_1+(1-w)\theta
 For identical families (2) also gives a short exact oracle criterion: if $G_*$ is attained everywhere, $w=1/2$ must maximize $G_w$ everywhere. Differentiating at $1/2$ shows that the secant slope of $A$ equals its midpoint derivative on every interval. Taylor expansion on a symmetric interval forces $A'''=0$. A quadratic log partition gives Gaussian laws by their moment generating functions. The general proof for heterogeneous arms, including the strict minimax gap, is in [RIGIDITY.md](RIGIDITY.md).
 
 The [Lean certificate](AllocationRigidity.lean) checks the square completions, robust half-interval and cumulant cancellation. The [finite checker](check.py) verifies the allocation calculations exactly on rational inputs and independently minimizes the exceptional gamma costs numerically. The adaptive change-of-measure argument and analytic classification are proved in the two manuscripts.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30099` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `AllocationRigidity.lean` covering `allocation_defect`, `local_quadratic`, `half_interval`, `moment_rigidity`, `common_variance_midpoint_defect` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `AllocationRigidity.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30099` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30099/artifacts/noeloo6-two-arm-oracle-rigidity/AllocationRigidity.lean
+(cd submissions/solutions/ARXC-30099/artifacts/noeloo6-two-arm-oracle-rigidity && python3 check.py)
+```
