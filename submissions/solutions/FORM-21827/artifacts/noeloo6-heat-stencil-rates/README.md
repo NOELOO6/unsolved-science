@@ -174,3 +174,14 @@ term address the empirical questions for these two operators.
 [Prudnikov](https://arxiv.org/abs/2012.09615) ·
 [Galkin and Remizov](https://arxiv.org/abs/2104.01249) ·
 [Lattice expansions in binomial approximation](https://www.mdpi.com/2227-9091/4/2/15)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-21827` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `StencilCoefficients.lean` covering `logCoefficients`, `stencil`, `first_stencil`, `second_stencil`, `unique_second_order`, `iterate_mode`, and 1 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `StencilCoefficients.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-21827` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21827/artifacts/noeloo6-heat-stencil-rates/StencilCoefficients.lean
+(cd submissions/solutions/FORM-21827/artifacts/noeloo6-heat-stencil-rates && python3 check.py)
+```

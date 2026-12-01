@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-heat-stencil-rates/README.md",
   "proof_file": "artifacts/noeloo6-heat-stencil-rates/StencilCoefficients.lean",
+  "paper": "artifacts/noeloo6-heat-stencil-rates/README.md",
   "references": [
     "https://arxiv.org/abs/2301.05284v5",
     "https://arxiv.org/abs/2012.09615",
