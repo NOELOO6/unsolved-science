@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "problem_id": "ARXM-30037",
-  "contribution_type": "solution",
+  "contribution_type": "reduction",
   "github_handle": "NOELOO6",
   "models_or_engines": [
     "Codex (GPT-6)",
@@ -16,6 +16,11 @@
     "https://arxiv.org/pdf/1806.01163",
     "https://doi.org/10.1007/s10957-018-1399-x",
     "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30037/common-projection",
-    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46357813707"
-  ]
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46357813707",
+    "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXM-30037/aghilliotti-ffs3-indecomposable.json"
+  ],
+  "reduction": {
+    "target": "maximizing one quadratic functional on the compact Cartesian product",
+    "argument": "At a global maximizer, each one-coordinate replacement bounds a linear exposure gap below by a uniform positive quadratic. The common vector obtained from the maximizing tuple gives the required simultaneous strongly exposing projections."
+  }
 }
