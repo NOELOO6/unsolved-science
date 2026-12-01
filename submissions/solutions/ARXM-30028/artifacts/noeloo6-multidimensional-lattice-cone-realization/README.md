@@ -33,3 +33,14 @@ for $x=i$ and for all these $k$. These equations determine at most one linear ma
 Finally compute the convex hull of the placed points, require distinct vertices and compare its labeled face lattice with the prescribed one. This is a finite rational test. For instance enumerate supporting hyperplanes spanned by $d$ affinely independent vertices, take their sets of equality vertices, and recover all faces by intersections. It prevents accepting a folded assembly. Necessity follows by transporting any genuine realization along the traversal. Sufficiency follows because a passing hull exhibits precisely the input polytope, and its rays in each chart have just been checked. The proof gives the same uniqueness and integer-dilation statement as for the simplex.
 
 The planar classification of polygons using angle and chord-curvature sequences is due to Dolan and Karpenkov. We use its planar sine law and credit the catalogue’s earlier cosine and polygon-closure contributions. The higher-dimensional tests above concern vertex cone realization. The exact finite checker implements the simplex test, the triangular-face reconstruction, and independent small abelian-group and residue enumerations. Lean checks the determinant, triangle-ratio, scalar-uniqueness and congruence identities used in the proofs. [Dolan and Karpenkov](https://arxiv.org/abs/2310.01091) · [Earlier cosine solution](https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXM-30028/unbowedgod-integer-cosine-rule.json) · [Earlier polygon reduction](https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXM-30028/k-sandhu-integer-trigonometry-ikea-reduction.json) · [Exact verifier](check.py) · [Lean certificates](LatticeGluing.lean)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30028` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `LatticeGluing.lean` covering `det2`, `rebase_minor`, `scaled_minor`, `triangle_ratios`, `composed_relation`, `propagate_lengths`, and 3 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `LatticeGluing.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30028` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30028/artifacts/noeloo6-multidimensional-lattice-cone-realization/LatticeGluing.lean
+(cd submissions/solutions/ARXM-30028/artifacts/noeloo6-multidimensional-lattice-cone-realization && python3 check.py)
+```
