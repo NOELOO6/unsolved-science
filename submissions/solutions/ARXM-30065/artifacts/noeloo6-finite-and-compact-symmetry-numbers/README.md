@@ -96,3 +96,14 @@ Jakeybakeypants proved ms(T,2)=1/6 for a regular solid tetrahedron. Its 24 equal
 Run `python3 check.py` for the exact character, group, probability-budget and tetrahedral checks. The Lean file verifies the noncommutative midpoint and involution identities and the scalar estimates used in the spectral, Chernoff and rounding arguments. It covers these lemmas only. The harmonic decomposition, probability estimates, measures and rounding proof are given in Sections 3–5.
 
 The source questions are in [Banakh and Protasov (2009)](https://arxiv.org/abs/0901.3356v2) and their later formulations in [Banakh (2011)](https://arxiv.org/abs/1111.1015). The earlier interval calculations in [submission #1831](https://github.com/Okidoki9903/unsolved-science/pull/1831) address Question 8.2.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30065` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `SymmetryNumbers.lean` covering `centered_square`, `reflection_involutive`, `two_color_bound`, `rounding_gap`, `half_turn_factor`, `exponential_rate` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `SymmetryNumbers.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30065` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30065/artifacts/noeloo6-finite-and-compact-symmetry-numbers/SymmetryNumbers.lean
+(cd submissions/solutions/ARXM-30065/artifacts/noeloo6-finite-and-compact-symmetry-numbers && python3 check.py)
+```
