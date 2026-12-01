@@ -56,3 +56,15 @@ For nilpotent targets the algorithm can restrict to trivial one-dimensional modu
 Run `python3 check.py` for standard-library examples or `python3 check.py --gap` to derive their simple modules from scratch with GAP. The generic entry point `reconstruct(n, observations)` takes triples of integer row, column and output labels from $0$ to $n-1$, with the alphabets independent. It returns a quotient table, one label map per role and the successive quotient sizes. It uses GAP by default. The five solvable examples recover all 221 withheld products, including the final noncentral $\mathbb F_2^2$ layer of $S_4$. For $A_5$ the decoder returns the one-element maximal solvable quotient from 720 sampled cells. The tests use fixed finite samples and compare every predicted product with its independently constructed table.
 
 Lean checks the normalized homomorphism identity, single-coordinate cancellation, associativity of the extension product, and the inequality for sampling exactly one corrected coordinate. The written proof supplies the simultaneous probability bound and the group-theoretic termination argument. [Lean certificates](QuotientRecovery.lean) · [Decoder and examples](check.py) · [GAP interface](gap_modules.py) · [Module extraction](modules.g)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXP-30061` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `QuotientRecovery.lean` covering `normalized_maps`, `single_row_error`, `single_column_error`, `prodLaw`, `cocycle_associativity`, `one_hit_count`, and 1 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`, `gap_modules.py`.
+- **Limitations and scope:** The Lean 4 artifact `QuotientRecovery.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXP-30061` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXP-30061/artifacts/noeloo6-solvable-group-decoder/QuotientRecovery.lean
+(cd submissions/solutions/ARXP-30061/artifacts/noeloo6-solvable-group-decoder && python3 check.py)
+(cd submissions/solutions/ARXP-30061/artifacts/noeloo6-solvable-group-decoder && python3 gap_modules.py)
+```
