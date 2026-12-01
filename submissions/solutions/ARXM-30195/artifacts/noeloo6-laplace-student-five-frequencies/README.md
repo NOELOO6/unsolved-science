@@ -37,3 +37,14 @@ Every nonconstant denominator factor has a purely imaginary pair of roots $\pm i
 ## Reproduction
 
 Run `python3 check.py` with the Python standard library. The script verifies the fifth-order cusp and the four-moment ambiguity with exact fractions, checks 243 finite-difference cases, and compares 196 exact exponential-polynomial signatures. An independent density quadrature reproduces 20 Student characteristic-function values. The finite-difference tests include disappearing coefficients, repeated scales and scales close enough to make the strict difference small.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30195` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Identification.lean` covering `quad`, `five_frequencies`, `signed_fiber` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `Identification.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30195` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30195/artifacts/noeloo6-laplace-student-five-frequencies/Identification.lean
+(cd submissions/solutions/ARXM-30195/artifacts/noeloo6-laplace-student-five-frequencies && python3 check.py)
+```
