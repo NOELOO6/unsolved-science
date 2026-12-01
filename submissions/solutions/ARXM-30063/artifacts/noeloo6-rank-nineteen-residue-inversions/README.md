@@ -53,3 +53,15 @@ For example, the $B_2$ positive roots include $\alpha+\beta$ and $\alpha+2\beta$
 Run `python3 count.py` for the lightweight checks or `python3 count.py --large --output odd-length.json` for the full tables. `Residues.lean` proves the maximal-entry insertion step, the central coefficient identity and the decisive central inequality. Run `python3 parabolic.py` to check the entire parabolic polynomial on every permutation through six letters by independent block sorting. The cyclic enumeration, gamma argument and parabolic-support proof are written above.
 
 [Hosted Lean compilation and axiom audit](https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46433087924)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30063` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Residues.lean` covering `edge`, `fromEntry`, `statistic`, `otherColours`, `from_insert`, `top_contribution`, and 3 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `count.py`, `parabolic.py`.
+- **Limitations and scope:** The Lean 4 artifact `Residues.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30063` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30063/artifacts/noeloo6-rank-nineteen-residue-inversions/Residues.lean
+(cd submissions/solutions/ARXM-30063/artifacts/noeloo6-rank-nineteen-residue-inversions && python3 count.py)
+(cd submissions/solutions/ARXM-30063/artifacts/noeloo6-rank-nineteen-residue-inversions && python3 parabolic.py)
+```
