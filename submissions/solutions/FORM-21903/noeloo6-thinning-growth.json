@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-thinning-growth/README.md",
   "proof_file": "artifacts/noeloo6-thinning-growth/ThinningGrowth.lean",
+  "paper": "artifacts/noeloo6-thinning-growth/README.md",
   "references": [
     "https://doi.org/10.5281/zenodo.23246320",
     "https://arxiv.org/abs/gr-qc/9904062",

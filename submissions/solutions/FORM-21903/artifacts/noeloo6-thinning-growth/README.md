@@ -57,3 +57,14 @@ Even at a threshold the mean is of order v^α, since B_N≤N/(v+1). This proves 
 [PF-0 version 0.4, §§2 and 5](https://doi.org/10.5281/zenodo.23246320) · [Rideout and Sorkin's classical dynamics](https://arxiv.org/abs/gr-qc/9904062) · [Exchangeable posets and their limits](https://arxiv.org/abs/0902.0306) · [Exchangeable partitions and paintboxes](https://www.cambridge.org/core/books/abs/probability-and-mathematical-genetics/characterizations-of-exchangeable-partitions-and-random-discrete-distributions-by-deletion-properties/AE49563D5ECFB9F0A6287D513281FB78) · [Infinite occupancy asymptotics](https://arxiv.org/abs/math/0701718).
 
 Lean verifies the adjacent-row cancellation and rigidity, transitivity of the marked relation and the exact pathwise restriction identity. The probabilistic bulk formula is proved above. An independent checker compares 36,450 induced orders, every positive-past bin of a six-birth rational example, and the exact unequal-history probabilities.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-21903` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `ThinningGrowth.lean` covering `swapRatio`, `fixedRows`, `compatible`, `compatibleTrans`, `precedes`, `transitiveBirths`, and 1 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `ThinningGrowth.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-21903` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21903/artifacts/noeloo6-thinning-growth/ThinningGrowth.lean
+(cd submissions/solutions/FORM-21903/artifacts/noeloo6-thinning-growth && python3 verify.py)
+```
