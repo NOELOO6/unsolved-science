@@ -51,3 +51,16 @@ If N=o(n²), choose √N ≪ t ≪ n. The arrays then share (1−o(1)) of the en
 ## Verification
 
 Run `python3 recognize.py`, `python3 fold.py`, and `python3 eliminate.py` with standard Python. Recognition is compared with independent field arithmetic on every permutation at q=4,8 and all generated arrays at q=16,32. The padding checker compares every candidate height with direct integer ruler differences for all small-family arrays and 312 small Golomb rectangles. The elimination proof is exact over the integers and prime fields. `Costas.lean` checks the displacement–Sidon equivalence, adjacent-lag and boundary arithmetic, and weighted inclusion–exclusion. The published counting theorem, field recognition proof, and energy estimate are justified in the text.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30006` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Costas.lean` covering `DistinctDifferences`, `Sidon`, `displacement_sidon`, `adjacent_lags`, `edge_offsets`, `common_weight` (no `sorry`, no custom axioms). Exact companion verification script(s): `eliminate.py`, `fold.py`, `recognize.py`.
+- **Limitations and scope:** The Lean 4 artifact `Costas.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30006` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30006/artifacts/noeloo6-costas-density-recognition-and-minimum-padding/Costas.lean
+(cd submissions/solutions/ARXC-30006/artifacts/noeloo6-costas-density-recognition-and-minimum-padding && python3 eliminate.py)
+(cd submissions/solutions/ARXC-30006/artifacts/noeloo6-costas-density-recognition-and-minimum-padding && python3 fold.py)
+(cd submissions/solutions/ARXC-30006/artifacts/noeloo6-costas-density-recognition-and-minimum-padding && python3 recognize.py)
+```
