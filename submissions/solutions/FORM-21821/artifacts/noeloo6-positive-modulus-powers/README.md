@@ -129,3 +129,14 @@ Combined with the source's Theorems 4.1 ($s\ge2t$) and 4.2 ($s\ge3t-1$ for $t\ge
 ## Verification
 
 PowerComparison.lean and the independent integer verifier check the concrete three-dimensional arithmetic. The checker uses rational matrices and the permutation determinant, and also checks the two-variable determinant expansion against independent products. The real-exponent range, limit construction, order-two argument and log-majorizations are analytical proofs above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-21821` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `PowerComparison.lean` covering `rowAdd`, `plus`, `rowTimes`, `times`, `diag`, `cube`, and 12 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `PowerComparison.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-21821` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21821/artifacts/noeloo6-positive-modulus-powers/PowerComparison.lean
+(cd submissions/solutions/FORM-21821/artifacts/noeloo6-positive-modulus-powers && python3 verify.py)
+```

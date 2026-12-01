@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-positive-modulus-powers/README.md",
   "proof_file": "artifacts/noeloo6-positive-modulus-powers/PowerComparison.lean",
+  "paper": "artifacts/noeloo6-positive-modulus-powers/README.md",
   "references": [
     "https://doi.org/10.1016/j.laa.2020.03.009",
     "https://theses.hal.science/tel-03936351",
