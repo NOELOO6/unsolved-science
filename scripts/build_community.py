@@ -184,6 +184,25 @@ BADGES = [("solution", "Solver"), ("milestone", "Milestone Hunter"),
 
 
 
+UNATTRIBUTED_HANDLE = "unattributed"
+
+
+def effective_attribution(data: dict[str, Any]) -> tuple[str, bool]:
+    """Return (display_handle, attributed).
+
+    If `attribution_verified` is explicitly False or `pr_author` disagrees with
+    `github_handle` (case-insensitive), the submission is credited as
+    "unattributed" with 0 points and no GitHub profile/avatar link.
+    """
+    handle = str(data.get("github_handle") or "").strip()
+    if data.get("attribution_verified") is False:
+        return UNATTRIBUTED_HANDLE, False
+    pr_author = str(data.get("pr_author") or "").strip()
+    if pr_author and pr_author.lower() != handle.lower():
+        return UNATTRIBUTED_HANDLE, False
+    return handle or UNATTRIBUTED_HANDLE, bool(handle)
+
+
 def _resolve_named_file(sub_path: pathlib.Path, rel: str) -> pathlib.Path | None:
     if not rel:
         return None
@@ -253,6 +272,7 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
         except ValueError:
             sub_rel = str(path)
         rec = (report or {}).get("record_status") if report else None
+        attr_handle, attributed = effective_attribution(data)
         entry: dict[str, Any] = {
             "problem_id": pid,
             "title": prob.get("title") or pid,
@@ -261,7 +281,7 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
             "subfield": prob.get("subfield") or "",
             "contribution_type": data["contribution_type"],
             "kind": kind,
-            "handle": data["github_handle"],
+            "handle": attr_handle,
             "date": data.get("date") or "",
             "summary": (data.get("summary") or "").strip(),
             "submission_path": sub_rel,
@@ -269,7 +289,7 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
             "proof_path": art_rel,
             "proof_url": (BLOB_BASE + art_rel) if art_rel else None,
             "problem_path": f"/problems/#{pid}",
-            "handle_url": f"https://github.com/{data['github_handle']}",
+            "handle_url": f"https://github.com/{attr_handle}" if attributed else None,
         }
         if data.get("replication_of"):
             entry["replication_of"] = data["replication_of"]
@@ -303,19 +323,44 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
     }
 
 
+def is_machine_checked_solution(r: sl.Result) -> bool:
+    """True iff `r` is a solution backed by a passing machine check (Lean 4 proof or registered verifier).
+
+    Solution claims with .md, .py, .cpp or missing proof files are tracked separately
+    as `claimed_unverified` and earn 0 points until machine-checked.
+    """
+    if r.contribution_type != "solution":
+        return False
+    return classify_verified(ROOT / r.path, r.data, r.verifier_report) is not None
+
+
 def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str, Any]]:
-    by_handle: dict[str, list[sl.Result]] = {}
+    by_handle: dict[str, list[tuple[sl.Result, bool]]] = {}
     for r in valid:
-        by_handle.setdefault(r.data["github_handle"].lower(), []).append(r)
+        attr_handle, attributed = effective_attribution(r.data)
+        by_handle.setdefault(attr_handle.lower(), []).append((r, attributed))
     out = []
     for key in sorted(by_handle):
-        rs = sorted(by_handle[key], key=lambda r: (r.data["date"], r.path))
-        handle = rs[-1].data["github_handle"]
+        pairs = sorted(by_handle[key], key=lambda pair: (pair[0].data["date"], pair[0].path))
+        rs = [pair[0] for pair in pairs]
+        is_unattributed = key == UNATTRIBUTED_HANDLE
+        handle = UNATTRIBUTED_HANDLE if is_unattributed else rs[-1].data["github_handle"]
         types = Counter(r.contribution_type for r in rs)
+        verified_sols = sum(1 for r in rs if is_machine_checked_solution(r))
+        unverified_sols = types["solution"] - verified_sols
         models = Counter(m for r in rs for m in r.data["models_or_engines"])
         records = []
-        for r in rs:
+        points = 0
+        for r, attributed_r in pairs:
             text = r.data.get("summary") or r.data.get("approach", "")
+            checked_sol = is_machine_checked_solution(r)
+            if r.contribution_type == "solution" and not checked_sol:
+                earned = 0
+                label = "Claimed (unverified)"
+            else:
+                earned = sl.points_for(r.data) if attributed_r else 0
+                label = "Independent replication" if r.data.get("replication_of") else TYPE_LABEL[r.contribution_type]
+            points += earned
             body = {
                 "handle": handle, "problem_id": r.data["problem_id"], "role": r.contribution_type,
                 "submission_path": r.path, "submission_sha256": r.submission_sha256, "issued_at": r.data["date"],
@@ -325,26 +370,30 @@ def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str
                              "verifier_result": {k: r.verifier_report[k] for k in ("record_status", "code_parameters", "distance_status", "mean_wis", "rank") if k in r.verifier_report}})
             records.append({
                 "problem_id": r.data["problem_id"],
-                "title": f"{'Independent replication' if r.data.get('replication_of') else TYPE_LABEL[r.contribution_type]}: {text[:72]}",
-                "adapter": (r.verifier_report or {}).get("adapter", "maintainer_review"),
+                "title": f"{label}: {text[:72]}",
+                "adapter": (r.verifier_report or {}).get("adapter", "lean4" if checked_sol else "maintainer_review"),
                 "contribution_type": r.contribution_type,
-                "machine_verified": r.verifier_report is not None,
+                "machine_verified": r.verifier_report is not None or checked_sol,
                 "certificate": signer.certificate(body),
             })
-        points = sum(sl.points_for(r.data) for r in rs)
-        badge = next((label for t, label in BADGES if types.get(t)), "Contributor")
+        if is_unattributed:
+            points = 0
+        badge_types = dict(types)
+        badge_types["solution"] = verified_sols
+        badge = "Unattributed" if is_unattributed else next((label for t, label in BADGES if badge_types.get(t)), "Contributor")
         problems = sorted({r.data["problem_id"] for r in rs})
         agents = Counter(r.data["agent"] for r in rs if r.data.get("agent"))
         out.append({
             "handle": handle, "display_name": handle, "reference": False, "badge": badge,
-            "avatar_url": f"https://github.com/{handle}.png?size=80",
+            "avatar_url": None if is_unattributed else f"https://github.com/{handle}.png?size=80",
             "agents": [a for a, _ in sorted(agents.items(), key=lambda kv: (-kv[1], kv[0]))][:3],
             "last_active": rs[-1].data["date"],
             "bio": f"{len(rs)} merged contribution(s) across {len(problems)} problem(s): {', '.join(problems[:6])}.",
             "favorite_models": [m for m, _ in sorted(models.items(), key=lambda kv: (-kv[1], kv[0]))][:6],
             "domains": sorted({sl.catalog()[p]["domain"] for p in problems}),
             "verified_baselines": records, "points": points,
-            "solved_count": types["solution"], "milestones_verified": types["milestone"],
+            "solved_count": verified_sols, "claimed_unverified_count": unverified_sols,
+            "milestones_verified": types["milestone"],
             "baseline_checks": sum(1 for r in rs if r.verifier_report is not None),
             "spec_audits": types["spec_audit"], "dead_ends_logged": types["dead_end"],
             "reductions_created": types["reduction"],
@@ -634,28 +683,35 @@ def empirical_track(valid: list[sl.Result]) -> dict[str, Any]:
 def progress_summary(valid: list[sl.Result], graveyard: list[dict[str, Any]]) -> dict[str, Any]:
     """Honest global progress: no reference baselines, no catalogue padding.
 
-    solved       distinct problems with a merged, verified `solution` (verifier record or maintainer-confirmed)
-    in_progress  distinct unsolved problems with a verified milestone, a merged reduction / spec audit,
-                 or at least one documented dead end (curated or contributed)
-    open         everything else in the catalogue
+    solved              distinct problems with a merged, machine-checked `solution`
+                        (Lean 4 proof or passing registered verifier)
+    claimed_unverified  distinct unsolved problems with a merged `solution` that has no
+                        passing machine check (.md, .py, .cpp or missing proof file)
+    in_progress         distinct unsolved problems with a verified milestone, an unverified
+                        solution claim, a merged reduction / spec audit, or a documented dead end
+    open                everything else in the catalogue
     """
     total = len(sl.catalog())
-    solved = {r.data["problem_id"] for r in valid if r.contribution_type == "solution"}
+    solved = {r.data["problem_id"] for r in valid if is_machine_checked_solution(r)}
+    unverified_sol_subs = [r for r in valid if r.contribution_type == "solution" and not is_machine_checked_solution(r)]
+    solved_ext = {pid for pid, p in sl.catalog().items()
+                  if p.get("status") == "solved" and (p.get("resolution") or {}).get("type") == "external"} - solved
+    claimed_unverified = {r.data["problem_id"] for r in unverified_sol_subs} - solved - solved_ext
     milestone_p = {r.data["problem_id"] for r in valid if r.contribution_type == "milestone"} - solved
     other_p = {r.data["problem_id"] for r in valid if r.contribution_type in ("reduction", "spec_audit", "wet_lab_prediction", "lab_confirmation")}
     dead_p = {g["problem_id"] for g in graveyard if g.get("problem_id") in sl.catalog()}
-    solved_ext = {pid for pid, p in sl.catalog().items()
-                  if p.get("status") == "solved" and (p.get("resolution") or {}).get("type") == "external"} - solved
-    in_progress = (milestone_p | other_p | dead_p) - solved - solved_ext
+    in_progress = (milestone_p | claimed_unverified | other_p | dead_p) - solved - solved_ext
     open_n = total - len(solved) - len(solved_ext) - len(in_progress)
     pct = lambda n: round(100 * n / total, 2) if total else 0.0  # noqa: E731
     return {
         "total_problems": total,
         "solved": len(solved), "solved_pct": pct(len(solved)),
+        "claimed_unverified": len(claimed_unverified), "claimed_unverified_pct": pct(len(claimed_unverified)),
+        "claimed_unverified_submissions": len(unverified_sol_subs),
         "solved_externally": len(solved_ext),
         "in_progress": len(in_progress), "in_progress_pct": pct(len(in_progress)),
         "open": open_n, "open_pct": pct(open_n),
-        "verified_solutions": sum(1 for r in valid if r.contribution_type == "solution"),
+        "verified_solutions": sum(1 for r in valid if is_machine_checked_solution(r)),
         "verified_milestones": sum(1 for r in valid if r.contribution_type == "milestone"),
         "problems_with_milestones": len(milestone_p),
         "problems_with_dead_ends": len(dead_p - solved),
@@ -663,8 +719,9 @@ def progress_summary(valid: list[sl.Result], graveyard: list[dict[str, Any]]) ->
         "wet_lab_predictions": sum(1 for r in valid if r.contribution_type == "wet_lab_prediction"),
         "lab_confirmations": sum(1 for r in valid if r.contribution_type == "lab_confirmation"),
         "definitions": {
-            "solved": "A merged solution that the problem's verifier accepts as a new record, or that a maintainer confirmed solves the stated problem. Reference baselines never count. Wet-lab predictions and experimental lab confirmations never count as formally solved.",
-            "in_progress": "Unsolved problems with a verified milestone, a merged reduction, spec audit, testable wet-lab prediction or lab confirmation, or at least one documented dead end.",
+            "solved": "A merged solution backed by a passing machine check (compiled Lean 4 proof or passing registered verifier). Unverified .md/.py/.cpp claims are excluded and tracked separately under claimed_unverified. Reference baselines never count. Wet-lab predictions and experimental lab confirmations never count as formally solved.",
+            "claimed_unverified": "Unsolved problems with a merged solution submission that has no passing machine check (.md, .py, .cpp or no proof file). Earns 0 points until verified.",
+            "in_progress": "Unsolved problems with a verified milestone, an unverified solution claim, a merged reduction, spec audit, testable wet-lab prediction or lab confirmation, or at least one documented dead end.",
             "solved_externally": "Catalogue problems resolved outside Unsolved (resolution.type = external). Shown with credit to the external authors; never counted as platform solves or leaderboard points.",
             "open": "No verified progress yet.",
         },
