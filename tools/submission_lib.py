@@ -5,7 +5,7 @@ Used by tools/unsolved.py (submit-init, graveyard-add, check),
 scripts/verify_submissions.py (CI) and scripts/build_community.py (leaderboard).
 
 Layout (see submissions/README.md):
-  submissions/solutions/<PROBLEM-ID>/<handle>-<slug>.json   solution | milestone | spec_audit | reduction
+  submissions/solutions/<PROBLEM-ID>/<handle>-<slug>.json   solution | milestone | spec_audit | reduction | wet_lab_prediction | lab_confirmation
   submissions/graveyard/<PROBLEM-ID>/<handle>-<slug>.json   dead_end
   submissions/{solutions,graveyard}/<PROBLEM-ID>/artifacts/...  optional proofs/scripts (never a top-level artifacts/ folder)
 """
@@ -29,7 +29,31 @@ SOLUTIONS_DIR = SUBMISSIONS / "solutions"
 GRAVEYARD_DIR = SUBMISSIONS / "graveyard"
 SCHEMAS = ROOT / "schemas"
 
-POINTS = {"solution": 500, "milestone": 150, "spec_audit": 50, "reduction": 40, "dead_end": 20, "replication": 40}
+POINTS = {
+    "solution": 500,
+    "milestone": 150,
+    "lab_confirmation": 150,
+    "wet_lab_prediction": 80,
+    "spec_audit": 50,
+    "reduction": 40,
+    "dead_end": 20,
+    "replication": 40,
+}
+EMPIRICAL_TYPES = frozenset({"wet_lab_prediction", "lab_confirmation"})
+EMPIRICAL_STATUSES = (
+    "open",
+    "computational_candidates",
+    "wet_lab_ready",
+    "experimentally_confirmed",
+    "experimentally_refuted",
+)
+CONFIRMATION_OUTCOMES = ("confirmed", "partially_confirmed", "refuted", "inconclusive")
+OUTCOME_LABEL = {
+    "confirmed": "Confirmed",
+    "partially_confirmed": "Partially confirmed",
+    "refuted": "Refuted",
+    "inconclusive": "Inconclusive",
+}
 
 
 def points_for(data: dict[str, Any]) -> int:
@@ -153,6 +177,38 @@ def slugify(text: str, max_len: int = 48) -> str:
 def submission_path(kind: str, problem_id: str, handle: str, slug: str) -> pathlib.Path:
     base = GRAVEYARD_DIR if kind == "dead_end" else SOLUTIONS_DIR
     return base / problem_id / f"{handle.lower()}-{slug}.json"
+
+
+def is_empirical_problem(prob: dict[str, Any] | None) -> bool:
+    """True for problems whose stated verification is experimental / hybrid-lab.
+
+    Formal Lean and exact-numeric problems stay outside this track: a computational
+    result must never be treated as a wet-lab solution.
+    """
+    if not isinstance(prob, dict):
+        return False
+    ver = prob.get("verification") or {}
+    return ver.get("tier") == "tier3_hybrid_lab" or ver.get("adapter") == "protocol_peer_review"
+
+
+def confirmation_credit(prediction_handle: str, outcome: str, lab_or_authors: str) -> str:
+    """Public co-credit line: Predicted by X · Confirmed/Refuted by Y."""
+    label = OUTCOME_LABEL.get(outcome, str(outcome).replace("_", " ").title())
+    pred = (prediction_handle or "").strip() or "unknown"
+    lab = (lab_or_authors or "").strip() or "unknown"
+    return f"Predicted by {pred} · {label} by {lab}"
+
+
+def prediction_ref_path(ref: str, base: pathlib.Path | None = None) -> pathlib.Path | None:
+    """Resolve a prediction_ref ('PROBLEM-ID/file-stem') to a solutions JSON path."""
+    ref = str(ref or "").strip().removesuffix(".json")
+    if "/" not in ref:
+        return None
+    pid, stem = ref.split("/", 1)
+    if not pid or not stem:
+        return None
+    return (base or SOLUTIONS_DIR) / pid / f"{stem}.json"
+
 
 
 def is_submission_file(path: pathlib.Path) -> bool:
@@ -400,6 +456,46 @@ def run_verifier(script: pathlib.Path, payload: Any) -> tuple[int, dict[str, Any
     return proc.returncode, report, (proc.stderr or proc.stdout)[-800:]
 
 
+# Optional self-reported model ("model" / "model_provider"). Aggregated only (web/data/benchmark.json);
+# never copied onto individual proofs, /verified entries, the graveyard or solver profiles.
+MODEL_FIELDS = ("model", "model_provider")
+_MODEL_HTML_RE = re.compile(r"[<>]|&(?:#[0-9]+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);|javascript:", re.IGNORECASE)
+
+
+def model_field_errors(data: dict[str, Any]) -> list[str]:
+    """Extra checks on the optional self-reported model fields (schema covers type and length)."""
+    errs: list[str] = []
+    for key in MODEL_FIELDS:
+        if key not in data:
+            continue
+        value = data[key]
+        if not isinstance(value, str):
+            errs.append(f"{key} must be a plain string")
+            continue
+        if not value.strip():
+            errs.append(f"{key} must not be blank (omit the field instead)")
+        elif _MODEL_HTML_RE.search(value):
+            errs.append(f"{key} must be plain text (no HTML, entities or URL schemes)")
+    if "model_provider" in data and "model" not in data:
+        errs.append("model_provider needs a model")
+    return errs
+
+
+def normalize_model(value: str) -> str:
+    """Grouping key for the aggregated benchmark: case-folded, whitespace collapsed."""
+    return " ".join(str(value).split()).casefold()
+
+
+def declared_model(data: dict[str, Any]) -> tuple[str, str] | None:
+    """(model, provider) as declared and cleaned, or None when the submission declares no model."""
+    model = data.get("model")
+    if not isinstance(model, str) or not model.strip():
+        return None
+    provider = data.get("model_provider")
+    provider = " ".join(provider.split()) if isinstance(provider, str) else ""
+    return " ".join(model.split()), provider
+
+
 def _walk_strings(obj: Any, prefix: str = "") -> list[tuple[str, str]]:
     if isinstance(obj, str):
         return [(prefix or "$", obj)]
@@ -410,7 +506,72 @@ def _walk_strings(obj: Any, prefix: str = "") -> list[tuple[str, str]]:
     return []
 
 
-def _check_lean_proof(target: pathlib.Path, res: "Result", pid: str) -> None:
+_CATALOG_STOPWORDS = frozenset({
+    "the", "and", "for", "with", "that", "from", "this", "are", "into", "over", "open",
+    "problem", "problems", "conjecture", "theorem", "proof", "peer", "reviewed", "frontier",
+    "citations", "ready", "anti", "loophole", "formalization", "every", "some", "all",
+    "not", "can", "does", "has", "have", "any", "show", "prove", "find", "exists", "there",
+    "such", "where", "when", "which", "whose", "given", "using", "under", "between", "about",
+    "non", "via", "new", "two", "one", "three",
+})
+_LEAN_IDENT_SKIP = frozenset({
+    "theorem", "lemma", "def", "Prop", "Type", "Sort", "True", "False", "Nat", "Int", "Real",
+    "forall", "exists", "where", "import", "open", "namespace", "section", "variable", "by",
+})
+
+
+def required_catalog_objects(prob: dict[str, Any] | None) -> list[str]:
+    """Return explicit Lean catalog symbols required by a problem record, if pinned."""
+    if not isinstance(prob, dict):
+        return []
+    explicit = prob.get("catalog_objects")
+    if isinstance(explicit, list) and explicit:
+        return [str(sym).strip() for sym in explicit if str(sym).strip()]
+    formal = prob.get("formal_statement")
+    if isinstance(formal, str) and formal.strip():
+        syms: list[str] = []
+        for tok in re.findall(r"\b[A-Za-z_][A-Za-z0-9_.']{2,}\b", formal):
+            short = tok.split(".")[-1]
+            if short not in _LEAN_IDENT_SKIP and tok not in _LEAN_IDENT_SKIP and short not in syms:
+                syms.append(short)
+        return syms
+    return []
+
+
+def _check_catalog_objects(target: pathlib.Path, res: "Result", pid: str, prob: dict[str, Any] | None) -> None:
+    """Verify the Lean proof references pinned catalog objects (or warn if catalog lacks a formal statement)."""
+    import lean_check  # tools/lean_check.py
+
+    try:
+        code = lean_check.strip_comments_and_strings(target.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError):
+        return
+    required = required_catalog_objects(prob)
+    if required:
+        missing = [sym for sym in required if not re.search(rf"(?<![\w.']){re.escape(sym)}(?![\w'])", code)]
+        if missing:
+            res.fail(
+                f"Lean proof does not reference required catalog object(s) for {pid}: "
+                + ", ".join(missing[:8])
+            )
+        return
+    if isinstance(prob, dict):
+        text = " ".join([
+            str(prob.get("title") or ""),
+            str(prob.get("statement") or ""),
+            str(prob.get("subfield") or ""),
+            " ".join(str(t) for t in (prob.get("tags") or [])),
+        ]).lower()
+        tokens = {t for t in re.findall(r"[a-z]{4,}", text) if t not in _CATALOG_STOPWORDS}
+        low_code = code.lower()
+        if tokens and not any(t in low_code for t in tokens):
+            res.human_review.append(
+                f"Lean proof has no lexical overlap with {pid}'s catalog text (catalog lacks formal_statement): "
+                "reviewer must verify the theorem matches the problem"
+            )
+
+
+def _check_lean_proof(target: pathlib.Path, res: "Result", pid: str, prob: dict[str, Any] | None = None) -> None:
     """Lean 4 proof gate: static scan always; full compile + axiom audit when Lean is installed.
     The authoritative compile runs in .github/workflows/lean-verify.yml on the PR."""
     here = str(pathlib.Path(__file__).resolve().parent)
@@ -423,6 +584,9 @@ def _check_lean_proof(target: pathlib.Path, res: "Result", pid: str) -> None:
     for e in lr.errors:
         res.fail(f"Lean proof rejected: {e}")
     if not lr.ok:
+        return
+    _check_catalog_objects(target, res, pid, prob)
+    if not res.ok:
         return
     if lr.compiled:
         res.warnings.append(f"Lean proof compiled with exit 0, no sorry, standard axioms only ({lr.declarations} declarations)")
@@ -499,6 +663,8 @@ def check_submission(
     schema_name = "graveyard-entry.schema.json" if area == "graveyard" else "submission.schema.json"
     for e in validate_schema(data, load_schema(schema_name)):
         res.fail(f"schema ({schema_name}): {e}")
+    for e in model_field_errors(data):
+        res.fail(e)
     if not res.ok:
         return res
 
@@ -513,12 +679,38 @@ def check_submission(
     if pid not in catalog():
         res.fail(f"problem_id '{pid}' does not exist in the catalog")
     ctype = data["contribution_type"]
+    prob = catalog().get(pid) or {}
+    if ctype in ("solution", "milestone") and prob.get("status") == "solved" and (prob.get("resolution") or {}).get("type") == "external":
+        res.fail(f"{pid} was already solved externally by {prob['resolution'].get('by')} ({prob['resolution'].get('date')}); "
+                 "solution/milestone credit is closed. Submit a reduction, spec audit or exposition instead.")
     if ctype == "milestone":
         ms = milestones().get(data["milestone_id"])
         if not ms:
             res.fail(f"milestone_id '{data['milestone_id']}' not found in web/data/milestones.json")
         elif ms["parent_problem_id"] != pid:
             res.fail(f"milestone {ms['id']} belongs to {ms['parent_problem_id']}, not {pid}")
+    if ctype == "lab_confirmation":
+        conf = data.get("lab_confirmation") or {}
+        pref = str(conf.get("prediction_ref") or "").strip().removesuffix(".json")
+        if pref and not pref.startswith(pid + "/"):
+            res.fail(f"lab_confirmation.prediction_ref must refer to a wet_lab_prediction of {pid} (got '{pref}')")
+        elif pref:
+            target = prediction_ref_path(pref, SOLUTIONS_DIR)
+            if target is None or not target.is_file():
+                stem = pref.split("/", 1)[1] if "/" in pref else pref
+                res.fail(f"lab_confirmation.prediction_ref '{pref}' not found at submissions/solutions/{pid}/{stem}.json")
+            else:
+                try:
+                    pred = json.loads(target.read_text(encoding="utf-8"))
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    res.fail(f"lab_confirmation.prediction_ref '{pref}' is not valid JSON: {exc}")
+                    pred = None
+                if isinstance(pred, dict):
+                    if pred.get("contribution_type") != "wet_lab_prediction":
+                        res.fail("lab_confirmation.prediction_ref must point to a wet_lab_prediction "
+                                 f"(got {pred.get('contribution_type')!r})")
+                    if pred.get("problem_id") != pid:
+                        res.fail(f"lab_confirmation.prediction_ref belongs to {pred.get('problem_id')}, not {pid}")
 
     payload = data.get("payload")
     for key in ("artifact_file", "proof_file"):
@@ -537,7 +729,7 @@ def check_submission(
                     res.fail(f"artifact_file is not valid JSON: {exc}")
             if target is not None and target.is_file() and target.stat().st_size <= MAX_FILE_BYTES:
                 if key == "proof_file" and target.suffix == ".lean":
-                    _check_lean_proof(target, res, pid)
+                    _check_lean_proof(target, res, pid, prob)
                 elif _sci_kind(target):
                     _check_sci_artifact(target, res, key)
                 elif key == "proof_file":
@@ -577,6 +769,18 @@ def check_submission(
                 for flag in ("suspected_overfit", "claimed_distance_unverified"):
                     if report.get(flag):
                         res.human_review.append(f"verifier flag: {flag}")
+    elif ctype == "wet_lab_prediction":
+        res.human_review.append(
+            "Testable Prediction Card is schema-valid; a domain reviewer confirms the claim is specific "
+            "and the minimal protocol is runnable. This is not a formal solution: computational or "
+            "in-silico results never mark an empirical problem solved."
+        )
+    elif ctype == "lab_confirmation":
+        res.human_review.append(
+            "Lab confirmation is schema-valid; a maintainer confirms the evidence (DOI or public URL) "
+            "supports the stated outcome. The original prediction author and the experimental lab are "
+            "co-credited. This does not change Lean or machine-verified 'solved' status."
+        )
     else:
         res.human_review.append(f"{ctype} contributions are reviewed by a maintainer (schema + catalog checked automatically)")
     return res
