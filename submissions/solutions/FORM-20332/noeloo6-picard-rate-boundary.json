@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-picard-rate-boundary/README.md",
   "proof_file": "artifacts/noeloo6-picard-rate-boundary/PicardRates.lean",
+  "paper": "artifacts/noeloo6-picard-rate-boundary/README.md",
   "references": [
     "https://doi.org/10.37193/cjm.2014.03.16",
     "https://www.pmf.ni.ac.rs/filomat-content/2020/34-3/34-3-19-13509.pdf",

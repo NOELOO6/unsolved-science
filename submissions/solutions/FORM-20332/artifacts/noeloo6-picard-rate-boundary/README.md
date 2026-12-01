@@ -54,3 +54,14 @@ Use the αₙ above and let s₀=0, sₙ₊₁=sₙ+αₙ. On the discrete set R
 PicardRates.lean proves convergence at a fixed cluster point for a nonexpansive orbit, the chain-diameter tail inequality in an arbitrary metric space, and the shift inequality for the truncated ray. The compact hyperspace and simultaneous realization arguments are given above. The exact finite checker exercises the nonsummable dyadic traversal, the shift metric, the truncated ray and a fixed ultrametric cluster model.
 
     python3 verify.py
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-20332` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `PicardRates.lean` covering `nonexpansiveCluster`, `chainTail`, `rayShift` (no `sorry`, no custom axioms). Exact companion verification script(s): `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `PicardRates.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-20332` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-20332/artifacts/noeloo6-picard-rate-boundary/PicardRates.lean
+(cd submissions/solutions/FORM-20332/artifacts/noeloo6-picard-rate-boundary && python3 verify.py)
+```
