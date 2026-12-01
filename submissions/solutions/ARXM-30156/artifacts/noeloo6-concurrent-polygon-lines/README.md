@@ -43,3 +43,14 @@ If the contacts do not furnish $m$ pairs and the vertices do not furnish $m$ pai
 For even $n$, pair each contact with the contact halfway around its cyclic list. The intersection of the first two chords is the unique candidate. It attains the maximum precisely when the remaining paired chords pass through it. For odd $n$, repeat the test after each of the $n$ possible single deletions. The first two chords cross in the open disk because their endpoints alternate, so the candidate is finite. Each successful deletion yields a different point: the chord involution there has exactly one unmatched contact in the original set. In particular **every circumscribed pentagon has exactly five triple points** of this arrangement. These tests use $O(n^2)$ determinant evaluations for all candidates. For ellipses, apply the invertible affine equivalence and use the same test directly on the ordered contacts. [Ellipse equivalence](https://github.com/Okidoki9903/unsolved-science/pull/715)
 
 `MidpointPairing.lean` proves the alternating error identity for arbitrary cycle length, the odd-half impossibility, the even-half offset formula, and the strict gap inequality. The projective, convexity and counting arguments are proved in this manuscript. `python3 -B verify.py` independently constructs actual tangent intersections and all eligible lines with integer homogeneous coordinates. It checks all maximizing points against the deletion criterion on 199 rational arrangements with 280,485 finite intersections, including 73 sharp arrangements and non-affine changes of conic coordinates. It also checks 7,800 odd cyclic patterns against the midpoint obstruction.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30156` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `MidpointPairing.lean` covering `offset`, `alternating`, `odd_half_impossible`, `even_half_offset`, `antipode_in_gap` (no `sorry`, no custom axioms). Exact companion verification script(s): `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `MidpointPairing.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30156` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30156/artifacts/noeloo6-concurrent-polygon-lines/MidpointPairing.lean
+(cd submissions/solutions/ARXM-30156/artifacts/noeloo6-concurrent-polygon-lines && python3 verify.py)
+```
