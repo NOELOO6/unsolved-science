@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-two-level-congruences/README.md",
   "proof_file": "artifacts/noeloo6-two-level-congruences/Visibility.lean",
+  "paper": "artifacts/noeloo6-two-level-congruences/README.md",
   "references": [
     "https://arxiv.org/abs/2303.00699",
     "https://math.bme.hu/~schmidt/papers/patch.pdf",

@@ -22,3 +22,14 @@ Use the lattice of unions of prefixes of $U,V$. Its two-word construction and an
 A two-word lattice on $m$ labels has length $m$, and each join-irreducible congruence is a class of one or more labels. Every SPS lattice admits such a description. Hence $m\ge |P|$ for every representation and the construction attains equality. For the two displayed words the permutation of second-word ranks in first-word order is $(5,2,4,1,3)$. For any permutation of length $n$ the representing lattice has $1+n+\operatorname{inv}(\pi)$ elements: in the dual quadrant description a nonempty quadrant trace is uniquely identified by its leftmost and lowest points; they are equal or form an inversion. Each choice gives a distinct trace by taking its two bounding lines. The example has seven inversions.
 
 [PATCH.md](PATCH.md) gives a further obstruction valid at every depth for the patch problem, an explicit negative example satisfying four previously published necessary conditions, and optimal-length realizations of the two-level patch cores. [check.py](check.py) includes an independent finite-lattice congruence calculation. [Visibility.lean](Visibility.lean) certifies the strict visibility relation for the five-label counterexample. An intrinsic classification of arbitrary-depth SPS congruence orders remains open.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30090` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Visibility.lean` covering `northwest`, `visible`, `positions`, `dependencies`, `path_dependency_table`, `downset`, and 3 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `Visibility.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30090` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30090/artifacts/noeloo6-two-level-congruences/Visibility.lean
+(cd submissions/solutions/ARXM-30090/artifacts/noeloo6-two-level-congruences && python3 check.py)
+```
