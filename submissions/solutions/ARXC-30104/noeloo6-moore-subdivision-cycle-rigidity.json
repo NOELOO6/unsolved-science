@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-moore-subdivision-cycle-rigidity/README.md",
   "proof_file": "artifacts/noeloo6-moore-subdivision-cycle-rigidity/Petersen.lean",
+  "paper": "artifacts/noeloo6-moore-subdivision-cycle-rigidity/README.md",
   "references": [
     "https://arxiv.org/abs/2202.10663",
     "https://arxiv.org/abs/1611.01873",

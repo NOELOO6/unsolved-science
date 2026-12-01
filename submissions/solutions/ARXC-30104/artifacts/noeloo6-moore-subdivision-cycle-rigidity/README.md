@@ -73,3 +73,15 @@ The same incidence calculation starts with four-cycles for the diameter-one core
 - Run `python hoffman.py 8 --check` for the diameter-eight solution and an independent check of every one of the 30,625 entries against all 5,250 six-cycles in a coordinate model. [Hoffman–Singleton coordinates](https://aeb.win.tue.nl/drg/graphs/Hoffman-Singleton.html)
 - `Petersen.lean` verifies the segment-offset bound and attainment, the integral pentagon inequality, the distinguishing star counts, the coercivity polynomial and the diameter congruence. The graph-theoretic and group-action arguments are given above.
 - The earlier site audit identified the ambiguity between labelled and unlabelled counts. The 2020 paper reported the data through diameter seven. Parthasarathy and Srinivasan constructed geodetic graphs homeomorphic to Hoffman–Singleton; Stober and Weiß discuss uniform odd subdivision and a cut construction. These are antecedents for existence. The calculations here address rigidity of the system, its complete labelled and unlabelled counts, and the diameter-eight obstruction. [Prior site audit](https://github.com/Okidoki9903/unsolved-science/pull/1333) · [Parthasarathy and Srinivasan](https://doi.org/10.1016/0095-8956(82)90063-6) · [Stober and Weiß](https://arxiv.org/abs/2308.08970)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30104` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Petersen.lean` covering `offset`, `offset_bound`, `offset_attained`, `pentagon_inequality`, `stars`, `tripleThrees`, and 5 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`, `hoffman.py`.
+- **Limitations and scope:** The Lean 4 artifact `Petersen.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30104` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30104/artifacts/noeloo6-moore-subdivision-cycle-rigidity/Petersen.lean
+(cd submissions/solutions/ARXC-30104/artifacts/noeloo6-moore-subdivision-cycle-rigidity && python3 check.py)
+(cd submissions/solutions/ARXC-30104/artifacts/noeloo6-moore-subdivision-cycle-rigidity && python3 hoffman.py)
+```
