@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-heat-snapshot-nonuniqueness-and-planar-isotropy/README.md",
   "proof_file": "artifacts/noeloo6-heat-snapshot-nonuniqueness-and-planar-isotropy/HeatSnapshots.lean",
+  "paper": "artifacts/noeloo6-heat-snapshot-nonuniqueness-and-planar-isotropy/README.md",
   "references": [
     "https://arxiv.org/abs/2003.11441",
     "https://rendiconti.dmi.units.it/volumi/52/031.pdf",
