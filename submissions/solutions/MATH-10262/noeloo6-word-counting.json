@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-word-counting/README.md",
   "proof_file": "artifacts/noeloo6-word-counting/WordCounting.lean",
+  "paper": "artifacts/noeloo6-word-counting/README.md",
   "references": [
     "https://arxiv.org/abs/1501.07108",
     "https://doi.org/10.1007/s00236-024-00462-y",
