@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30075",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an exact cyclotomic checker"
+  ],
+  "summary": "Solve Katz–Langevin Problem 3.7 for all power permutations of every finite field. The product of the distinct nonzero spectral values is a rational integer divisible by the field size, even with zero and irrational spectral values present. An integer graph-ring projection proves this directly, and a second proof uses all higher power sums. Generalize the projection to arbitrary maps between finite abelian groups.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-distinct-spectrum-product/README.md",
+  "proof_file": "artifacts/noeloo6-distinct-spectrum-product/GraphProjection.lean",
+  "references": [
+    "https://arxiv.org/abs/1412.8530",
+    "https://www.i2m.univ-amu.fr/perso/yves.aubry/LNCS_8080_CAI_2013.pdf",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXC-30075/distinct-spectrum-product",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46551453344"
+  ],
+  "supersedes": "ARXC-30075/unbowedgod-katz-langevin-problem31-lean4"
+}
