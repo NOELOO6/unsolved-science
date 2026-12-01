@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-prime-root-gap/README.md",
   "proof_file": "artifacts/noeloo6-prime-root-gap/RussoCounterexample.lean",
+  "paper": "artifacts/noeloo6-prime-root-gap/README.md",
   "references": [
     "https://doi.org/10.5281/zenodo.9586",
     "https://fs.unm.edu/SN/RussoConjPrimes.pdf",

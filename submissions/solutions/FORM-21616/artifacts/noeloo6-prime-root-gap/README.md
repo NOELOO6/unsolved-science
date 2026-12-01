@@ -106,3 +106,14 @@ $127^t-113^t$ on either side of 1 brackets $a$ between
 the square-root endpoint for $(3,5)$, the small primes and the constants in
 the range estimates. The Lean file proves the larger explicit counterexample
 directly. The sharp cutoff proof uses the cited prime-gap theorems.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-21616` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `RussoCounterexample.lean` covering `parameter_lower`, `violates_russo` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `RussoCounterexample.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-21616` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21616/artifacts/noeloo6-prime-root-gap/RussoCounterexample.lean
+(cd submissions/solutions/FORM-21616/artifacts/noeloo6-prime-root-gap && python3 check.py)
+```
