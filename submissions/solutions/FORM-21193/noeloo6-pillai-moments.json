@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-pillai-moments/README.md",
   "proof_file": "artifacts/noeloo6-pillai-moments/PillaiMoments.lean",
+  "paper": "artifacts/noeloo6-pillai-moments/README.md",
   "references": [
     "https://cs.uwaterloo.ca/journals/JIS/VOL16/Zhang/zhang20.html",
     "https://doi.org/10.1007/s11139-018-0119-3",

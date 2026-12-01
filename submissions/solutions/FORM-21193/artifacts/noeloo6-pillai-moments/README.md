@@ -49,3 +49,14 @@ In fact the critical weights $A(n)^q/n$ on $v=\log n/L$, divided by $C_qL^z$, ha
 ## Evidence and scope
 
 Run `python3 verify.py` for direct gcd sums, exact integer and rational Abel identities, dyadic blocks, polynomial transfers and local Euler coefficients. `PillaiMoments.lean` proves the dyadic obstruction from the gcd definition for arbitrary natural $m,k$ and the finite Abel identity for all real weights. The asymptotic statements use the cited published analytic theorems and the arguments above. The previous official submission examined the catalogue specification. [Earlier audit](https://github.com/Okidoki9903/unsolved-science/pull/3096)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-21193` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `PillaiMoments.lean` covering `pillai`, `lower`, `dyadicBlock`, `abel` (no `sorry`, no custom axioms). Exact companion verification script(s): `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `PillaiMoments.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-21193` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21193/artifacts/noeloo6-pillai-moments/PillaiMoments.lean
+(cd submissions/solutions/FORM-21193/artifacts/noeloo6-pillai-moments && python3 verify.py)
+```
