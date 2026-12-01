@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-bayesian-interim-budget-balanced-hardness/README.md",
   "proof_file": "artifacts/noeloo6-bayesian-interim-budget-balanced-hardness/InterimBudget.lean",
+  "paper": "artifacts/noeloo6-bayesian-interim-budget-balanced-hardness/README.md",
   "references": [
     "https://arxiv.org/abs/2610.08795",
     "https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_vince.pdf",

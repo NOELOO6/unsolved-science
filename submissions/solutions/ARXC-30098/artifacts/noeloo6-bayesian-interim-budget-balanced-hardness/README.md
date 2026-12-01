@@ -47,3 +47,14 @@ The reduction recovers an independent-set decision threshold by adding the known
 [InterimBudget.lean](InterimBudget.lean) proves the seller receipt inequality, the exposed buyer charge inequality, their combination, integral rounding, and the final welfare bound. The graph construction and mechanism-to-inequality steps are proved above.
 
 Run `python3 check.py`. For five graphs the checker searches **all** deterministic outcome tables that could reach the baseline, pruning only with the sum of unconstrained remaining profile maxima. For each fixed table, interim buyer IC has the form $P_i\le P_j+v_i(i)-v_i(j)$, where $v_i(j)$ sums gross utilities from reporting $j$. Individual rationality gives $P_i\le v_i(i)$. Shortest paths from these upper bounds give the simultaneously greatest feasible charges, or detect infeasibility via a negative cycle. Apply the same algorithm to seller *charges*. Expected no-deficit is feasible exactly when the two maximal totals sum to a nonnegative number, since any per-type expected charges can be implemented in this relaxed model. The checker independently calculates the graph independence number and tests the lower-bound menu against every unilateral deviation at every profile.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30098` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `InterimBudget.lean` covering `seller_receipts`, `exposed_charge`, `budget_gap`, `integral_count`, `welfare_bound` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `InterimBudget.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30098` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30098/artifacts/noeloo6-bayesian-interim-budget-balanced-hardness/InterimBudget.lean
+(cd submissions/solutions/ARXC-30098/artifacts/noeloo6-bayesian-interim-budget-balanced-hardness && python3 check.py)
+```
