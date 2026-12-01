@@ -456,6 +456,46 @@ def run_verifier(script: pathlib.Path, payload: Any) -> tuple[int, dict[str, Any
     return proc.returncode, report, (proc.stderr or proc.stdout)[-800:]
 
 
+# Optional self-reported model ("model" / "model_provider"). Aggregated only (web/data/benchmark.json);
+# never copied onto individual proofs, /verified entries, the graveyard or solver profiles.
+MODEL_FIELDS = ("model", "model_provider")
+_MODEL_HTML_RE = re.compile(r"[<>]|&(?:#[0-9]+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);|javascript:", re.IGNORECASE)
+
+
+def model_field_errors(data: dict[str, Any]) -> list[str]:
+    """Extra checks on the optional self-reported model fields (schema covers type and length)."""
+    errs: list[str] = []
+    for key in MODEL_FIELDS:
+        if key not in data:
+            continue
+        value = data[key]
+        if not isinstance(value, str):
+            errs.append(f"{key} must be a plain string")
+            continue
+        if not value.strip():
+            errs.append(f"{key} must not be blank (omit the field instead)")
+        elif _MODEL_HTML_RE.search(value):
+            errs.append(f"{key} must be plain text (no HTML, entities or URL schemes)")
+    if "model_provider" in data and "model" not in data:
+        errs.append("model_provider needs a model")
+    return errs
+
+
+def normalize_model(value: str) -> str:
+    """Grouping key for the aggregated benchmark: case-folded, whitespace collapsed."""
+    return " ".join(str(value).split()).casefold()
+
+
+def declared_model(data: dict[str, Any]) -> tuple[str, str] | None:
+    """(model, provider) as declared and cleaned, or None when the submission declares no model."""
+    model = data.get("model")
+    if not isinstance(model, str) or not model.strip():
+        return None
+    provider = data.get("model_provider")
+    provider = " ".join(provider.split()) if isinstance(provider, str) else ""
+    return " ".join(model.split()), provider
+
+
 def _walk_strings(obj: Any, prefix: str = "") -> list[tuple[str, str]]:
     if isinstance(obj, str):
         return [(prefix or "$", obj)]
@@ -466,7 +506,72 @@ def _walk_strings(obj: Any, prefix: str = "") -> list[tuple[str, str]]:
     return []
 
 
-def _check_lean_proof(target: pathlib.Path, res: "Result", pid: str) -> None:
+_CATALOG_STOPWORDS = frozenset({
+    "the", "and", "for", "with", "that", "from", "this", "are", "into", "over", "open",
+    "problem", "problems", "conjecture", "theorem", "proof", "peer", "reviewed", "frontier",
+    "citations", "ready", "anti", "loophole", "formalization", "every", "some", "all",
+    "not", "can", "does", "has", "have", "any", "show", "prove", "find", "exists", "there",
+    "such", "where", "when", "which", "whose", "given", "using", "under", "between", "about",
+    "non", "via", "new", "two", "one", "three",
+})
+_LEAN_IDENT_SKIP = frozenset({
+    "theorem", "lemma", "def", "Prop", "Type", "Sort", "True", "False", "Nat", "Int", "Real",
+    "forall", "exists", "where", "import", "open", "namespace", "section", "variable", "by",
+})
+
+
+def required_catalog_objects(prob: dict[str, Any] | None) -> list[str]:
+    """Return explicit Lean catalog symbols required by a problem record, if pinned."""
+    if not isinstance(prob, dict):
+        return []
+    explicit = prob.get("catalog_objects")
+    if isinstance(explicit, list) and explicit:
+        return [str(sym).strip() for sym in explicit if str(sym).strip()]
+    formal = prob.get("formal_statement")
+    if isinstance(formal, str) and formal.strip():
+        syms: list[str] = []
+        for tok in re.findall(r"\b[A-Za-z_][A-Za-z0-9_.']{2,}\b", formal):
+            short = tok.split(".")[-1]
+            if short not in _LEAN_IDENT_SKIP and tok not in _LEAN_IDENT_SKIP and short not in syms:
+                syms.append(short)
+        return syms
+    return []
+
+
+def _check_catalog_objects(target: pathlib.Path, res: "Result", pid: str, prob: dict[str, Any] | None) -> None:
+    """Verify the Lean proof references pinned catalog objects (or warn if catalog lacks a formal statement)."""
+    import lean_check  # tools/lean_check.py
+
+    try:
+        code = lean_check.strip_comments_and_strings(target.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError):
+        return
+    required = required_catalog_objects(prob)
+    if required:
+        missing = [sym for sym in required if not re.search(rf"(?<![\w.']){re.escape(sym)}(?![\w'])", code)]
+        if missing:
+            res.fail(
+                f"Lean proof does not reference required catalog object(s) for {pid}: "
+                + ", ".join(missing[:8])
+            )
+        return
+    if isinstance(prob, dict):
+        text = " ".join([
+            str(prob.get("title") or ""),
+            str(prob.get("statement") or ""),
+            str(prob.get("subfield") or ""),
+            " ".join(str(t) for t in (prob.get("tags") or [])),
+        ]).lower()
+        tokens = {t for t in re.findall(r"[a-z]{4,}", text) if t not in _CATALOG_STOPWORDS}
+        low_code = code.lower()
+        if tokens and not any(t in low_code for t in tokens):
+            res.human_review.append(
+                f"Lean proof has no lexical overlap with {pid}'s catalog text (catalog lacks formal_statement): "
+                "reviewer must verify the theorem matches the problem"
+            )
+
+
+def _check_lean_proof(target: pathlib.Path, res: "Result", pid: str, prob: dict[str, Any] | None = None) -> None:
     """Lean 4 proof gate: static scan always; full compile + axiom audit when Lean is installed.
     The authoritative compile runs in .github/workflows/lean-verify.yml on the PR."""
     here = str(pathlib.Path(__file__).resolve().parent)
@@ -479,6 +584,9 @@ def _check_lean_proof(target: pathlib.Path, res: "Result", pid: str) -> None:
     for e in lr.errors:
         res.fail(f"Lean proof rejected: {e}")
     if not lr.ok:
+        return
+    _check_catalog_objects(target, res, pid, prob)
+    if not res.ok:
         return
     if lr.compiled:
         res.warnings.append(f"Lean proof compiled with exit 0, no sorry, standard axioms only ({lr.declarations} declarations)")
@@ -555,6 +663,8 @@ def check_submission(
     schema_name = "graveyard-entry.schema.json" if area == "graveyard" else "submission.schema.json"
     for e in validate_schema(data, load_schema(schema_name)):
         res.fail(f"schema ({schema_name}): {e}")
+    for e in model_field_errors(data):
+        res.fail(e)
     if not res.ok:
         return res
 
@@ -569,6 +679,10 @@ def check_submission(
     if pid not in catalog():
         res.fail(f"problem_id '{pid}' does not exist in the catalog")
     ctype = data["contribution_type"]
+    prob = catalog().get(pid) or {}
+    if ctype in ("solution", "milestone") and prob.get("status") == "solved" and (prob.get("resolution") or {}).get("type") == "external":
+        res.fail(f"{pid} was already solved externally by {prob['resolution'].get('by')} ({prob['resolution'].get('date')}); "
+                 "solution/milestone credit is closed. Submit a reduction, spec audit or exposition instead.")
     if ctype == "milestone":
         ms = milestones().get(data["milestone_id"])
         if not ms:
@@ -615,7 +729,7 @@ def check_submission(
                     res.fail(f"artifact_file is not valid JSON: {exc}")
             if target is not None and target.is_file() and target.stat().st_size <= MAX_FILE_BYTES:
                 if key == "proof_file" and target.suffix == ".lean":
-                    _check_lean_proof(target, res, pid)
+                    _check_lean_proof(target, res, pid, prob)
                 elif _sci_kind(target):
                     _check_sci_artifact(target, res, key)
                 elif key == "proof_file":

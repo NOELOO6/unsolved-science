@@ -74,8 +74,31 @@ theorem two_plus_two : 2 + 2 = 4 := by
 SAFE_JSON = """
 {
   "problem_id": "MATH-10170",
+  "contribution_type": "solution",
+  "github_handle": "alice",
+  "summary": "machine-verified solution claim"
+}
+"""
+
+SPEC_AUDIT_JSON = """
+{
+  "problem_id": "MATH-10170",
   "contribution_type": "spec_audit",
-  "summary": "already known result"
+  "github_handle": "alice",
+  "summary": "already known result",
+  "spec_issue": {
+    "loophole": "distinct loophole description for test",
+    "proposed_fix": "fix description for test"
+  }
+}
+"""
+
+DEAD_END_JSON = """
+{
+  "problem_id": "PHYS-0001",
+  "contribution_type": "dead_end",
+  "approach": "tried small cycle code",
+  "reason": "fails distance bound"
 }
 """
 
@@ -291,6 +314,35 @@ class SafetyScanTests(unittest.TestCase):
         reasons = am.scan_text_safety("submissions/solutions/MATH-10170/artifacts/x.py", src)
         self.assertTrue(any("outside" in r for r in reasons), reasons)
 
+    def test_spec_audit_and_dead_end_are_held_for_maintainer_review(self) -> None:
+        spec_files = [(_file("submissions/solutions/MATH-10170/alice-audit.json"), SPEC_AUDIT_JSON)]
+        decision = am.evaluate_file_contents(spec_files)
+        self.assertFalse(decision)
+        self.assertIn("spec_audit", decision.reason)
+
+        dead_files = [(_file("submissions/graveyard/PHYS-0001/alice-dead-end.json"), DEAD_END_JSON)]
+        decision = am.evaluate_file_contents(dead_files)
+        self.assertFalse(decision)
+        self.assertIn("dead_end", decision.reason)
+
+        full_spec = am.evaluate_eligibility(
+            _pr(),
+            [_file("submissions/solutions/MATH-10170/alice-audit.json")],
+            _green_checks(),
+            spec_files,
+        )
+        self.assertFalse(full_spec)
+        self.assertIn("maintainer review", full_spec.reason)
+
+        full_dead = am.evaluate_eligibility(
+            _pr(),
+            [_file("submissions/graveyard/PHYS-0001/alice-dead-end.json")],
+            _green_checks(),
+            dead_files,
+        )
+        self.assertFalse(full_dead)
+        self.assertIn("maintainer review", full_dead.reason)
+
 
 class PrStateAndEligibilityTests(unittest.TestCase):
     def test_open_mergeable_pr_passes_state_guard(self) -> None:
@@ -388,12 +440,16 @@ class _FakeClient:
         self.prs: dict[int, dict] = {}
         self.open_list: list[dict] = []
         self.sha_index: dict[str, list[dict]] = {}
+        self.head_index: dict[str, list[dict]] = {}
+        self.head_calls: list[str] = []
         self.files: dict[int, list[dict]] = {}
         self.checks: dict[str, list[dict]] = {}
         self.blobs: dict[str, str] = {}
         self.comments: dict[int, list[dict]] = {}
         self.merged: list[int] = []
         self.updated: list[int] = []
+        self.problem_submissions: dict[str, list[tuple[str, dict]]] = {}
+        self.author_merges_today: dict[str, int] = {}
         self.get_pr_calls = 0
         self.check_calls = 0
         self.file_calls = 0
@@ -408,6 +464,10 @@ class _FakeClient:
 
     def prs_for_sha(self, sha: str) -> list[dict]:
         return list(self.sha_index.get(sha, []))
+
+    def open_prs_for_head(self, head: str) -> list[dict]:
+        self.head_calls.append(head)
+        return list(self.head_index.get(head, []))
 
     def list_files(self, number: int) -> list[dict]:
         self.file_calls += 1
@@ -424,6 +484,12 @@ class _FakeClient:
 
     def list_issue_comments(self, number: int) -> list[dict]:
         return list(self.comments.get(number, []))
+
+    def list_problem_submissions(self, problem_id: str) -> list[tuple[str, dict]]:
+        return list(self.problem_submissions.get(problem_id, []))
+
+    def count_author_merges_since(self, author_login: str, since_iso: str) -> int:
+        return int(self.author_merges_today.get(author_login.lower(), 0))
 
     def get_blob(self, blob_sha: str) -> str:
         return self.blobs[blob_sha]
@@ -449,9 +515,10 @@ def _list_pr(number: int, sha: str, **overrides) -> dict:
 
 
 def _ready_submission(client: _FakeClient, number: int, sha: str, *, lean: bool = False) -> None:
-    files = [_file(f"submissions/solutions/MATH-10170/alice-{number}.json", sha=f"blob-{number}")]
+    pid = f"MATH-{10170 + number}"
+    files = [_file(f"submissions/solutions/{pid}/alice-{number}.json", sha=f"blob-{number}")]
     if lean:
-        files.append(_file(f"submissions/solutions/MATH-10170/artifacts/p{number}.lean", sha=f"blob-lean-{number}"))
+        files.append(_file(f"submissions/solutions/{pid}/artifacts/p{number}.lean", sha=f"blob-lean-{number}"))
     client.files[number] = files
     checks = _green_checks()
     if lean:
@@ -459,9 +526,12 @@ def _ready_submission(client: _FakeClient, number: int, sha: str, *, lean: bool 
     elif any("artifacts" in (f["filename"]) for f in files):
         checks = _green_checks(_check("chem-bio-verify", id_=12))
     client.checks[sha] = checks
-    client.blobs[f"blob-{number}"] = SAFE_JSON
+    client.blobs[f"blob-{number}"] = (
+        f'{{"problem_id": "{pid}", "contribution_type": "reduction", '
+        f'"github_handle": "alice", "summary": "reduction {number}"}}'
+    )
     if lean:
-        client.blobs[f"blob-lean-{number}"] = "theorem t : True := by\n  trivial\n"
+        client.blobs[f"blob-lean-{number}"] = "theorem t : 1 + 1 = 2 := rfl\n"
     listed = _list_pr(number, sha)
     detailed = _pr(number=number, head={"sha": sha}, mergeable=True, mergeable_state="clean")
     client.prs[number] = detailed
@@ -485,6 +555,32 @@ class SelectAndBudgetTests(unittest.TestCase):
         prs, targeted = am.select_prs(client, sha="missing", numbers=[])
         self.assertTrue(targeted)
         self.assertEqual(prs, [])
+
+    def test_fork_pr_found_by_head_when_sha_lookup_is_empty(self) -> None:
+        # commits/{sha}/pulls returns [] for fork PRs; the head lookup finds them.
+        client = _FakeClient()
+        _ready_submission(client, 12, "fork-sha")
+        listed = client.sha_index.pop("fork-sha")
+        client.head_index["alice:submit/x"] = listed
+        prs, targeted = am.select_prs(client, sha="fork-sha", numbers=[], head="alice:submit/x")
+        self.assertTrue(targeted)
+        self.assertEqual([p["number"] for p in prs], [12])
+        self.assertEqual(client.head_calls, ["alice:submit/x"])
+
+    def test_head_lookup_ignores_pr_whose_head_moved(self) -> None:
+        client = _FakeClient()
+        _ready_submission(client, 13, "new-sha")
+        client.head_index["alice:submit/y"] = client.sha_index.pop("new-sha")
+        prs, targeted = am.select_prs(client, sha="old-sha", numbers=[], head="alice:submit/y")
+        self.assertTrue(targeted)
+        self.assertEqual(prs, [])
+
+    def test_head_lookup_skipped_when_sha_lookup_finds_pr(self) -> None:
+        client = _FakeClient()
+        _ready_submission(client, 14, "same-repo-sha")
+        prs, _ = am.select_prs(client, sha="same-repo-sha", numbers=[], head="Okidoki9903:feature")
+        self.assertEqual([p["number"] for p in prs], [14])
+        self.assertEqual(client.head_calls, [])
 
     def test_sweep_stops_at_max_merges_and_max_inspect(self) -> None:
         client = _FakeClient()
@@ -620,6 +716,79 @@ class RateLimitGuardTests(unittest.TestCase):
         self.assertTrue(am.GitHubClient._is_rate_limit_response(429, "too many requests"))
         self.assertFalse(am.GitHubClient._is_rate_limit_response(403, "Resource not accessible by integration"))
         self.assertFalse(am.GitHubClient._is_rate_limit_response(502, "rate limit mentioned in a 502 is ignored"))
+
+
+class AttributionRateLimitAndClaimGuardTests(unittest.TestCase):
+    def test_mismatched_github_handle_is_rejected_ap3(self) -> None:
+        files = [_file("submissions/solutions/MATH-10170/terencetao-fake.json")]
+        spoofed = (
+            '{"problem_id": "MATH-10170", "contribution_type": "solution", '
+            '"github_handle": "TerenceTao", "summary": "spoofed handle"}'
+        )
+        decision = am.evaluate_eligibility(
+            _pr(user={"login": "mallory"}),
+            files,
+            _green_checks(),
+            [(files[0], spoofed)],
+        )
+        self.assertFalse(decision)
+        self.assertIn("attribution mismatch", decision.reason)
+
+    def test_case_insensitive_handle_match_passes(self) -> None:
+        files = [_file("submissions/solutions/MATH-10170/alice-ok.json")]
+        body = (
+            '{"problem_id": "MATH-10170", "contribution_type": "solution", '
+            '"github_handle": "Alice", "summary": "matching handle"}'
+        )
+        decision = am.evaluate_eligibility(
+            _pr(user={"login": "alice"}),
+            files,
+            _green_checks(),
+            [(files[0], body)],
+        )
+        self.assertTrue(decision, decision.reason)
+
+    def test_per_author_daily_rate_limit_blocks_excess_merges(self) -> None:
+        client = _FakeClient()
+        client.author_merges_today["alice"] = 1
+        _ready_submission(client, 1, "sha-1")
+        _ready_submission(client, 2, "sha-2")
+        results = am.process_queue(
+            client,
+            client.open_list,
+            dry_run=False,
+            limits=am.RunLimits(max_merges=10, max_inspect=10, max_per_author_day=2),
+            update_behind=False,
+        )
+        self.assertEqual([r.number for r in results if r.merged], [1])
+        self.assertFalse(results[1].merged)
+        self.assertIn("daily auto-merge limit", results[1].reason)
+
+    def test_concurrent_solution_prs_blocked_at_merge_time_ap6(self) -> None:
+        client = _FakeClient()
+        for num, author in ((101, "alice"), (102, "bob")):
+            sha = f"sha-{num}"
+            files = [_file(f"submissions/solutions/ARXC-30100/{author}-sol.json", sha=f"b-{num}")]
+            client.files[num] = files
+            client.checks[sha] = _green_checks()
+            client.blobs[f"b-{num}"] = (
+                f'{{"problem_id": "ARXC-30100", "contribution_type": "solution", '
+                f'"github_handle": "{author}", "summary": "solution claim {num}"}}'
+            )
+            listed = _list_pr(num, sha, user={"login": author})
+            detailed = _pr(number=num, head={"sha": sha}, user={"login": author}, mergeable=True, mergeable_state="clean")
+            client.prs[num] = detailed
+            client.open_list.append(listed)
+        results = am.process_queue(
+            client,
+            client.open_list,
+            dry_run=False,
+            limits=am.RunLimits(max_merges=10, max_inspect=10, max_per_author_day=20),
+            update_behind=False,
+        )
+        self.assertEqual([r.number for r in results if r.merged], [101])
+        self.assertFalse(results[1].merged)
+        self.assertIn("merge-time claim guard", results[1].reason)
 
 
 if __name__ == "__main__":
