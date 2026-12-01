@@ -49,3 +49,16 @@ For uniform **unlabelled** trees one can also obtain arbitrarily large fixed mul
 ## Reproduction
 
 Run `python3 -B check.py` for the two explicit trees and the exact graft tests. Run `python3 -B check.py --graphs` to print the two ordinary edge lists. The standalone `energy.py` reads a JSON array of two simple graphs with integer `n` and zero-based `edges` on standard input. It returns an exact comparison and a rational separating cut. The Lean file covers the switch identities, quartic factorization and attachment algebra. The probabilistic argument and general algorithm are proved in writing.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-20328` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `LimbCertificate.lean` covering `detPair`, `leftC`, `rightC`, `leftV`, `rightV`, `leftU`, and 8 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `census.py`, `check.py`, `energy.py`.
+- **Limitations and scope:** The Lean 4 artifact `LimbCertificate.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-20328` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-20328/artifacts/noeloo6-equienergetic-limbs/LimbCertificate.lean
+(cd submissions/solutions/FORM-20328/artifacts/noeloo6-equienergetic-limbs && python3 census.py)
+(cd submissions/solutions/FORM-20328/artifacts/noeloo6-equienergetic-limbs && python3 check.py)
+(cd submissions/solutions/FORM-20328/artifacts/noeloo6-equienergetic-limbs && python3 energy.py)
+```

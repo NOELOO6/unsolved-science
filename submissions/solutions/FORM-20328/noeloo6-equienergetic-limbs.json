@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-equienergetic-limbs/README.md",
   "proof_file": "artifacts/noeloo6-equienergetic-limbs/LimbCertificate.lean",
+  "paper": "artifacts/noeloo6-equienergetic-limbs/README.md",
   "references": [
     "https://doi.org/10.22052/ijmc.2015.10844",
     "https://doi.org/10.46793/match.91-2.485T",
