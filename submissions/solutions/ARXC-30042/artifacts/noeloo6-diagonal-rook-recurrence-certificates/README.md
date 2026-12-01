@@ -64,3 +64,15 @@ Run `python3 verify.py 4 5 6 7 8 9 10 11 12` for the complete offline proof, or 
 `Moments.lean` verifies factorial integration by parts and the theorem turning a bounded-degree polynomial-row certificate into an identically zero scalar residual. The moment transfer and degree bound are derived above. The Python verifier evaluates the nine original coefficient systems exactly.
 
 [Full offline verification](https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46435038627) · [Lean compiler and axiom audit](https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46434728747)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30042` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Moments.lean` covering `moment`, `differentiated`, `factorial_step`, `by_parts`, `row_certificate` (no `sorry`, no custom axioms). Exact companion verification script(s): `sanity.py`, `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `Moments.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30042` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30042/artifacts/noeloo6-diagonal-rook-recurrence-certificates/Moments.lean
+(cd submissions/solutions/ARXC-30042/artifacts/noeloo6-diagonal-rook-recurrence-certificates && python3 sanity.py)
+(cd submissions/solutions/ARXC-30042/artifacts/noeloo6-diagonal-rook-recurrence-certificates && python3 verify.py)
+```
