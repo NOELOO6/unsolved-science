@@ -40,3 +40,16 @@ Cut the region at any joining edge. Every crossing tile must contain both ends o
 ## Reproduction
 
 Run `python3 benzel.py`, `python3 marginals.py`, and `python3 chambers.py`. Use `python3 benzel.py 4 --fixed` for the fourth quotient. The C++ transfer uses checked unsigned 128-bit arithmetic and propagates uniquely forced placements before merging states. Each such placement is common to every continuation, so the closure preserves the count, including multiplicities of coincident quotient placements. The small reproducible checks run in GitHub Actions. Lean checks the apex contradiction, bridge divisibility, binary-choice recurrence and orbit-count arithmetic. The geometric bijections and general complexity proof are given above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30194` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Trimers.lean` covering `asymmetric_apex`, `bridge`, `chamber_choices`, `rotation_residue`, `even_count` (no `sorry`, no custom axioms). Exact companion verification script(s): `benzel.py`, `chambers.py`, `marginals.py`.
+- **Limitations and scope:** The Lean 4 artifact `Trimers.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30194` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30194/artifacts/noeloo6-tribone-frontier-parity-and-gluing/Trimers.lean
+(cd submissions/solutions/ARXM-30194/artifacts/noeloo6-tribone-frontier-parity-and-gluing && python3 benzel.py)
+(cd submissions/solutions/ARXM-30194/artifacts/noeloo6-tribone-frontier-parity-and-gluing && python3 chambers.py)
+(cd submissions/solutions/ARXM-30194/artifacts/noeloo6-tribone-frontier-parity-and-gluing && python3 marginals.py)
+```

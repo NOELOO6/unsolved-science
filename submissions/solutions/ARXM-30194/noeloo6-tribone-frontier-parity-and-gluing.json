@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-tribone-frontier-parity-and-gluing/README.md",
   "proof_file": "artifacts/noeloo6-tribone-frontier-parity-and-gluing/Trimers.lean",
+  "paper": "artifacts/noeloo6-tribone-frontier-parity-and-gluing/README.md",
   "references": [
     "https://arxiv.org/abs/2206.06472v4",
     "https://arxiv.org/abs/2206.04223",
