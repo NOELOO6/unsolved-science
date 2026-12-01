@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-acyclic-join-constraints/README.md",
   "proof_file": "artifacts/noeloo6-acyclic-join-constraints/JoinCounterexample.lean",
+  "paper": "artifacts/noeloo6-acyclic-join-constraints/README.md",
   "references": [
     "https://arxiv.org/abs/1803.09930",
     "https://arxiv.org/abs/1711.03860",

@@ -37,3 +37,14 @@ Choosing one root per clause amounts to choosing one of its literals. Call a var
 Thus the optimal exponent is $n+\min b$. Equality to $n$ is equivalent to satisfiability: consistent root choices extend to a truth assignment, and a satisfying assignment supplies one true literal per clause. This gives NP-hardness even at the exact cap $N=2$, with a factor-of-two promise gap. Together with the rational LP certificate it gives NP-completeness for equality of exponents, already on this restricted family. On this family the exact fixed-budget decision is NP-complete as well. Hence a polynomial-time procedure as in the original corollary cannot provide its claimed guarantee. The four-attribute example disproves existence independently of any complexity hypothesis.
 
 The finite Lean proof treats arbitrary domains, checks the exact two-row obstruction, and exhibits the four-row witnesses. The accompanying checker enumerates projection patterns and small Boolean instances. The manuscript proves the general structural characterization and hardness reduction. General asymptotic entropic optimization under composite degree constraints is outside the exponent theorem.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30083` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `JoinCounterexample.lean` covering `RepeatPair`, `triangle_two`, `transfer_repeat`, `join_two`, `data`, `fits`, and 1 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `JoinCounterexample.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30083` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30083/artifacts/noeloo6-acyclic-join-constraints/JoinCounterexample.lean
+(cd submissions/solutions/ARXC-30083/artifacts/noeloo6-acyclic-join-constraints && python3 check.py)
+```
