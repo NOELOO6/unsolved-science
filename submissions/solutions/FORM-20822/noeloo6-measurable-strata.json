@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-measurable-strata/README.md",
   "proof_file": "artifacts/noeloo6-measurable-strata/PartitionSwap.lean",
+  "paper": "artifacts/noeloo6-measurable-strata/README.md",
   "references": [
     "https://doi.org/10.13140/rg.2.2.14387.59685",
     "https://doi.org/10.1007/s00605-021-01538-4",
