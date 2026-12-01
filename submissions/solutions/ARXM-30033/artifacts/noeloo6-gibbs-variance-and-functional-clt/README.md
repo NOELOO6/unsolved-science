@@ -39,3 +39,14 @@ With $e=1/n$ this tends to zero. The ergodic martingale CLT gives the scalar CLT
 Give $X,Y\in\{-1,1\}$ uniform marginals and correlation $0<r<1$, with joint mass $(1+rxy)/4$. Let $A,B$ condition on the respective coordinates. On the span of $e_1=X,e_2=(Y-rX)/\sqrt{1-r^2}$ they project onto $e_1$ and $r e_1+\sqrt{1-r^2}e_2$. Set $h=a e_1+e_2$, $a=-\sqrt{1-r^2}/(2r)$. Direct multiplication gives
 $$\gamma_k=-\tfrac14(1-r^2)r^{2(k-1)}\quad(k\ge1).$$
 Thus the negative sum is exactly $1/4$. The $I-A$ energy is one, and the $I-B$ energy is $(1+r^2)^2/(4r^2)\ge1$. This attains the stated constant in an irreducible positive four-state model. The exact checker also uses positive contractions which are not projections.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30033` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `GibbsBounds.lean` covering `fiber_budget`, `budget_equality`, `contraction_multiplier`, `stationary_sum_split` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `GibbsBounds.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30033` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30033/artifacts/noeloo6-gibbs-variance-and-functional-clt/GibbsBounds.lean
+(cd submissions/solutions/ARXM-30033/artifacts/noeloo6-gibbs-variance-and-functional-clt && python3 check.py)
+```
