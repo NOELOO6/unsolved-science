@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-finite-dilation-criterion/README.md",
   "proof_file": "artifacts/noeloo6-finite-dilation-criterion/CyclicFactor.lean",
+  "paper": "artifacts/noeloo6-finite-dilation-criterion/README.md",
   "references": [
     "https://arxiv.org/abs/1407.1142",
     "https://arxiv.org/abs/1504.00471",

@@ -36,3 +36,15 @@ Take an ultrafilter containing the tails of this directed set. The Banach lattic
 Let $Z_c=\{z:\|S(t)z-z\|\to0\text{ as dyadic }t\to0\}$. This is a closed invariant sublattice because the shifts preserve lattice absolute value, so it too is an $L^p$ space. On it the shifts extend to a strongly continuous positive isometric real group by dyadic approximation. To put the embedding inside $Z_c$, for dyadic $\delta>0$ form the average of $S(j2^{-l})$ over $0\le j<\delta 2^l$ at increasingly fine mesh. Reflexivity of $Z$ gives a weak-operator cluster point $A_\delta$ of these positive contractions. For dyadic $|t|\le\delta$, translating the index interval cancels all but its endpoints and yields $\|(S(t)-I)A_\delta\|\le 2|t|/\delta$. Thus $A_\delta Z\subset Z_c$. On $Z_c$ these operators converge strongly to the identity as $\delta\downarrow0$ by the continuity modulus. Take a weak-operator cluster point $P$ along $\delta=2^{-l}\downarrow0$. It is a contraction with range in $Z_c$ because this closed linear space is weakly closed, and it is the identity there. For each nonnegative dyadic $t$,
 $$QS(t)A_\delta Jx=\delta^{-1}\int_0^\delta T(t+s)x\,ds.$$
 This follows first on the finite Riemann sums and then in their weak-operator limit. Sending $\delta\downarrow0$ proves $QS(t)PJ=T(t)$. Restrict $Q$ to $Z_c$ and take $PJ$ as the embedding. Strong continuity extends the equality to every nonnegative time. The resulting product of norms is at most $C$, as asserted.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30153` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `CyclicFactor.lean` covering `wrapping_error`, `shifted_average`, `metric_ratio`, `schur_lyapunov`, `radius_discriminant` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`, `matrix_check.py`.
+- **Limitations and scope:** The Lean 4 artifact `CyclicFactor.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30153` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30153/artifacts/noeloo6-finite-dilation-criterion/CyclicFactor.lean
+(cd submissions/solutions/ARXM-30153/artifacts/noeloo6-finite-dilation-criterion && python3 check.py)
+(cd submissions/solutions/ARXM-30153/artifacts/noeloo6-finite-dilation-criterion && python3 matrix_check.py)
+```
