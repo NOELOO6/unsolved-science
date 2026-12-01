@@ -68,3 +68,14 @@ These two conclusions concern partners that are themselves Cantorvals. The earli
 ## Cumulative catalog coverage
 
 Brean0 proved the earlier counterexamples for Problems 9, 24 and 32. This cumulative submission incorporates those three results by reference and adds the five numbered questions proved above, bringing coverage from three to eight. We reran the earlier contribution’s exact verifier successfully for all three. Authorship of its proofs remains with its original contributor. [Original proofs and verifier](https://github.com/Okidoki9903/unsolved-science/tree/main/submissions/solutions/ARXM-30078/artifacts/brean0-disproofs-p9-p24-p32-achievement-sets)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30078` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Subsums.lean` covering `digit`, `representatives`, `separation`, `cylinder`, `positive_gap`, `merged_tail`, and 2 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `Subsums.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30078` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30078/artifacts/noeloo6-cantorval-partners-and-central-difference/Subsums.lean
+(cd submissions/solutions/ARXM-30078/artifacts/noeloo6-cantorval-partners-and-central-difference && python3 check.py)
+```
