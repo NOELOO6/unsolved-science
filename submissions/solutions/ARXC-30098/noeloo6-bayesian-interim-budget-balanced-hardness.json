@@ -17,6 +17,8 @@
     "https://www.cs.cmu.edu/~conitzer/amd_sbb_dsic_ir_vince.pdf",
     "https://github.com/Okidoki9903/unsolved-science/pull/802",
     "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXC-30098/interim-budget",
-    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46448861820"
-  ]
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46448861820",
+    "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXC-30098/brean0-deterministic-budget-balanced-np-complet.json"
+  ],
+  "supersedes": "ARXC-30098/brean0-deterministic-budget-balanced-np-complet"
 }
