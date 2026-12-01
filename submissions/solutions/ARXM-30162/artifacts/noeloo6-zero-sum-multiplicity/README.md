@@ -27,3 +27,16 @@ of $[m]$, translated to the four disjoint intervals of length $m$. Adjacent term
 For $q\mid d$, partition the $n$ actual vertices into $n/q$ groups of size $q$. On the groups use the one-center construction with petal size $d/q$, and replace each supervertex by its entire group. The resulting family has odd size $n/q$, every edge still occurs evenly and its copies have the required core and petal sizes. Randomly relabel all original vertices to obtain the lower fraction $q/n$ uniformly over all copies. For the upper fraction the marked vertex is in the random core with probability $q/n$; if outside it appears just once. The general lower bound stated at the start follows identically after adjoining the same $q-g$ fixed vertices to each lifted edge, and finally randomly relabeling all $n$ vertices.
 
 [ParityCertificate.lean](ParityCertificate.lean) proves the odd-family parity implication. The independent Python audit constructs the actual blocks, checks coverage by every star, verifies every edge multiplicity, and exhausts small binary labelings. The mathematical construction and optimality at unbounded parameters are proved above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30162` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `ParityCertificate.lean` covering `parity_witness` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`, `design_check.py`, `exceptional_orders.py`.
+- **Limitations and scope:** The Lean 4 artifact `ParityCertificate.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30162` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30162/artifacts/noeloo6-zero-sum-multiplicity/ParityCertificate.lean
+(cd submissions/solutions/ARXM-30162/artifacts/noeloo6-zero-sum-multiplicity && python3 check.py)
+(cd submissions/solutions/ARXM-30162/artifacts/noeloo6-zero-sum-multiplicity && python3 design_check.py)
+(cd submissions/solutions/ARXM-30162/artifacts/noeloo6-zero-sum-multiplicity && python3 exceptional_orders.py)
+```
