@@ -58,3 +58,14 @@ In fact 18 is never fixed at any e≥4: 18ᵉ has at least six digits, so the bo
 PermutedSquare.lean states global reachability and fixedness for the computable decimal borrow-count operation. Its square residue obstruction, invariant and descent bounds are kernel-checkable; the column proof identifies this implementation with Fortes's written operation. The independent Python checker performs literal rearrangement and digit subtraction. It checks all 19,431 multisets of up to six digits in bases 2 through 10, enumerates the sixteen small-base square graphs and nine decimal power graphs, and checks constructive inverse images and the Pell family.
 
 The source is Samuel Eduardo Fortes, *Uma Nova Operação Matemática*, July 2026, Conjecture 1 and §§8–9,13–14,20. The decimal large-input size estimate is Fortes's. The earlier catalog audit also identified the failed two-digit descent and the need to exclude seeds reaching 0 or 9. The present proof supplies the invariant, full image, basins and base and exponent classifications. [Source and version](https://doi.org/10.5281/zenodo.21500645) · [Earlier catalog audit](https://github.com/Okidoki9903/unsolved-science/pull/779).
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-21914` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `PermutedSquare.lean` covering `unequalPairs`, `stepDigits`, `step`, `lower`, `descent`, `allReach`, and 1 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `PermutedSquare.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-21914` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21914/artifacts/noeloo6-permuted-square/PermutedSquare.lean
+(cd submissions/solutions/FORM-21914/artifacts/noeloo6-permuted-square && python3 verify.py)
+```

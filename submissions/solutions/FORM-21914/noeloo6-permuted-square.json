@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-permuted-square/README.md",
   "proof_file": "artifacts/noeloo6-permuted-square/PermutedSquare.lean",
+  "paper": "artifacts/noeloo6-permuted-square/README.md",
   "references": [
     "https://doi.org/10.5281/zenodo.21500645",
     "https://github.com/Okidoki9903/unsolved-science/pull/779",
