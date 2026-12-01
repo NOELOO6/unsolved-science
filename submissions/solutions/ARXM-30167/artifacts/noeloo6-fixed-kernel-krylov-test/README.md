@@ -33,3 +33,14 @@ has $F(t)=T_tg_\epsilon$ for real $t$ by the group law. Local uniform integrable
 Conversely, compactly supported smooth vectors are dense. Multiply any $g$ by smooth cutoffs equal to 1 on $[-R,R]$, obtained from a fixed cutoff by dilation. Iterated distributional Leibniz gives $A_a^k(\chi_Rg)=\sum_{j=0}^k{ k\choose j}(-1)^j\chi_R^{(j)}A_a^{k-j}g$, which proves convergence in every graph seminorm. Every nonzero such compact source fails. To see this even for rough $a$, set $w=\exp(-\int_0^x a)$, so $wA_a^j g=(-1)^j(wg)^{(j)}$ locally. On a bounded interval containing the support, $wg$ is therefore a compactly supported ordinary smooth function. Some smallest moment $M_l=\int x^l wg$ is nonzero by polynomial density. If $l=0$ the inverse is nonzero on the left exterior of the support. Otherwise $wA_a^{-1}g$ is compactly supported and has $(l-1)$st moment $M_l/l$, whereas all $w A_a^j g$ have that moment zero by integration by parts. The moment on the fixed support interval is a bounded functional. This extends the earlier compact-source obstruction and proves density of failures (including near zero by scaling). Unitary conjugation transfers both topology statements to the complex coefficient.
 
 The arbitrary-coefficient determinant test and category theorem above apply even when the earlier spectral gauge is unbounded. [FINITE-RATES.md](FINITE-RATES.md) computes exact best-approximation errors in the constant case and a sharp bandlimited convergence factor. The Lean proof verifies the closure theorem for residuals with two-sided control in metric spaces. The exact checker compares Christoffel and Gram determinants and exercises the variable-coefficient residual bounds in a finite skew-adjoint realization.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30167` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `ResidualClosure.lean` covering `closure_iff_residual`, `residual_quasioptimal` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `ResidualClosure.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30167` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30167/artifacts/noeloo6-fixed-kernel-krylov-test/ResidualClosure.lean
+(cd submissions/solutions/ARXM-30167/artifacts/noeloo6-fixed-kernel-krylov-test && python3 check.py)
+```

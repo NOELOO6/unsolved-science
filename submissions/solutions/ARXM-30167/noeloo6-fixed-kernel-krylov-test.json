@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-fixed-kernel-krylov-test/README.md",
   "proof_file": "artifacts/noeloo6-fixed-kernel-krylov-test/ResidualClosure.lean",
+  "paper": "artifacts/noeloo6-fixed-kernel-krylov-test/README.md",
   "references": [
     "https://arxiv.org/html/2406.05777v2#S4",
     "https://arxiv.org/abs/2404.19698",
