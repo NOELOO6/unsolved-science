@@ -57,3 +57,14 @@ For ordinary trades the attainable lengths are exactly the integers starting at 
 The construction extends the supporting-plane idea visible in the source's two-row Lemma 6.1 by letting the first coordinate range over many additional layers while keeping a unique shift-minimal winner on the plane. The proof above treats the full parameter range. The earlier catalog contribution audited bounded weight enumeration for small games. [Earlier submission](https://github.com/Okidoki9903/unsolved-science/pull/520)
 
 [Trades.lean](Trades.lean) proves the supporting-plane alternatives and the lower bound for arbitrary finite lists of balanced winner/loser pairs satisfying the displayed basis conditions. It also verifies the attaining coordinate identity. The classification of the basis and realization with named voters are proved above. Running `python3 check.py` tests 36 games and 47,818 coalition types, reconstructs each basis from elementary weakening moves, checks its upward closure on every feasible type, enumerates balanced losing sums up to the claimed first length, and verifies the explicit trades with individual voter labels.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30163` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `Trades.lean` covering `score`, `quota`, `wins`, `basis`, `basis_contact`, `losing_contact`, and 2 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `Trades.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30163` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30163/artifacts/noeloo6-three-type-games-all-trade-lengths/Trades.lean
+(cd submissions/solutions/ARXC-30163/artifacts/noeloo6-three-type-games-all-trade-lengths && python3 check.py)
+```
