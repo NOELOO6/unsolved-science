@@ -47,3 +47,14 @@ To see it, put $m=2h-n-2$. In the window $m=O(h^{1/3})$ only the linear and quad
 ## The maximum and verification
 
 [The peak asymptotic and its lattice correction](ASYMPTOTICS.md) gives the analytic proof of Conjecture 4.22 and the first oscillatory term. The order-four census and the algebra behind the oscillation correction are formalized in `HeightCensus.lean`. The limit theorem and support cutoff are proved in writing. Run `python3 -B check.py` to reproduce 9,840 complete small matrix words, 600 independent Leibniz determinant evaluations, 70 cutoffs from exact integer arithmetic, and 471 comparisons between exact coefficient rows and the peak and oscillation formulas.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-21039` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `HeightCensus.lean` covering `signs`, `coeffs`, `order_four`, `peak`, `census`, `bins`, and 2 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `HeightCensus.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-21039` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21039/artifacts/noeloo6-height-spectrum/HeightCensus.lean
+(cd submissions/solutions/FORM-21039/artifacts/noeloo6-height-spectrum && python3 check.py)
+```

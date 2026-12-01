@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-height-spectrum/README.md",
   "proof_file": "artifacts/noeloo6-height-spectrum/HeightCensus.lean",
+  "paper": "artifacts/noeloo6-height-spectrum/README.md",
   "references": [
     "https://doi.org/10.5206/mt.v4i4.21827",
     "https://arxiv.org/abs/1907.10677",
