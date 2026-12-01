@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-soliton-collision-channels/README.md",
   "proof_file": "artifacts/noeloo6-soliton-collision-channels/PolygonTest.lean",
+  "paper": "artifacts/noeloo6-soliton-collision-channels/README.md",
   "references": [
     "https://arxiv.org/abs/1304.1182",
     "https://arxiv.org/abs/0912.1687",

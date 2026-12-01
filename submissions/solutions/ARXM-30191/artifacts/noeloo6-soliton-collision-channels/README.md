@@ -28,3 +28,14 @@ When the ports are unspecified and the lengths are binary integers, membership i
 In a general graph, for fixed compact traversal signs, the vector of signed lengths must be a gradient. Equivalently its sum along each member of a cycle basis is zero. These equations have rank the compact cycle rank, since signing the columns preserves cycle rank. After also enforcing the combinatorial vertex balances, the positive length vectors are a finite union of intersections of these linear spaces with the positive orthant. A graph with a compact cycle consequently has no such full traveling pulse for almost every length vector. For an even-degree tree all port/edge orientations with equal up and down degrees work. Root the tree and choose the upward edges at the root, and then at every other vertex condition on the already oriented parent edge. For degree $d_v$ the two possibilities for its parent have the same number of completions. The number of labeled assignments is
 $$ {d_r\choose d_r/2}\prod_{v\ne r}{d_v-1\choose d_v/2}.$$
 Here finite leaves may carry leads and all degrees include them. A vertex of odd total degree precludes a full traveling pulse.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30191` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `PolygonTest.lean` covering `endpoints`, `subsetWeights`, `signed_height`, `returns_to_start` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `PolygonTest.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30191` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30191/artifacts/noeloo6-soliton-collision-channels/PolygonTest.lean
+(cd submissions/solutions/ARXM-30191/artifacts/noeloo6-soliton-collision-channels && python3 check.py)
+```
