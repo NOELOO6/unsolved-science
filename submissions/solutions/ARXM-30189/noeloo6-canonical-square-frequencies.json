@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-canonical-square-frequencies/README.md",
   "proof_file": "artifacts/noeloo6-canonical-square-frequencies/CanonicalGaps.lean",
+  "paper": "artifacts/noeloo6-canonical-square-frequencies/README.md",
   "references": [
     "https://arxiv.org/abs/1604.06280",
     "https://arxiv.org/abs/1707.04094",

@@ -29,3 +29,14 @@ Here is an effective construction inside any prescribed rational open rectangle 
 At the rational center bound the circular movement of a point by $K\eta$ when both slopes move by at most $\eta$, where $K=\max_{(m,n)}(|m|+|n|)$ on the punctured grid. For $K>0$, take $\eta$ smaller than the minimum positive circular gap divided by $4K$ and the minimum separation among the witness lengths divided by $8K$. No circular order changes and the chosen lengths remain distinct. Intersect this closed box with the previous open restrictions by shrinking its radius, and also enforce radius $<\min(2^{-j},q_j^{-j})$ and $q_j>q_{j-1}$. These steps use only finite rational comparisons. The nested limit avoids every rational affine line, retains all recorded square witnesses and is a computable simultaneously Liouville pair. For $j$ large its rational approximants demonstrate the displayed approximation for each individual coordinate as well. No efficient bound on the search time is needed or asserted.
 
 The executable checker independently constructs each patch from its integer labels on the full canonical window, measures those intervals, and compares with the punctured circular grid. Lean checks the two-corner decomposition, the monotonicity mechanism for coincident patch labels, and the finite deletion-count arithmetic. The ergodic gap theorem is used as published.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30189` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `CanonicalGaps.lean` covering `corner_classification`, `no_repeated_patch`, `two_deletions` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `CanonicalGaps.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30189` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30189/artifacts/noeloo6-canonical-square-frequencies/CanonicalGaps.lean
+(cd submissions/solutions/ARXM-30189/artifacts/noeloo6-canonical-square-frequencies && python3 check.py)
+```
