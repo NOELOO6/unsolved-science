@@ -7,14 +7,14 @@
     "Codex (GPT-6)",
     "Lean 4.36 and an independent Python checker"
   ],
-  "summary": "Classify strong logarithmic ratio points without a pretentiousness hypothesis: for every fixed positive shift a strong point exists exactly when some integral power is exactly an archimedean twist outside a prime set of finite reciprocal sum. Reduce Conjecture 2 to ordinary strong points of a bounded-order factor with arbitrary sparse exceptional phases. Prove the exact ordinary/logarithmic atom criterion for every pretentious function.",
+  "summary": "Prove Conjecture 2 of De Koninck, Kátai and Phong and its fixed-shift extension by reducing the two strong-point notions to the same sparse-prime criterion. Every logarithmically strong point has an ordinary positive-lower-density witnessing set. A strong point exists exactly when some integral power is exactly an archimedean twist outside a prime set of finite reciprocal sum.",
   "date": "2026-12-01",
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-ratio-atoms/README.md",
   "proof_file": "artifacts/noeloo6-ratio-atoms/RatioAtoms.lean",
   "reduction": {
-    "target": "Ordinary strong-point existence for bounded-order completely multiplicative functions perturbed at reciprocal-summably many primes",
-    "argument": "A strong logarithmic atom forces a large bounded Fourier mode at every large scale. Raise the scale-dependent approximations to a common factorial power, apply the character-twist stabilization lemma, then detect atoms through the independent signed prime jumps. For sufficiency, all logarithmic Fourier modes converge and the finite-power pushforward is atomic."
+    "target": "An exact sparse-prime power criterion and finite-level frequency on all diverging multiplicative windows",
+    "argument": "Stabilize a common factorial power of the bounded Fourier modes. The signed prime law detects the sparse mismatch set. On the resulting class, moving-window Elliott gives weak convergence for every window. Tightness on exact finite level sets and a terminal window selected from any density-zero subsequence force positive ordinary lower density for each atom."
   },
   "references": [
     "https://arxiv.org/abs/1707.07817",
