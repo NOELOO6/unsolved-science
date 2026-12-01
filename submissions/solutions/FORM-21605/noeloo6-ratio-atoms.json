@@ -7,16 +7,19 @@
     "Codex (GPT-6)",
     "Lean 4.36 and an independent Python checker"
   ],
-  "summary": "For Conjecture 2 and every fixed shift, prove that a unit-modulus completely multiplicative function at finite pretentious distance from a character twist has a strong point exactly when the primes of nonzero error have convergent reciprocal sum. Determine the common limiting law, pure atomic versus atomless alternative and maximum witnessing densities. Give two necessary exclusions on a general counterexample.",
+  "summary": "Classify strong logarithmic ratio points without a pretentiousness hypothesis: for every fixed positive shift a strong point exists exactly when some integral power is exactly an archimedean twist outside a prime set of finite reciprocal sum. Reduce Conjecture 2 to ordinary strong points of a bounded-order factor with arbitrary sparse exceptional phases. Prove the exact ordinary/logarithmic atom criterion for every pretentious function.",
   "date": "2026-12-01",
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-ratio-atoms/README.md",
   "proof_file": "artifacts/noeloo6-ratio-atoms/RatioAtoms.lean",
   "reduction": {
-    "target": "Reciprocal summability of the exact prime mismatch set in each pretentious power, and the remaining non-strongly-aperiodic cases",
-    "argument": "A single Turan–Kubilius center makes shifted additive tails small in mean square. CRT gives independent signed geometric valuation differences. At infinitely many active primes the conditional independent signs force an atomless real law by Sperner. In the summable case uniform truncation in density gives actual atomic level sets."
+    "target": "Ordinary strong-point existence for bounded-order completely multiplicative functions perturbed at reciprocal-summably many primes",
+    "argument": "A strong logarithmic atom forces a large bounded Fourier mode at every large scale. Raise the scale-dependent approximations to a common factorial power, apply the character-twist stabilization lemma, then detect atoms through the independent signed prime jumps. For sufficiency, all logarithmic Fourier modes converge and the finite-power pushforward is atomic."
   },
   "references": [
+    "https://arxiv.org/abs/1707.07817",
+    "https://doi.org/10.1112/jlms.70292",
+    "https://doi.org/10.1090/S0002-9947-1988-0937247-0",
     "https://ac.inf.elte.hu/Vol_049_2019/doi/425_49.pdf",
     "https://arxiv.org/abs/1603.08453",
     "https://doi.org/10.1017/fmp.2016.6",
