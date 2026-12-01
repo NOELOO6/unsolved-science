@@ -41,3 +41,14 @@ For the planar two-spin-facilitated model FA-2f, Theorem 2.10 of the source now 
 The hosted [Lean certificate](ShellBalance.lean) checks the favorable-flow bound, reciprocal step, telescoping inequality and finite weight cancellation. The [exact finite checker](check.py) exercises entropy bounds, detailed-balance transitions and shell estimates. The infinite-volume and classification arguments are given above.
 
 A complementary finite-seed result for §6 is proved in [GROWTH.md](GROWTH.md).
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXP-30069` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `ShellBalance.lean` covering `favorable_flow`, `reciprocal_shell`, `sum_shells`, `finite_weight_ratio` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `ShellBalance.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXP-30069` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXP-30069/artifacts/noeloo6-planar-stationary-laws/ShellBalance.lean
+(cd submissions/solutions/ARXP-30069/artifacts/noeloo6-planar-stationary-laws && python3 check.py)
+```

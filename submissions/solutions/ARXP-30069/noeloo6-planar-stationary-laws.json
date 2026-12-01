@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-planar-stationary-laws/README.md",
   "proof_file": "artifacts/noeloo6-planar-stationary-laws/ShellBalance.lean",
+  "paper": "artifacts/noeloo6-planar-stationary-laws/README.md",
   "references": [
     "https://arxiv.org/abs/2510.20461",
     "https://arxiv.org/abs/2303.10640",
