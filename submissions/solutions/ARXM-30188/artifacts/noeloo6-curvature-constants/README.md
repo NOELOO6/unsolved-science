@@ -50,3 +50,14 @@ $$ \frac4{2187}D_2-E =
 The extremal fourth-derivative mass is located at $t=4/9$ and $5/9$. Positive smooth approximate point masses there show sharpness even for $C^\infty$ convex $f$ with convex second derivative. For concave second derivative add a sufficiently large positive constant to the curvature after changing sign, which leaves both error quantities unchanged. The identity also bounds the weighted mass of near-extremizers away from those locations.
 
 The [Lean certificate](CurvatureConstants.lean) checks the profile algebra and sharp Simpson deficit factorization. The [exact checker](check.py) evaluates curvature profiles, polynomial pencils and the Simpson kernels using rational arithmetic.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30188` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `CurvatureConstants.lean` covering `simpson_defect`, `simpson_upper`, `simpson_witness`, `concave_stationary`, `convex_stationary`, `concave_slope`, and 2 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `CurvatureConstants.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30188` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30188/artifacts/noeloo6-curvature-constants/CurvatureConstants.lean
+(cd submissions/solutions/ARXM-30188/artifacts/noeloo6-curvature-constants && python3 check.py)
+```
