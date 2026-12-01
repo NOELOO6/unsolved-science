@@ -45,3 +45,14 @@ Start with $[-1,1]$ and sort the finitely many active intervals by increasing ex
 Together these two directions characterize which collections of subcritical oracle rates a fully exponent-independent one-bit estimator can attain. The arguments also apply at any fixed confidence above one half after changing constants.
 
 The [Lean certificate](OneBitAdaptation.lean) proves the deterministic transcript capacity, its binomial recurrence, interval separation and the interval-diameter bound. The [exact finite checker](check.py) exercises interactive strategies and the prefix decoder. The full statistical and asymptotic arguments appear above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30137` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `OneBitAdaptation.lean` covering `leaves`, `ones`, `transcript_capacity`, `expected`, `expected_capacity`, `separated_intervals`, and 1 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `OneBitAdaptation.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30137` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30137/artifacts/noeloo6-unknown-moment-adaptation/OneBitAdaptation.lean
+(cd submissions/solutions/ARXC-30137/artifacts/noeloo6-unknown-moment-adaptation && python3 check.py)
+```
