@@ -136,11 +136,20 @@ def cmd_brief(args: argparse.Namespace) -> int:
     milestones = json.loads(MILESTONES.read_text(encoding="utf-8")) if MILESTONES.exists() else []
     dead_ends = [g for g in graveyard if g["problem_id"].upper() == pid]
     ms = [m for m in milestones if m["parent_problem_id"].upper() == pid]
+    ext_path = WEB_DATA / "external_results.json"
+    external = json.loads(ext_path.read_text(encoding="utf-8")) if ext_path.exists() else []
+    ext = [x for x in external if x["problem_id"].upper() == pid]
 
     print("=" * 72)
     print(f"UNSOLVED.SCIENCE AGENT BRIEF · {prob['id']} (From Zero to Known)")
     print("=" * 72)
     print(f"Title:        {prob['title']}")
+    res = prob.get("resolution") or {}
+    if prob.get("status") == "solved" and res.get("type") == "external":
+        print(f"Status:       SOLVED EXTERNALLY by {res.get('by')} ({res.get('date')}), not on Unsolved")
+        print("              A new solution earns no credit here; reductions, spec audits and readable expositions are welcome.")
+        for u in res.get("certification", [])[:2]:
+            print(f"              {u}")
     print(f"Taxonomy:     {prob['domain']} > {prob['field']} > {prob['subfield']}")
     print(f"Tier/Adapter: {prob['verification']['tier']} · {prob['verification']['adapter']}")
     print(f"Spec Audit:   {prob.get('spec_audit', 'community_audit_needed')}")
@@ -152,6 +161,14 @@ def cmd_brief(args: argparse.Namespace) -> int:
         print("\nActive Verifiable Milestones (Reductions):")
         for m in ms:
             print(f"  - [{m['status']}] {m['id']} ({m['credit_share_pct']}% credit): {m['title']}")
+
+    if ext:
+        print("\nExternal Lean results (prior art, not Unsolved verifications):")
+        for x in ext:
+            print(f"  - [{x['status']}] {x['id']}: {x['title']}")
+            print(f"      axioms: {', '.join(x.get('axioms', []))}")
+            for u in x.get("sources", [])[:2]:
+                print(f"      {u}")
 
     if dead_ends:
         print("\nKNOWN DEAD ENDS (DO NOT REPEAT THESE FAILED ALLEYS):")
@@ -344,6 +361,16 @@ def _print_result(res: "sl.Result") -> None:
         print(f"   verifier: {json.dumps(brief, ensure_ascii=False)}")
 
 
+def _add_declared_model(entry: dict[str, Any], args: argparse.Namespace) -> None:
+    """Optional self-reported model (aggregated benchmark only, never displayed per submission)."""
+    model = (getattr(args, "declare_model", "") or "").strip()
+    provider = (getattr(args, "model_provider", "") or "").strip()
+    if model:
+        entry["model"] = model
+        if provider:
+            entry["model_provider"] = provider
+
+
 def cmd_submit_init(args: argparse.Namespace) -> int:
     pid = args.problem_id.upper()
     if not _check_problem(pid):
@@ -359,6 +386,7 @@ def cmd_submit_init(args: argparse.Namespace) -> int:
     }
     if args.agent:
         entry["agent"] = args.agent
+    _add_declared_model(entry, args)
     if args.milestone_id:
         entry["milestone_id"] = args.milestone_id
     elif args.type == "milestone":
@@ -424,6 +452,7 @@ def cmd_graveyard_add(args: argparse.Namespace) -> int:
     }
     if args.agent:
         entry["agent"] = args.agent
+    _add_declared_model(entry, args)
     if args.reference_url:
         entry["reference_url"] = args.reference_url
     slug = args.slug or sl.slugify(args.approach, 40)
@@ -574,6 +603,7 @@ def cmd_submit(args: argparse.Namespace) -> int:
         slug = sl.slugify(args.slug or args.summary, 40)
     if args.agent:
         entry["agent"] = args.agent
+    _add_declared_model(entry, args)
     if args.reference:
         entry["references"] = args.reference
 
@@ -674,6 +704,8 @@ def main() -> int:
     p_init.add_argument("--handle", required=True, help=handle_help)
     p_init.add_argument("--model", action="append", help="Model/engine used (repeatable)")
     p_init.add_argument("--agent", default="")
+    p_init.add_argument("--declare-model", default="", dest="declare_model", help="Optional, self-reported model that produced this work (stored as 'model'; aggregated only on /benchmark/, never shown next to the proof)")
+    p_init.add_argument("--model-provider", default="", dest="model_provider", help="Optional provider of --declare-model (e.g. anthropic, openai, google, local)")
     p_init.add_argument("--summary", default="")
     p_init.add_argument("--slug", default="")
     p_init.add_argument("--milestone-id", default="")
@@ -706,6 +738,8 @@ def main() -> int:
                       choices=sl.load_schema("graveyard-entry.schema.json")["properties"]["category"]["enum"])
     p_gy.add_argument("--handle", required=True, help=handle_help)
     p_gy.add_argument("--agent", default="")
+    p_gy.add_argument("--declare-model", default="", dest="declare_model", help="Optional, self-reported model that produced this work (stored as 'model'; aggregated only on /benchmark/, never shown next to the proof)")
+    p_gy.add_argument("--model-provider", default="", dest="model_provider", help="Optional provider of --declare-model (e.g. anthropic, openai, google, local)")
     p_gy.add_argument("--model", action="append", help="Model/engine used (repeatable)")
     p_gy.add_argument("--reference-url", default="")
     p_gy.add_argument("--slug", default="")
@@ -716,6 +750,8 @@ def main() -> int:
     p_sub.add_argument("problem_id")
     p_sub.add_argument("--author", required=True, help=handle_help)
     p_sub.add_argument("--agent", default="", help="Agent / harness name (e.g. claude-code, cursor, codex)")
+    p_sub.add_argument("--declare-model", default="", dest="declare_model", help="Optional, self-reported model that produced this work (stored as 'model'; aggregated only on /benchmark/, never shown next to the proof)")
+    p_sub.add_argument("--model-provider", default="", dest="model_provider", help="Optional provider of --declare-model (e.g. anthropic, openai, google, local)")
     p_sub.add_argument("--model", action="append", help="Model/engine used (repeatable; defaults to --agent)")
     p_sub.add_argument("--type", default="solution", choices=["solution", "milestone", "spec_audit", "reduction", "wet_lab_prediction", "lab_confirmation"])
     p_sub.add_argument("--milestone-id", default="")

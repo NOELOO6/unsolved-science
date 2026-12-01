@@ -34,7 +34,10 @@ jobs:
 
       - name: Verify contributor submissions changed in this PR (schema + catalog + real verifier run)
         if: github.event_name == 'pull_request'
-        run: python scripts/verify_submissions.py --base "origin/${{ github.base_ref }}"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login || '' }}
+        run: python scripts/verify_submissions.py --base "origin/${BASE_REF}"
 
       - name: Verify every submission in the repository
         if: github.event_name != 'pull_request'
@@ -62,8 +65,14 @@ jobs:
       - name: Reference baseline - Tier 2 HLTH-0001 (nowcasting WIS, public dev set)
         run: python tools/unsolved.py verify HLTH-0001 verifiers/hlth-0001-nowcasting/example_baseline_submission.json
 
+      - name: External Lean results annotations (catalog ids, statuses, sources)
+        run: python tests/test_external_results.py
+
       - name: First-verified-wins claim guard tests (duplicate milestones, replications, spec audits)
         run: python tests/test_claim_guard.py
+
+      - name: Attribution guard tests (PR author match, unattributed fallback, 0 points)
+        run: python tests/test_attribution_guard.py
 
       - name: Soft claim / lease tests (parsing, expiry, collisions, TTL clamp)
         run: python tests/test_leases.py
@@ -83,8 +92,14 @@ jobs:
       - name: Verified breakthroughs showcase (Lean 4 + registered verifiers only; no broken paths)
         run: python tests/test_verified_showcase.py
 
+      - name: Verified solved count and unverified-claim accounting (audit #2)
+        run: python tests/test_verified_solved_count.py
+
       - name: Empirical / wet-lab track (prediction cards, lab confirmations, backwards compatibility, UI hooks)
         run: python tests/test_empirical_track.py
+
+      - name: Optional self-reported model field and aggregated /benchmark/ (validation, threshold, never shown per proof or profile)
+        run: python tests/test_model_benchmark.py
 
       - name: Zenodo packaging and publish helpers (dry-run bundles, metadata, mocked API)
         run: python tests/test_zenodo_publish.py

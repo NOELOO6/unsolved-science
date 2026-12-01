@@ -12,8 +12,10 @@ from __future__ import annotations
 
 import argparse
 import base64
+import datetime as dt
 import json
 import os
+import pathlib
 import re
 import sys
 import time
@@ -22,6 +24,11 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from typing import Any, Iterable
+
+_TOOLS_DIR = str(pathlib.Path(__file__).resolve().parents[2] / "tools")
+if _TOOLS_DIR not in sys.path:
+    sys.path.insert(0, _TOOLS_DIR)
+import claim_guard  # noqa: E402
 
 API_ROOT = "https://api.github.com"
 DEFAULT_REPO = os.environ.get("GITHUB_REPOSITORY", "Okidoki9903/unsolved-science")
@@ -39,6 +46,7 @@ BLOCKING_CHECK_CONCLUSIONS = frozenset({
     "startup_failure",
 })
 SUBMISSION_KIND = frozenset({"solutions", "graveyard"})
+NON_AUTOMERGE_CONTRIBUTION_TYPES = frozenset({"spec_audit", "dead_end"})
 PROBLEM_ID_RE = re.compile(r"^[A-Z]+-[0-9]+$")
 SECRET_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("github token", re.compile(r"ghp_[A-Za-z0-9]{20,}")),
@@ -69,6 +77,7 @@ RETRY_SLEEP_SECONDS = 3
 MERGEABILITY_RETRY_SECONDS = 2
 DEFAULT_MAX_MERGES_PER_RUN = 80
 DEFAULT_MAX_INSPECT_PER_RUN = 200
+DEFAULT_MAX_MERGES_PER_AUTHOR_DAY = 20
 # Stop a sweep while we still have headroom; never ride the limiter down to a 403.
 RATE_LIMIT_STOP_REMAINING = 100
 # List payloads and freshly opened PRs omit mergeable / use "unknown".
@@ -379,14 +388,107 @@ def scan_text_safety(path: str, content: str) -> list[str]:
     return reasons
 
 
-def evaluate_file_contents(files_with_content: Iterable[tuple[dict[str, Any], str]]) -> Decision:
-    reasons: list[str] = []
+def is_submission_json_path(path: str) -> bool:
+    """True for submissions/{solutions,graveyard}/<ID>/<file>.json (artifacts/ excluded)."""
+    if not allowed_submission_path(path):
+        return False
+    parts = path.split("/")
+    return len(parts) == 4 and parts[3].endswith(".json")
+
+
+def parse_submission_blobs(
+    files_with_content: Iterable[tuple[dict[str, Any], str]],
+) -> Decision | list[tuple[str, dict[str, Any]]]:
+    """Parse all top-level submission JSON files from loaded blobs."""
+    parsed: list[tuple[str, dict[str, Any]]] = []
     for item, content in files_with_content:
+        path = item.get("filename") or item.get("path") or ""
+        if not is_submission_json_path(path):
+            continue
+        try:
+            data = json.loads(content)
+        except json.JSONDecodeError as exc:
+            return Decision(False, f"{path} is not valid JSON: {exc}")
+        if not isinstance(data, dict):
+            return Decision(False, f"{path} must be a JSON object")
+        parsed.append((path, data))
+    return parsed
+
+
+def evaluate_attribution(
+    pr: dict[str, Any],
+    submissions: list[tuple[str, dict[str, Any]]],
+) -> Decision:
+    """Require github_handle == pr.user.login (case-insensitive) for every submission JSON."""
+    if not submissions:
+        return Decision(True, "no submission JSON files")
+    author = ((pr.get("user") or {}).get("login") or "").strip()
+    if not author:
+        return Decision(False, "PR author login is missing (cannot verify attribution)")
+    for path, data in submissions:
+        handle = str(data.get("github_handle") or "").strip()
+        if not handle:
+            return Decision(False, f"{path} is missing github_handle")
+        if handle.lower() != author.lower():
+            return Decision(
+                False,
+                f"attribution mismatch in {path}: github_handle '{handle}' != PR author '@{author}'",
+            )
+    return Decision(True, "attribution matches PR author")
+
+
+def evaluate_merge_time_claim_guard(
+    submissions: list[tuple[str, dict[str, Any]]],
+    existing: list[tuple[str, dict[str, Any]]],
+) -> Decision:
+    """Re-run first-verified-wins claim_guard at merge time against current main + earlier merges."""
+    accepted: list[tuple[str, dict[str, Any]]] = []
+    for path, data in sorted(submissions, key=lambda pair: pair[0]):
+        if "/solutions/" not in f"/{path}":
+            continue
+        errors, _review = claim_guard.check(path, data, existing + accepted)
+        if errors:
+            return Decision(False, f"merge-time claim guard rejected {path}: {errors[0]}")
+        accepted.append((path, data))
+    return Decision(True, "merge-time claim guard passed")
+
+
+def evaluate_contribution_types(files_with_content: Iterable[tuple[dict[str, Any], str]]) -> Decision:
+    """Hold spec_audit and dead_end submissions (including graveyard/) for maintainer review.
+
+    Only machine-checked contributions may auto-merge; spec audits and dead ends require
+    a human reviewer before merge (matching CONTRIBUTING.md).
+    """
+    for item, content in files_with_content:
+        path = item.get("filename") or item.get("path") or ""
+        parts = path.split("/")
+        if len(parts) >= 2 and parts[0] == "submissions" and parts[1] == "graveyard":
+            return Decision(False, f"{path} is a graveyard/dead_end submission (requires maintainer review)")
+        if len(parts) == 4 and parts[0] == "submissions" and parts[1] == "solutions" and parts[3].endswith(".json"):
+            try:
+                data = json.loads(content)
+            except json.JSONDecodeError as exc:
+                return Decision(False, f"{path} is not valid JSON: {exc}")
+            if not isinstance(data, dict):
+                return Decision(False, f"{path} must be a JSON object")
+            ctype = str(data.get("contribution_type") or "").strip()
+            if ctype in NON_AUTOMERGE_CONTRIBUTION_TYPES:
+                return Decision(
+                    False,
+                    f"{path} has contribution_type={ctype!r} (not auto-merged; requires maintainer review)",
+                )
+    return Decision(True, "contribution types eligible for auto-merge")
+
+
+def evaluate_file_contents(files_with_content: Iterable[tuple[dict[str, Any], str]]) -> Decision:
+    rows = list(files_with_content)
+    reasons: list[str] = []
+    for item, content in rows:
         path = item.get("filename") or item.get("path") or "<unknown>"
         reasons.extend(scan_text_safety(path, content))
     if reasons:
         return Decision(False, "; ".join(reasons))
-    return Decision(True, "static safety checks passed")
+    return evaluate_contribution_types(rows)
 
 
 def already_thanked(comments: Iterable[dict[str, Any]]) -> bool:
@@ -618,6 +720,11 @@ class GitHubClient:
             extra_headers={"Accept": "application/vnd.github.groot-preview+json"},
         ) or []
 
+    def open_prs_for_head(self, head: str) -> list[dict[str, Any]]:
+        """Open PRs whose head is `owner:branch` (works for fork PRs)."""
+        query = urllib.parse.quote(head, safe=":")
+        return self._request("GET", f"/repos/{self.repo}/pulls?state=open&head={query}") or []
+
     def list_files(self, number: int) -> list[dict[str, Any]]:
         return self._paginate(f"/repos/{self.repo}/pulls/{number}/files")
 
@@ -626,6 +733,45 @@ class GitHubClient:
 
     def list_issue_comments(self, number: int) -> list[dict[str, Any]]:
         return self._paginate(f"/repos/{self.repo}/issues/{number}/comments")
+
+    def list_problem_submissions(self, problem_id: str) -> list[tuple[str, dict[str, Any]]]:
+        """Load merged submission JSONs on main for one problem_id via Contents + Blobs API."""
+        dir_path = f"submissions/solutions/{problem_id}"
+        try:
+            entries = self._request("GET", f"/repos/{self.repo}/contents/{dir_path}?ref=main")
+        except GitHubError as exc:
+            if exc.status == 404:
+                return []
+            raise
+        if not isinstance(entries, list):
+            return []
+        out: list[tuple[str, dict[str, Any]]] = []
+        for entry in entries:
+            if not isinstance(entry, dict) or entry.get("type") != "file":
+                continue
+            name = str(entry.get("name") or "")
+            if not name.endswith(".json"):
+                continue
+            sha = str(entry.get("sha") or "")
+            rel_path = str(entry.get("path") or f"{dir_path}/{name}")
+            if not sha:
+                continue
+            try:
+                data = json.loads(self.get_blob(sha))
+            except (GitHubError, json.JSONDecodeError):
+                continue
+            if isinstance(data, dict):
+                out.append((rel_path, data))
+        return out
+
+    def count_author_merges_since(self, author_login: str, since_iso: str) -> int:
+        """Count PRs by `author_login` merged on or after `since_iso` (ISO-8601 UTC)."""
+        q = urllib.parse.quote(
+            f"repo:{self.repo} is:pr is:merged author:{author_login} merged:>={since_iso}",
+            safe="",
+        )
+        data = self._request("GET", f"/search/issues?q={q}&per_page=1") or {}
+        return int(data.get("total_count") or 0)
 
     def get_blob(self, blob_sha: str) -> str:
         data = self._request("GET", f"/repos/{self.repo}/git/blobs/{blob_sha}")
@@ -733,9 +879,16 @@ def evaluate_eligibility(
     if not checks:
         return checks
     if file_contents is not None:
-        safety = evaluate_file_contents(file_contents)
+        loaded = list(file_contents)
+        safety = evaluate_file_contents(loaded)
         if not safety:
             return safety
+        parsed = parse_submission_blobs(loaded)
+        if isinstance(parsed, Decision):
+            return parsed
+        attr = evaluate_attribution(pr, parsed)
+        if not attr:
+            return attr
     return Decision(True, "eligible")
 
 
@@ -781,6 +934,10 @@ def process_pr(
     dry_run: bool,
     check_runs: list[dict[str, Any]] | None = None,
     update_behind: bool = False,
+    accepted_in_run: list[tuple[str, dict[str, Any]]] | None = None,
+    author_merges_today: dict[str, int] | None = None,
+    max_per_author_day: int | None = None,
+    today_utc_iso: str | None = None,
 ) -> MergeResult:
     number = int(pr["number"])
     sha = ((pr.get("head") or {}).get("sha")) or ""
@@ -828,6 +985,44 @@ def process_pr(
     if not safety:
         return MergeResult(number, False, safety.reason, sha)
 
+    submissions = parse_submission_blobs(contents)
+    if isinstance(submissions, Decision):
+        return MergeResult(number, False, submissions.reason, sha)
+    attr = evaluate_attribution(pr, submissions)
+    if not attr:
+        return MergeResult(number, False, attr.reason, sha)
+
+    author_login = ((pr.get("user") or {}).get("login") or "").strip()
+    if max_per_author_day is not None and max_per_author_day > 0 and author_login:
+        author_key = author_login.lower()
+        cache = author_merges_today if author_merges_today is not None else {}
+        if author_key not in cache:
+            since = today_utc_iso or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT00:00:00Z")
+            cache[author_key] = client.count_author_merges_since(author_login, since)
+        if cache[author_key] >= max_per_author_day:
+            return MergeResult(
+                number,
+                False,
+                f"author @{author_login} reached daily auto-merge limit ({cache[author_key]}/{max_per_author_day})",
+                sha,
+            )
+
+    sol_pids = sorted({
+        str(data.get("problem_id") or "")
+        for path, data in submissions
+        if "/solutions/" in f"/{path}" and data.get("problem_id")
+    })
+    if sol_pids:
+        existing_main: list[tuple[str, dict[str, Any]]] = []
+        for pid in sol_pids:
+            existing_main.extend(client.list_problem_submissions(pid))
+        cg_decision = evaluate_merge_time_claim_guard(
+            submissions,
+            existing_main + list(accepted_in_run or []),
+        )
+        if not cg_decision:
+            return MergeResult(number, False, cg_decision.reason, sha)
+
     pr = refresh_mergeability(client, pr)
     sha = ((pr.get("head") or {}).get("sha")) or sha
     state = evaluate_pr_state(pr)
@@ -850,6 +1045,11 @@ def process_pr(
         try:
             result = client.squash_merge(number, sha=current_sha, title=title)
             if result and result.get("merged"):
+                if accepted_in_run is not None:
+                    accepted_in_run.extend(submissions)
+                if author_merges_today is not None and author_login:
+                    akey = author_login.lower()
+                    author_merges_today[akey] = author_merges_today.get(akey, 0) + 1
                 if not already_thanked(client.list_issue_comments(number)):
                     try:
                         client.post_comment(number, thank_you_body(pr))
@@ -879,10 +1079,19 @@ def process_pr(
     return MergeResult(number, False, last_error, current_sha)
 
 
-def select_prs(client: GitHubClient, *, sha: str | None, numbers: list[int]) -> tuple[list[dict[str, Any]], bool]:
+def select_prs(
+    client: GitHubClient,
+    *,
+    sha: str | None,
+    numbers: list[int],
+    head: str | None = None,
+) -> tuple[list[dict[str, Any]], bool]:
     """Return (prs, targeted).
 
     targeted=True for --pr / --sha (workflow_run): inspect only those PRs.
+    commits/{sha}/pulls returns [] for fork PRs, so when `head`
+    (`owner:branch` from the workflow_run payload) is given, look the PR up
+    by head as well, keeping only PRs whose head is still `sha`.
     If a head SHA has no open PR, return an empty list — do NOT fall back to
     a 1,000+ PR sweep (the scheduled job covers that).
     """
@@ -890,6 +1099,12 @@ def select_prs(client: GitHubClient, *, sha: str | None, numbers: list[int]) -> 
         return [client.get_pr(n) for n in numbers], True
     if sha:
         found = [pr for pr in client.prs_for_sha(sha) if pr.get("state") in (None, "open")]
+        if not found and head:
+            found = [
+                pr
+                for pr in client.open_prs_for_head(head)
+                if pr.get("state") in (None, "open") and (pr.get("head") or {}).get("sha") == sha
+            ]
         if found:
             # commits/{sha}/pulls may omit mergeable; process_pr refreshes later.
             return found, True
@@ -902,6 +1117,7 @@ def select_prs(client: GitHubClient, *, sha: str | None, numbers: list[int]) -> 
 class RunLimits:
     max_merges: int = DEFAULT_MAX_MERGES_PER_RUN
     max_inspect: int = DEFAULT_MAX_INSPECT_PER_RUN
+    max_per_author_day: int = DEFAULT_MAX_MERGES_PER_AUTHOR_DAY
 
 
 def env_int(name: str, default: int) -> int:
@@ -931,6 +1147,12 @@ def process_queue(
     results: list[MergeResult] = []
     merged = 0
     inspected = 0
+    accepted_in_run: list[tuple[str, dict[str, Any]]] = []
+    author_merges_today: dict[str, int] = {}
+    max_per_author_day = (
+        limits.max_per_author_day if limits is not None else env_int("MAX_MERGES_PER_AUTHOR_DAY", DEFAULT_MAX_MERGES_PER_AUTHOR_DAY)
+    )
+    today_utc_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT00:00:00Z")
     for pr in prs:
         if limits and merged >= limits.max_merges:
             remaining = len(prs) - (len(results))
@@ -971,6 +1193,10 @@ def process_queue(
                 dry_run=dry_run,
                 check_runs=check_runs,
                 update_behind=update_behind,
+                accepted_in_run=accepted_in_run,
+                author_merges_today=author_merges_today,
+                max_per_author_day=max_per_author_day,
+                today_utc_iso=today_utc_iso,
             )
         except RateLimitBudgetExhausted as exc:
             print(f"rate-limit guard: {exc}; pausing sweep so we never hit a 403", flush=True)
@@ -992,6 +1218,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Squash-merge eligible submissions/ PRs.")
     parser.add_argument("--repo", default=DEFAULT_REPO, help="owner/name")
     parser.add_argument("--sha", default=os.environ.get("WORKFLOW_HEAD_SHA") or "", help="only PRs whose head is this commit")
+    parser.add_argument(
+        "--head",
+        default=os.environ.get("WORKFLOW_HEAD_REF") or "",
+        help="owner:branch of the --sha PR (finds fork PRs that commits/{sha}/pulls misses)",
+    )
     parser.add_argument("--pr", action="append", type=int, default=[], help="specific PR number (repeatable)")
     parser.add_argument("--dry-run", action="store_true", help="evaluate only; do not merge or comment")
     parser.add_argument("--token", default="", help="override token (default: GITHUB_TOKEN env)")
@@ -1007,6 +1238,12 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help=f"max check-run inspections per sweep (default {DEFAULT_MAX_INSPECT_PER_RUN}, or MAX_INSPECT_PER_RUN)",
     )
+    parser.add_argument(
+        "--max-per-author-day",
+        type=int,
+        default=None,
+        help=f"max auto-merges per PR author per UTC day (default {DEFAULT_MAX_MERGES_PER_AUTHOR_DAY}, or MAX_MERGES_PER_AUTHOR_DAY)",
+    )
     args = parser.parse_args(argv)
 
     token = args.token or os.environ.get("GITHUB_TOKEN") or os.environ.get("AUTO_MERGE_TOKEN") or ""
@@ -1016,7 +1253,7 @@ def main(argv: list[str] | None = None) -> int:
 
     client = GitHubClient(token, args.repo)
     try:
-        prs, targeted = select_prs(client, sha=args.sha or None, numbers=args.pr)
+        prs, targeted = select_prs(client, sha=args.sha or None, numbers=args.pr, head=args.head or None)
     except RateLimitBudgetExhausted as exc:
         print(f"rate-limit guard: {exc}", flush=True)
         print("done: merged=0 skipped=0", flush=True)
@@ -1030,6 +1267,7 @@ def main(argv: list[str] | None = None) -> int:
         limits = RunLimits(
             max_merges=args.max_merges or env_int("MAX_MERGES_PER_RUN", DEFAULT_MAX_MERGES_PER_RUN),
             max_inspect=args.max_inspect or env_int("MAX_INSPECT_PER_RUN", DEFAULT_MAX_INSPECT_PER_RUN),
+            max_per_author_day=args.max_per_author_day or env_int("MAX_MERGES_PER_AUTHOR_DAY", DEFAULT_MAX_MERGES_PER_AUTHOR_DAY),
         )
         print(
             f"sweeping {len(prs)} open PR(s) with max-merges={limits.max_merges} "
