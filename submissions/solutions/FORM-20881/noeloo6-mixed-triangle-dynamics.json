@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-mixed-triangle-dynamics/README.md",
   "proof_file": "artifacts/noeloo6-mixed-triangle-dynamics/TriangleDynamics.lean",
+  "paper": "artifacts/noeloo6-mixed-triangle-dynamics/README.md",
   "references": [
     "https://doi.org/10.5281/zenodo.22915054",
     "https://github.com/Okidoki9903/unsolved-science/pull/1211",
