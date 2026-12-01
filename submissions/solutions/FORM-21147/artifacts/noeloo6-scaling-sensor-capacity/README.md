@@ -51,3 +51,14 @@ The source's particular finite-message-passing implementation is an example of a
 The exact fixed-capacity sensor model and earlier large-deviation analysis are due to [Murayama and Davis](https://arxiv.org/abs/0812.2726). The question addressed here is their later growing-capacity proposal in [§V and Figure 6](https://www.jmis.org/archive/view_article?pid=jmis-3-2-21). The fixed-capacity rate–distortion application is also discussed in [their NeurIPS paper](https://papers.neurips.cc/paper/2801-rate-distortion-codes-in-sensor-networks-a-system-level-analysis.pdf). The [earlier catalog audit](https://github.com/Okidoki9903/unsolved-science/pull/2044) identified the source without settling the growing-capacity question.
 
 The Lean certificate checks the finite antipodal optimization identity and arbitrary label-selection bound, channel composition and normalized inequalities. The asymptotic proof is in this manuscript. The independent Python checker compares all decoder-distance classes through eight bits, verifies conditional mask agreement and checks 608 majority-tail bounds with exact rational arithmetic.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-21147` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `OneBitCode.lean` covering `antipodalOpt`, `oneBitBound`, `compositeBias`, `tiltSandwich` (no `sorry`, no custom axioms). Exact companion verification script(s): `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `OneBitCode.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-21147` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21147/artifacts/noeloo6-scaling-sensor-capacity/OneBitCode.lean
+(cd submissions/solutions/FORM-21147/artifacts/noeloo6-scaling-sensor-capacity && python3 verify.py)
+```

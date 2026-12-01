@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-scaling-sensor-capacity/README.md",
   "proof_file": "artifacts/noeloo6-scaling-sensor-capacity/OneBitCode.lean",
+  "paper": "artifacts/noeloo6-scaling-sensor-capacity/README.md",
   "references": [
     "https://www.jmis.org/archive/view_article?pid=jmis-3-2-21",
     "https://arxiv.org/abs/0812.2726",
