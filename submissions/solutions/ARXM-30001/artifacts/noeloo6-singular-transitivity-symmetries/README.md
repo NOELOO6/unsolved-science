@@ -34,3 +34,7 @@ For $w\in V$ the rank of $[w,V]$ is the dimension of the span of the $v_i$ for w
 python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30001/artifacts/noeloo6-singular-transitivity-symmetries/AbnormalPencil.lean
 (cd submissions/solutions/ARXM-30001/artifacts/noeloo6-singular-transitivity-symmetries && python3 check.py)
 ```
+
+## Companion Rank-2 Analysis
+
+The companion subfolder [`rank-two-question/`](rank-two-question/README.md) analyzes the rank-2 regime of Agrachev's Question V (`RankTwoRigidity.lean`, 29 Lean 4.36 declarations audited with `leanchecker` under standard axioms only, and exact-rational `rank-two-question/check.py`): establishing the algebraic weak-characteristic dichotomy for rank-2 graded nilpotent symbols, rigidity for strongly equiregular rank-2 distributions (and dim-3 non-transitivity), real-analytic generic non-Goursat rigidity alongside an explicit polynomial 4D singularly transitive distribution with $\operatorname{sym}_{C^\infty} \cong \mathfrak{sl}(3,\mathbb{R})$, a polynomial $\mathbb{R}^5$ refutation of Agrachev's rank-2 converse expectation ($\dim \operatorname{sym}_{C^\infty} \le 28$), and a $\pi$-periodic real-analytic $\mathbb{R}^5$ example separating $\dim \operatorname{sym}_{C^\omega} \le 14$ from an infinite-dimensional commuting $C^\infty$ symmetry subgroup $\mathbb{R}^\mathbb{Z}$ with open-dense singular transitivity (while noting the two genuinely open non-equiregular rank-2 boundary cases).
