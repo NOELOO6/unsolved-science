@@ -33,3 +33,15 @@ The angular Jacobian is $t^{-1}(1+s^2/(2t^2)+O(t^{-4}))$. For $e=h/t$ and fixed 
 The proof of tail inversion, including a complete equivalence criterion, is in [INVERSE.md](INVERSE.md). The [Lean certificate](EscapeIdentities.lean) checks the finite-difference and phase identities. The [exact finite checker](check.py) also compares the gap formula directly to unfolded trajectories.
 
 A [numerical quadrature cross-check](asymptotics.py) tests (2) against (1) at 24 times, including the narrow neighborhoods of integer multiples of the height.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30158` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `EscapeIdentities.lean` covering `pulse`, `phase_mean`, `phase_second_moment`, `endpoint_recovers_length_square`, `two_gap_cost` (no `sorry`, no custom axioms). Exact companion verification script(s): `asymptotics.py`, `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `EscapeIdentities.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30158` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30158/artifacts/noeloo6-rectangular-escape-inversion/EscapeIdentities.lean
+(cd submissions/solutions/ARXM-30158/artifacts/noeloo6-rectangular-escape-inversion && python3 asymptotics.py)
+(cd submissions/solutions/ARXM-30158/artifacts/noeloo6-rectangular-escape-inversion && python3 check.py)
+```
