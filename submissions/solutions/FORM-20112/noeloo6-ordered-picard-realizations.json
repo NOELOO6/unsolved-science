@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-ordered-picard-realizations/README.md",
   "proof_file": "artifacts/noeloo6-ordered-picard-realizations/OrderedPicard.lean",
+  "paper": "artifacts/noeloo6-ordered-picard-realizations/README.md",
   "references": [
     "https://doi.org/10.32219/isms.70.2_221",
     "https://doi.org/10.4064/cm-7-1-41-43",

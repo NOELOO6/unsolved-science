@@ -72,3 +72,14 @@ For a concrete distinction, attach to \(p\) disjoint finite chains of lengths \(
 ## Verification
 
 OrderedPicard.lean proves the ultrametric and contraction inequalities for general radius functions, the obstruction to mixing hitting and nonhitting points on one side, and the uniform-capture argument. The order extension, completeness and infinite-component classifications have the proofs above. The exact finite verifier constructs linear realizations for all 1,442 rooted labeled maps with the root fixed at label zero through six points and checks 1,365 fixed-point/order cases for prescribed finite chains.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-20112` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `OrderedPicard.lean` covering `starSymm`, `strongTriangle`, `starContract`, `hittingObstruction`, `uniformCapture` (no `sorry`, no custom axioms). Exact companion verification script(s): `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `OrderedPicard.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-20112` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-20112/artifacts/noeloo6-ordered-picard-realizations/OrderedPicard.lean
+(cd submissions/solutions/FORM-20112/artifacts/noeloo6-ordered-picard-realizations && python3 verify.py)
+```
