@@ -18,5 +18,6 @@
     "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXM-30039/unbowedgod-fcfs-two-server-tv-gap-lean4.json",
     "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/ARXM-30039/mixing-queues",
     "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46542050982"
-  ]
+  ],
+  "supersedes": "ARXM-30039/unbowedgod-fcfs-two-server-tv-gap-lean4"
 }
