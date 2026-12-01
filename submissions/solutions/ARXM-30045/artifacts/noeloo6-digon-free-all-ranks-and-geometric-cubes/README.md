@@ -32,3 +32,15 @@ Every ordinary two-face comes from an edge of $P$. It frees exactly its two vert
 Run `python3 check.py`. It builds the faces and three-colored flag graphs of 24 examples, then recursively forces every possible automorphism from the image of a single flag. It independently obtains the full group orders for $m=7,8$ and every $k=3,\ldots,14$. The proof above establishes the unbounded parameter ranges. `FlagOrbits.lean` checks the arithmetic coverage, uniqueness of a flag-graph automorphism from its action at one flag, preservation of the orbit quotient, and the induction on allowable polygon sizes. The geometric construction and the identification of higher sections are proved in the text.
 
 The existing solution by unbowedgod answers Problem 15 with the join of two squares. Its face lattice consists of the 100 ordered pairs of square faces. A facet is a square joined to an edge. At a square-side vertex its vertex figure has $4\cdot4=16$ faces, while at an edge-side vertex it has $10\cdot2=20$. Factor interchange and dihedral symmetry make all facets and all vertex figures of the entire join mutually isomorphic within each type. The checker reproduces these distinct facet vertex-figure counts. [Accepted Problem 15 proof](https://github.com/Okidoki9903/unsolved-science/pull/664)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30045` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `FlagOrbits.lean` covering `every_large_count`, `flag_count`, `walk`, `commute_walk`, `determined_at_flag`, `power_counts`, and 2 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`, `realizations.py`.
+- **Limitations and scope:** The Lean 4 artifact `FlagOrbits.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30045` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30045/artifacts/noeloo6-digon-free-all-ranks-and-geometric-cubes/FlagOrbits.lean
+(cd submissions/solutions/ARXM-30045/artifacts/noeloo6-digon-free-all-ranks-and-geometric-cubes && python3 check.py)
+(cd submissions/solutions/ARXM-30045/artifacts/noeloo6-digon-free-all-ranks-and-geometric-cubes && python3 realizations.py)
+```
