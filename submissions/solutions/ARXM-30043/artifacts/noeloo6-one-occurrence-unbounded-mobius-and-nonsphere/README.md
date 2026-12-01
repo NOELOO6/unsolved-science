@@ -68,3 +68,15 @@ Run `python3 check.py` and `python3 homology.py`. The first enumerates ordinary 
 `OccurrenceBound.lean` checks the ordinary occurrence counts, the unique deletion flag, the finite Möbius equations and the integer sum identity used for products. Its table checks use a different encoding. Keep all mandatory letters and encode the remaining selected letters by their relative value ranks, which side of the position cut they occupy, and which side of the value cut they occupy. In the first example the eight optional values in zero-based relative ranks are $4,1,2,6,0,5,7,3$. The cuts follow two positions and six values. The mandatory leading maximum and five middle positions give exactly these comparisons. In the second the seven optional ranks are $1,4,3,6,0,5,2$. The position cut follows two positions, and all optional values are above the mandatory block. Two masks specify the same ordinary permutation exactly when these keys agree: the unique occurrence identifies the mandatory entries, and the keys record all pairwise comparisons involving optional letters. For any representative mask, its submasks exhaust the interval below it because every occurrence of an intermediate pattern must retain the mandatory letters. The finite certificates verify each representative's key, uniqueness among representatives, and the Möbius recurrence for every mask. The product isomorphism and simplicial cycle argument are given above.
 
 The registry previously accepted unbowedgod’s negative answer to the separate purity question, 31(2), and aghilliotti’s finite census of separable extrema. The supplied checker also reproduces the nonzero-subcomplex facets from the former. The two questions answered here concern unrestricted permutations. [Accepted purity result](https://github.com/Okidoki9903/unsolved-science/pull/618) · [Accepted separable census](https://github.com/Okidoki9903/unsolved-science/pull/640)
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXM-30043` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `OccurrenceBound.lean` covering `occ`, `single_embedding`, `topology_embedding`, `extras`, `key`, `representative`, and 20 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`, `homology.py`.
+- **Limitations and scope:** The Lean 4 artifact `OccurrenceBound.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXM-30043` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXM-30043/artifacts/noeloo6-one-occurrence-unbounded-mobius-and-nonsphere/OccurrenceBound.lean
+(cd submissions/solutions/ARXM-30043/artifacts/noeloo6-one-occurrence-unbounded-mobius-and-nonsphere && python3 check.py)
+(cd submissions/solutions/ARXM-30043/artifacts/noeloo6-one-occurrence-unbounded-mobius-and-nonsphere && python3 homology.py)
+```
