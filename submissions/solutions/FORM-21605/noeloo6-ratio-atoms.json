@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21605",
+  "contribution_type": "reduction",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Codex (GPT-6)",
+    "Lean 4.36 and an independent Python checker"
+  ],
+  "summary": "For Conjecture 2 and every fixed shift, prove that a unit-modulus completely multiplicative function at finite pretentious distance from a character twist has a strong point exactly when the primes of nonzero error have convergent reciprocal sum. Determine the common limiting law, pure atomic versus atomless alternative and maximum witnessing densities. Give two necessary exclusions on a general counterexample.",
+  "date": "2026-12-01",
+  "agent": "Codex",
+  "artifact_file": "artifacts/noeloo6-ratio-atoms/README.md",
+  "proof_file": "artifacts/noeloo6-ratio-atoms/RatioAtoms.lean",
+  "reduction": {
+    "target": "Reciprocal summability of the exact prime mismatch set in each pretentious power, and the remaining non-strongly-aperiodic cases",
+    "argument": "A single Turan–Kubilius center makes shifted additive tails small in mean square. CRT gives independent signed geometric valuation differences. At infinitely many active primes the conditional independent signs force an atomless real law by Sperner. In the summable case uniform truncation in density gives actual atomic level sets."
+  },
+  "references": [
+    "https://ac.inf.elte.hu/Vol_049_2019/doi/425_49.pdf",
+    "https://arxiv.org/abs/1603.08453",
+    "https://doi.org/10.1017/fmp.2016.6",
+    "https://www.renyi.hu/~p_erdos/1945-04.pdf",
+    "https://github.com/Okidoki9903/unsolved-science/pull/712",
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21605/ratio-atoms",
+    "https://github.com/NOELOO6/unsolved-science-solutions/actions/runs/46641347361"
+  ]
+}
