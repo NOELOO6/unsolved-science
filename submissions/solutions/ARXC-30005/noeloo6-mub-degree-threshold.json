@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-mub-degree-threshold/README.md",
   "proof_file": "artifacts/noeloo6-mub-degree-threshold/MubDegree.lean",
+  "paper": "artifacts/noeloo6-mub-degree-threshold/README.md",
   "references": [
     "https://arxiv.org/abs/2603.29571",
     "https://arxiv.org/abs/2606.13903",

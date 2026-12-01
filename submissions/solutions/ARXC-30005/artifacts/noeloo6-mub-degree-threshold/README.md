@@ -51,3 +51,14 @@ Write $a_j=(\tau,-\bar c_j)^T$. Since $H(c_j)a_j=(g_j,0)^T$, the localizer value
 For completeness, infeasibility of normalized moments implies an actual degree-eight SoS refutation here. Let $C$ be the finite-dimensional cone of the allowed squares and matrix-localizer terms plus the truncated column ideal. The column equations give $\sum_i X_i^2=md$ for all real scalar coordinates. For a monomial $a$ of degree $k\le4$, $(md)^k-a^2\in C$ by expanding $(\sum X_i^2)^k$ and retaining all the other squares. For monomials $a,b$ of degree at most four, adding $(a\pm b)^2$ yields a constant plus or minus $ab$ in $C$. Since all monomials through degree eight are of this form, $1$ is an interior point of $C$. If $-1$ belonged to the closure of $C$, adding $\varepsilon\,1$ for $0<\varepsilon<1$ would put $-(1-\varepsilon)$ in the interior, and then $-1\in C$. Otherwise convex separation produces a nonzero functional nonnegative on $C$, strictly positive on $1$ by interiority. Normalizing gives feasible moments, already excluded when $m>d+1$. This proves the claimed certificate degree for the matrix formulation as well.
 
 The [Lean certificate](MubDegree.lean) checks the charge exclusion, channel inequalities, frame-defect polynomial and localizer multiplication. The [exact finite checker](check.py) enumerates charge transitions, checks the adjoint covariance on the 24 qubit Clifford rotations, and verifies the frame identities in finite dimensions. The general representation and truncated-cone arguments are proved above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30005` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `MubDegree.lean` covering `shifted_charge`, `single_channel`, `common_channel`, `frame_defect`, `overcomplete_negative`, `localizer_kernel` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`.
+- **Limitations and scope:** The Lean 4 artifact `MubDegree.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30005` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30005/artifacts/noeloo6-mub-degree-threshold/MubDegree.lean
+(cd submissions/solutions/ARXC-30005/artifacts/noeloo6-mub-degree-threshold && python3 check.py)
+```
