@@ -58,3 +58,14 @@ Finally, if a connected graph $H$ is bipartite, then $\epsilon(mH)=\epsilon(H)$ 
 ## Verification
 
 CycleLabels.lean proves recovery from an arbitrary odd edge-sum list, identities forcing shared vertices in the repeated-color patterns, and the formal witness equations. The independent Python checker reconstructs every 3- and 5-edge pattern on five colors from its integer coordinates, builds complete simultaneous numeric labelings, checks all original and auxiliary pairs, and enumerates the rainbow seven-color packings. The general packing and asymptotic arguments appear above.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-21238` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `CycleLabels.lean` covering `alternating`, `follow`, `recovery`, `oddReturn`, `fourColor`, `threeColor`, and 1 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `CycleLabels.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-21238` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21238/artifacts/noeloo6-odd-cycle-sum-labels/CycleLabels.lean
+(cd submissions/solutions/FORM-21238/artifacts/noeloo6-odd-cycle-sum-labels && python3 verify.py)
+```

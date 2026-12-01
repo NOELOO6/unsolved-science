@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-odd-cycle-sum-labels/README.md",
   "proof_file": "artifacts/noeloo6-odd-cycle-sum-labels/CycleLabels.lean",
+  "paper": "artifacts/noeloo6-odd-cycle-sum-labels/README.md",
   "references": [
     "https://doi.org/10.1080/09728600.2013.12088740",
     "https://arxiv.org/abs/2008.09265",
