@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-finite-direction-confidence/README.md",
   "proof_file": "artifacts/noeloo6-finite-direction-confidence/RidgePadding.lean",
+  "paper": "artifacts/noeloo6-finite-direction-confidence/README.md",
   "references": [
     "https://arxiv.org/abs/2110.15458",
     "https://arxiv.org/abs/2611.19772",

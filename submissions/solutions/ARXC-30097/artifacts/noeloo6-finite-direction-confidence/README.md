@@ -43,3 +43,15 @@ Given the time and observations at the switch, $G$ is Gaussian of mean zero and 
 For any $\eta>0$ and fixed integer $M$, a Gaussian random walk crosses $(1-\eta)\sqrt{2\log\log n}\sqrt m$ at some $M\le m\le n$ with probability tending to one. This follows from the Darling–Erdős one-sided maximum theorem; the finite prefix cannot affect the diverging threshold. Switch at the first such $m$, or at $n$ if none. First take $M$ large so the shrinkage factor exceeds $1-\eta$, then take $n$ large. The Gaussian padding term is bounded in probability and the threshold diverges. Letting $\eta\downarrow0$ gives the leading lower constant one. The crossing probability exceeds $1/4$ for all sufficiently large $n$ at any fixed lower factor, yielding that order for every $\delta\le1/4$. Fixed repeated sampling at $u$ gives the separate Gaussian quantile of order $\sqrt{\log(1/\delta)}$. For the bias lower bound use zero noise, only $v$, and choose $\theta$ parallel to $A_n^{-1}u$ with norm $B$. The standardized bias is $\lambda B\|A_n^{-1}u\|/\sqrt h\ge \lambda B\sqrt{h_0}/\|u\|$ by Cauchy–Schwarz. The maximum of the three bounds is comparable to the asserted sum. [Darling and Erdős](https://old.renyi.hu/~p_erdos/1956-01.pdf)
 
 [BOUNDARY.md](BOUNDARY.md) gives the exact fixed-horizon Gaussian worst-case probability for an orthogonal test arm, a recursion for its computation and the sharp first-order constant for arbitrary admissible sub-Gaussian noises. The Lean file proves the scalar variance and ridge identities; the manuscripts establish the probabilistic results.
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `ARXC-30097` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `RidgePadding.lean` covering `inverse_update`, `padding_variance`, `stop_or_pad`, `equal_covariance`, `eliminate_score`, `pilot_coefficient` (no `sorry`, no custom axioms). Exact companion verification script(s): `check.py`, `check_spectra.py`.
+- **Limitations and scope:** The Lean 4 artifact `RidgePadding.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `ARXC-30097` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/ARXC-30097/artifacts/noeloo6-finite-direction-confidence/RidgePadding.lean
+(cd submissions/solutions/ARXC-30097/artifacts/noeloo6-finite-direction-confidence && python3 check.py)
+(cd submissions/solutions/ARXC-30097/artifacts/noeloo6-finite-direction-confidence && python3 check_spectra.py)
+```
