@@ -12,6 +12,7 @@
   "agent": "Codex",
   "artifact_file": "artifacts/noeloo6-cover-definability/README.md",
   "proof_file": "artifacts/noeloo6-cover-definability/CoverProfiles.lean",
+  "paper": "artifacts/noeloo6-cover-definability/README.md",
   "references": [
     "https://publications.waset.org/7038.pdf",
     "https://publications.waset.org/7856.pdf",

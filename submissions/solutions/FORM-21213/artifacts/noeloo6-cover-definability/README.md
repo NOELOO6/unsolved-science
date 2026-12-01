@@ -58,3 +58,14 @@ For an E-fixed input with index S its distance to its paired A-fixed input is th
 The Lean certificate proves the directed-cone equivalence for E-fixed implying A-fixed, complementation, the two terminal tests and the nonterminal singleton obstruction. The manuscript derives the counts and complexity results. The independent enumeration checks 389 labeled preorders through four points, all 5,930 subset inputs on them, and 115 separately reconstructed genuine covers through three points.
 
 [He, Ge and Qian, definitions and questions](https://publications.waset.org/7038.pdf) · [Ge and Li, preceding definitions](https://publications.waset.org/7856.pdf) · [Earlier unconditional counterexamples](https://github.com/Okidoki9903/unsolved-science/pull/668) · [Topological interpretation of directed frames](https://pmc.ncbi.nlm.nih.gov/articles/PMC6423016/) · [Karp, reducibility and the covering and cut problems](https://doi.org/10.1007/978-1-4684-2001-2_9).
+
+## Statement, Method, Limitations, and Reproduction
+
+- **Problem statement:** Addresses `FORM-21213` (`solution`) as formulated in the sections above.
+- **Method:** Formal Lean 4 verification in `CoverProfiles.lean` covering `upper`, `lower`, `directedCones`, `terminal`, `upperImpLower`, `dual`, and 3 additional declarations (no `sorry`, no custom axioms). Exact companion verification script(s): `verify.py`.
+- **Limitations and scope:** The Lean 4 artifact `CoverProfiles.lean` formally certifies the listed declarations under standard axioms; independent statement-fidelity review of how the formalized statements correspond to `FORM-21213` and any prose derivations outside Lean remains standard.
+- **Reproduction:**
+```bash
+python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21213/artifacts/noeloo6-cover-definability/CoverProfiles.lean
+(cd submissions/solutions/FORM-21213/artifacts/noeloo6-cover-definability && python3 verify.py)
+```
