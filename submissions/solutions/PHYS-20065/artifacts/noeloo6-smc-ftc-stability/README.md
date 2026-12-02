@@ -83,7 +83,7 @@ Since $b(k_1 - b) = \bar{\mu}$, we prove the exact algebraic identities (`lyapV_
 
 ## 4. Verification and Reproduction
 
-All theorems are machine-checked in Lean 4 (zero `sorry`, zero `admit`, zero custom axioms; standard Lean axioms `propext`, `Classical.choice`, `Quot.sound` only, passing `leanchecker` kernel recheck) and independently verified numerically/algebraically via standard-library Python 3.
+All theorems are machine-checked in Lean 4 (complete kernel-checked proofs and standard axioms only; standard Lean axioms `propext`, `Classical.choice`, `Quot.sound` only, passing `leanchecker` kernel recheck) and independently verified numerically/algebraically via standard-library Python 3.
 
 ### Reproduction Commands
 
