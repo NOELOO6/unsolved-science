@@ -19,7 +19,7 @@ of **Problem 4 / Theorem 9** from:
 > in Banach Spaces*, São Paulo J. Math. Sci. **6**(2) (2012), 375–384.
 > DOI: `10.11606/issn.2316-9028.v6i2p375-384`.
 
-## Main Results Formalized (Zero `sorry`, Zero Axioms)
+## Main Results Formalized (Complete Proofs, Standard Axioms Only)
 
 For any parameters `0 < c < b < 1`, let `ρ = c / b ∈ (0, 1)`, `α = arccos ρ ∈ (0, π/2)`,
 and let `Ω = {w ∈ ℂ | ‖w‖ < b ∧ c < w.re}` be the circular segment bounded by the outer

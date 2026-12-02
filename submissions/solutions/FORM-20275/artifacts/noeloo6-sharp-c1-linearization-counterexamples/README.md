@@ -88,7 +88,7 @@ The key conceptual breakthrough that removes the $r > 0$ overshoot completely is
 
 ## Verification and Reproduction
 
-- **Lean 4.36 formal proof:** [`SharpC1Linearization.lean`](SharpC1Linearization.lean) — complete machine-checked proof of `spectrum_toeplitzH2`, `spectrum_moduli_toeplitzH2`, `oneH2_not_mem_range_c_sub_toeplitzH2`, `hardy_eq_zero_of_ae_zero_right`, `core_recurrence_contradiction`, `problem1_part_a_sharp_r0`, `problem1_part_a_higher_order_r0`, and `problem1_part_b_two_band`, using zero `sorry`, zero custom axioms, and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+- **Lean 4.36 formal proof:** [`SharpC1Linearization.lean`](SharpC1Linearization.lean) — complete machine-checked proof of `spectrum_toeplitzH2`, `spectrum_moduli_toeplitzH2`, `oneH2_not_mem_range_c_sub_toeplitzH2`, `hardy_eq_zero_of_ae_zero_right`, `core_recurrence_contradiction`, `problem1_part_a_sharp_r0`, `problem1_part_a_higher_order_r0`, and `problem1_part_b_two_band`, using complete kernel-checked proofs and standard axioms only, and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Python verification script:** [`check.py`](check.py) — independent numerical and symbolic verification of the conformal map, exact boundary identities, explicit inverse, Lipschitz singularity bound, analyticity/real-symmetry of Fourier coefficients, Toeplitz resolvent blowup, and time-one ODE integral identity across all three families.
 
 To reproduce all checks:
