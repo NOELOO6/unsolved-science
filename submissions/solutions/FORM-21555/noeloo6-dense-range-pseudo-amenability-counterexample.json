@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21555",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Refutes Question 8 of Yong Zhang (2010, Banach Center Publ. 91:441-454, arXiv:1207.4511) for all six pseudo-amenability and pseudo-contractibility classes simultaneously via a continuous injective dense-range homomorphism from A = l^1(N, C) into B = cl(span{q_n}) subset B(l^2(N, C)) whose Cesaro averages converge to a nonzero total annihilator b in B (so B has no approximate identity and fails all six pseudo classes, approximate contractibility, and (weak*-)approximate amenability), paired with three sharp positive companion theorems.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-dense-range-pseudo-amenability-counterexample/README.md",
+  "proof_file": "artifacts/noeloo6-dense-range-pseudo-amenability-counterexample/DenseRangePseudoAmenability.lean",
+  "paper": "artifacts/noeloo6-dense-range-pseudo-amenability-counterexample/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21555/dense-range-pseudo-amenability-counterexample"
+  ]
+}
