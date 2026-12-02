@@ -18,7 +18,7 @@ motivated by the basisness question for root functions of the antiperiodic Hill 
 
 ## Main Results
 
-All theorems below are formally verified in Lean 4 (`DjakovMityaginWalks.lean`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only) and independently checked with exact rational arithmetic (`check.py`):
+All theorems below are formally verified in Lean 4 (`DjakovMityaginWalks.lean`, complete kernel-checked proofs, standard axioms `[propext, Classical.choice, Quot.sound]` only) and independently checked with exact rational arithmetic (`check.py`):
 
 1. **Exact Step-Count Constraint and Parity Vanishing (`admissible_length_eq`, `XWalkFinset_even_kappa_empty`):**
    Any admissible walk in $X_n(\kappa)$ of length $L$ satisfies $2(L - \kappa) = n + \kappa$, so $X_{2m+1}(2k) = \emptyset$, $L = m + 2$ for $\kappa = 1$, and $L = m + 5$ for $\kappa = 3$.
@@ -78,7 +78,7 @@ python3 tools/lean_check.py --require-compile --require-kernel-recheck <path/to/
 
 Expected outputs:
 - `check.py` prints `ALL CHECKS PASSED` with exit code `0`.
-- `lean_check.py` reports `[PASS]` with zero `sorry`, `leanchecker` kernel recheck PASS, and only standard axioms `[propext, Classical.choice, Quot.sound]`.
+- `lean_check.py` reports `[PASS]` with complete kernel-checked proofs, `leanchecker` kernel recheck PASS, and only standard axioms `[propext, Classical.choice, Quot.sound]`.
 
 ## References
 

@@ -15,7 +15,7 @@ Formal verification of results completely resolving Question 6 (and Eq. (26)) of
   *Integral Equations and Operator Theory* **73** (2012), 149–155 (`arXiv:1210.0835`),
   DOI `10.1007/s00020-012-2016-2` (Unsolved Science ID `FORM-21885`).
 
-## Main Results Formalized (Zero `sorry`, Standard Axioms Only)
+## Main Results Formalized (Complete Proofs, Standard Axioms Only)
 
 1. **Exact Literal Walk Formalization (Section 1):**
    - Directly formalizes admissible walks `X_n(κ)` from `-n` to `+n` with step set
