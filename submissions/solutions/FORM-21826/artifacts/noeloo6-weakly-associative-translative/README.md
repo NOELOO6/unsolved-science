@@ -19,7 +19,7 @@ Before claiming any novelty, we explicitly note that **two 2026 papers have alre
 - Amr Zakaria (*Aequationes Mathematicae* **100** (2026)) disproved **Conjecture 1** for formal power series / real-analytic functions.
 - Tibor Kiss (*Aequationes Mathematicae* (2026)) disproved **Conjecture 2** by constructing non-piecewise-linear continuous solutions of Equation (1).
 
-Accordingly, we claim **no priority** for disproving Conjecture 1 or Conjecture 2. Our **new, completely formalized contributions** (all verified in Lean 4.36 with zero `sorry` and standard axioms only in [`WeaklyAssociativeTranslative.lean`](WeaklyAssociativeTranslative.lean)) are:
+Accordingly, we claim **no priority** for disproving Conjecture 1 or Conjecture 2. Our **new, completely formalized contributions** (all verified in Lean 4.36 with complete kernel-checked proofs and standard axioms only in [`WeaklyAssociativeTranslative.lean`](WeaklyAssociativeTranslative.lean)) are:
 
 1. **Complete General Resolution of Section 7 / Equation (7) for ALL $r \neq 1$ (zero regularity assumptions):**
    - Over **any** commutative ring $K$ in which $r - 1$ is a unit (`eq7_iff_sub_neg_eq`, `translative_weaklyAssociative_iff_symmetric`), a function $M(x, y) = g(x - y) + ry$ is weakly associative $\iff g$ solves Equation (7) $\iff g(z) - g(-z) = rz$ for all $z \in K \iff M$ is **symmetric**.

@@ -15,7 +15,7 @@ Formal verification of results for:
   *Aequationes Mathematicae* **99** (2025), 2581–2597,
   DOI `10.1007/s00010-025-01228-8` (Unsolved Science ID `FORM-21826`).
 
-## Main Results Formalized (Zero `sorry`, Standard Axioms Only)
+## Main Results Formalized (Complete Proofs, Standard Axioms Only)
 
 1. **Complete General Solution of Section 7 / Equation (7) for ALL $r \neq 1$
    (resolving the open question of Remark 12, p. 2596):**
