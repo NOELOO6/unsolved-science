@@ -16,5 +16,29 @@
   "references": [
     "https://arxiv.org/abs/1003.2153",
     "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20339/elementary-geometry-open-problems"
-  ]
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Proves six open geometry problem families from Smarandache (arXiv:1003.2153) in arbitrary real inner-product spaces, refutes the 2a*cos(pi/n) ellipse bound and circle-plus-ellipse locus claim, and proves the full d-dimensional sphere and homothetic ellipsoid locus conjecture.",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:1003.2153",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Proves and disproves six open geometry problem families on polygons, simplices, ellipses, and spheres in any dimension, using machine-checked proofs in Lean 4.",
+    "why_it_matters": "Gives geometry researchers and formal-math builders exact formulas, sharp bounds, and explicit counterexamples where published claims failed.",
+    "honest_size": "wall",
+    "honest_size_reason": "Settles six open problem families from a published list with full machine-checked proofs and counterexamples.",
+    "if_scaled": "If extended to the remaining problems in the same collection, this work could yield a full formal library of sharp Euclidean and affine geometry theorems.",
+    "limits": "Covers the six named problem families from arXiv:1003.2153 and has not yet undergone independent external peer review."
+  }
 }
