@@ -12,7 +12,7 @@ In particular, **Conjecture 8** (p. 315, Equation (12)) states:
 
 (Shifting indices by $2$ writes the recurrence as $z_{n+3} = \frac{\alpha + \beta z_{n+2} + \gamma z_{n+1}}{z_n}$ for all $n \ge 0$, with positive initial values $z_0, z_1, z_2 > 0$.)
 
-We **completely and unconditionally prove Conjecture 8 in full generality** for all $\alpha, \beta, \gamma \in [0, \infty)$, and formalize the entire proof in Lean 4.36 with zero `sorry` and standard axioms only. This simultaneously refutes the subsequent claim in Zeraoulia & Salas (`arXiv:2101.07796`, 2021 / *J. Numer. Math. Stoch.* 2022) that Conjecture 8 fails when $\beta = \gamma$.
+We **completely and unconditionally prove Conjecture 8 in full generality** for all $\alpha, \beta, \gamma \in [0, \infty)$, and formalize the entire proof in Lean 4.36 with complete kernel-checked proofs and standard axioms only. This simultaneously refutes the subsequent claim in Zeraoulia & Salas (`arXiv:2101.07796`, 2021 / *J. Numer. Math. Stoch.* 2022) that Conjecture 8 fails when $\beta = \gamma$.
 
 In addition, we establish two bonus results from Section 2 of the same paper:
 - **Conjecture 2 ($k = 1$):** Every positive solution of $z_{n+2} = \frac{\alpha}{1 + z_n}$ ($\alpha > 0$) converges globally at explicit geometric rate $q^{\lfloor n/4 \rfloor}$ to the unique positive equilibrium $x_* = \frac{\sqrt{1 + 4\alpha} - 1}{2}$ (a period-4 solution).
@@ -79,7 +79,7 @@ Both $\gamma = 0 < \beta$ and $0 < \gamma < \beta$ are handled simultaneously by
 
 ## Verification and Reproduction
 
-- **Lean 4.36 formal proof:** [`RationalBoundednessConjecture8.lean`](RationalBoundednessConjecture8.lean) — complete machine-checked proof of `conjecture8_iff`, `bounded_of_eq`, `escapingBox_beta_zero`, `escapingBox_beta_pos`, `persistence_lower_bound`, `measurePreserving_stepG`, `exists_unbounded_of_gt`, `conjecture2_k1`, and `conjecture3_diagonal`, with zero `sorry`, zero custom axioms, and standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) only.
+- **Lean 4.36 formal proof:** [`RationalBoundednessConjecture8.lean`](RationalBoundednessConjecture8.lean) — complete machine-checked proof of `conjecture8_iff`, `bounded_of_eq`, `escapingBox_beta_zero`, `escapingBox_beta_pos`, `persistence_lower_bound`, `measurePreserving_stepG`, `exists_unbounded_of_gt`, `conjecture2_k1`, and `conjecture3_diagonal`, with complete kernel-checked proofs and standard axioms only, and standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) only.
 - **Python verification script:** [`check.py`](check.py) — exact `fractions.Fraction` verification of the Lyness invariant, persistence bound, period-6 dynamics, and trapping-region inequalities, plus numerical checks of the log-coordinate conjugacy and bonus theorems.
 
 To reproduce all verification checks:
