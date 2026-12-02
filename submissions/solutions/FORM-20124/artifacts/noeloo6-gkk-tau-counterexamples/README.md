@@ -17,7 +17,7 @@ We resolve four of the main open problems from Olga Holtz and Hans Schneider's p
 3. **Resolution of Problem 3c(ii–iv) at $n = 5$ (*Do stable matrices in $\mathcal{C}_n$ satisfy Varga's sector inequality?*):**
    - **Negative resolution (`S5_refutes_varga_for_stable_strict_gkk_tau`):** We construct an explicit $5 \times 5$ integer matrix $S_5$ that is **strict GKK**, a **$\tau$-matrix**, and **positively stable** (every complex eigenvalue has $\operatorname{Re}(\lambda) > 0$), yet has a complex eigenvalue $\lambda$ with $|\arg(\lambda - l(S_5))| > \frac{\pi}{3} > \frac{3\pi}{10} = \frac{\pi}{2} - \frac{\pi}{5}$.
 
-All definitions strictly match Holtz & Schneider (2002) and the `FORM-20124-B1` anti-loophole audit (verifying all dispersal-$1$ almost-principal minors directly and enforcing exact real-eigenvalue monotonicity across all nonempty principal submatrices). Every theorem is machine-verified in Lean 4.36.0 (`GKKTauCounterexamples.lean`, zero `sorry`, zero `axiom`, zero `native_decide`, standard axioms only) and cross-checked with zero floating-point arithmetic in `check.py`.
+All definitions strictly match Holtz & Schneider (2002) and the `FORM-20124-B1` anti-loophole audit (verifying all dispersal-$1$ almost-principal minors directly and enforcing exact real-eigenvalue monotonicity across all nonempty principal submatrices). Every theorem is machine-verified in Lean 4.36.0 (`GKKTauCounterexamples.lean`, complete proofs, zero `axiom`, kernel-only proofs, standard axioms only) and cross-checked with zero floating-point arithmetic in `check.py`.
 
 ---
 
@@ -109,7 +109,7 @@ Clearing denominators by a positive integer factor $D$ yields pure integer witne
 
 ### Lean 4.36.0 Machine Verification
 
-The formalization in `GKKTauCounterexamples.lean` compiles against Lean 4.36.0 + Mathlib v4.36.0 with zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`):
+The formalization in `GKKTauCounterexamples.lean` compiles against Lean 4.36.0 + Mathlib v4.36.0 with complete kernel-checked proofs with standard Lean axioms only, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`):
 
 ```bash
 python3 tools/lean_check.py --require-compile submissions/solutions/FORM-20124/artifacts/noeloo6-gkk-tau-counterexamples/GKKTauCounterexamples.lean

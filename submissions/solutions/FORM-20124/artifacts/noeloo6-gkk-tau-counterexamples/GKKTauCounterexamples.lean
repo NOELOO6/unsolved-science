@@ -48,7 +48,7 @@ This file completely formalizes and proves our resolution of Problems 1a, 3a(ii�
      **τ-matrix** possessing a complex eigenvalue `λ` with
      `|arg(λ - l(S5))| > π/3 > 3π/10 = π/2 - π/5`.
 
-Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`; standard axioms only.
+Complete kernel-checked proofs with standard Lean axioms only; standard axioms only.
 -/
 
 open scoped BigOperators
