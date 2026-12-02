@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20269",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Resolves both explicit open problems in Volchenkov (2026, Mathematics 14(18):3363): (1) Sec. 3.4 GPI vs. Kleinberg-Tardos balanced outcomes (universal maximum-matching invariance B(G,M1)=B(G,M2)=B(G), alternating-sum simple-path GPI identity, minimal counterexample hierarchy K3/Paw/Broom5/C4+P3, complete path dichotomy P_n and bipartite K_{a,b} classification); (2) Sec. 3.5 Eq. 28 status graphs vs. signed PGMs (univalent/Pareto agreement, simultaneous reversal against log-odds LR and noisy-OR, universal local non-monotonicity, and shared-edge overlap defect).",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-exchange-status-orders/README.md",
+  "proof_file": "artifacts/noeloo6-exchange-status-orders/ExchangeStatusOrders.lean",
+  "paper": "artifacts/noeloo6-exchange-status-orders/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/PHYS-20269/exchange-status-orders"
+  ]
+}
