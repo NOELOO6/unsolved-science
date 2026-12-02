@@ -11,7 +11,7 @@ Terauds posed **Conjecture 4.1** (Section 4, p. 14):
 
 She then proposed **Definition 4.2** (p. 15) defining the autocorrelation of a weak-$\ast$ limit tempered distribution $T = \lim_{n \to \infty} \mu_n$ by $(T \circledast \widetilde{T})(f) := \lim_{n \to \infty} (\mu_n \circledast \widetilde{\mu_n})(f)$.
 
-We **completely disprove Conjecture 4.1 in every dimension $d \ge 1$** — and prove that **Definition 4.2 is ill-defined** — across three distinct, increasingly stringent counterexample classes, and simultaneously establish a **quantitative positive repair theorem** identifying the exact topology (Besicovitch $B^1$ / uniform $L^\infty$ convergence) in which autocorrelation is continuous. All results are completely formalized and machine-checked in Lean 4.36 with zero `sorry` and standard axioms only.
+We **completely disprove Conjecture 4.1 in every dimension $d \ge 1$** — and prove that **Definition 4.2 is ill-defined** — across three distinct, increasingly stringent counterexample classes, and simultaneously establish a **quantitative positive repair theorem** identifying the exact topology (Besicovitch $B^1$ / uniform $L^\infty$ convergence) in which autocorrelation is continuous. All results are completely formalized and machine-checked in Lean 4.36 with complete kernel-checked proofs and standard axioms only.
 
 ---
 
@@ -67,7 +67,7 @@ Taking $R \to \infty$ proves that autocorrelation IS weak-$\ast$ continuous when
 
 ## Verification and Reproduction
 
-- **Lean 4.36 formal proof:** [`AutocorrelationWeakStarDisproof.lean`](AutocorrelationWeakStarDisproof.lean) — complete machine-checked proof of all five main theorems (`conjecture41_disproof_all_dimensions`, `definition42_ill_defined_all_dimensions`, `conjecture41_disproof_smooth_periodic_1d`, `conjecture41_disproof_delone_dirac_comb_1d`, `volumeAvgAutocorr_besicovitch_bound`, `besicovitch_autocorr_continuity_repair`, and `uniform_autocorr_continuity_repair`), with zero `sorry`, zero custom axioms, and standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) only.
+- **Lean 4.36 formal proof:** [`AutocorrelationWeakStarDisproof.lean`](AutocorrelationWeakStarDisproof.lean) — complete machine-checked proof of all five main theorems (`conjecture41_disproof_all_dimensions`, `definition42_ill_defined_all_dimensions`, `conjecture41_disproof_smooth_periodic_1d`, `conjecture41_disproof_delone_dirac_comb_1d`, `volumeAvgAutocorr_besicovitch_bound`, `besicovitch_autocorr_continuity_repair`, and `uniform_autocorr_continuity_repair`), with complete kernel-checked proofs and standard axioms only, and standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) only.
 - **Python verification script:** [`check.py`](check.py) — exact `fractions.Fraction` verification of the finite pair-difference reindexing and Delone-comb discrepancy ($2 \neq 1$), plus numerical checks of the $d$-dimensional ball ratios, periodic trigonometric autocorrelation decomposition ($9/2 \neq 1$), and Besicovitch $B^1$ stability bound.
 
 To reproduce all verification checks:
