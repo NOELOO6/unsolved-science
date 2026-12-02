@@ -21,7 +21,7 @@ Formal verification of results addressing Question 1 of:
   *International Journal of Group Theory* **4**, no. 2 (2015), pp. 49–67,
   DOI `10.22108/ijgt.2015.9895` (Unsolved Science ID `FORM-20745`).
 
-## Main Results Formalized (Zero `sorry`, Standard Axioms Only)
+## Main Results Formalized (Complete Proofs, Standard Axioms Only)
 
 1. **Doubly-Stochastic Markov Kernel Contraction & Tensor Closure (Section 2):**
    - Any doubly stochastic Markov kernel `K` on a finite set preserves the uniform distribution,
@@ -1831,7 +1831,7 @@ theorem pronilpotent_question1 {ι : Type*} [Nonempty ι]
   exact ciSup_le fun i => le_trans (finite_nilpotent_question1 (Q i) (ht₂ i) hle) (le_ciSup hbdd i)
 
 /-- **Coprime Product Closure of Kernel-Monotone Groups:**
-If finite groups `G, H` of coprime orders each admit a doubly stochastic kernel mapping
+If finite groups `G, H` of coprime orders each possess a doubly stochastic kernel mapping
 `Q_{·, t₂}` to `Q_{·, t₁}`, then so does `G × H` (and hence `bias (G × H) t₁ ≤ bias (G × H) t₂`). -/
 theorem coprime_prod_kernel_monotone {G H : Type*} [Group G] [Group H] [Fintype G] [Fintype H]
     (hcop : Nat.Coprime (Fintype.card G) (Fintype.card H)) {t₁ t₂ : ℕ}

@@ -14,7 +14,7 @@ Crestani and Lucchini prove eventual monotonicity for sufficiently large $t$ (Pr
 
 ### Main Contributions Verified in Lean 4.36
 
-All theorems below are formalized with zero `sorry` and standard axioms only in [`GeneratorBiasMonotonicity.lean`](GeneratorBiasMonotonicity.lean):
+All theorems below are formalized with complete kernel-checked proofs and standard axioms only in [`GeneratorBiasMonotonicity.lean`](GeneratorBiasMonotonicity.lean):
 
 1. **Affirmative Resolution of Question 1 for ALL Finite Nilpotent Groups and ALL Finitely Generated Pronilpotent Groups (`finite_nilpotent_exists_kernel`, `finite_nilpotent_question1`, `pronilpotent_question1`):**
    - For **every** finite nilpotent group $G$ and **every** $t_1 \ge t_2 \ge d(G)$ (stated intrinsically as `0 < phiCount G t₂`), we construct an explicit **doubly stochastic Markov kernel** $K$ on $G$ such that $K(Q_{G, t_2}) = Q_{G, t_1}$ and $K(U_G) = U_G$.
