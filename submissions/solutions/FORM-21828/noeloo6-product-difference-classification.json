@@ -15,5 +15,29 @@
   "paper": "artifacts/noeloo6-product-difference-classification/README.md",
   "references": [
     "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21828/product-difference-classification"
-  ]
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Completely classifies the Yang-Chen-Shi (2011) / Rabago (2017, arXiv:1511.00359) product-type difference system for all 1 <= p < q and nonzero real a, b via exact multiplicative invariants, gives an exact iff periodicity criterion, and refutes Rabago Theorem 1(i),(iii).",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:1511.00359",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Completely classifies a two-variable product difference equation for all lags p < q and nonzero parameters, gives an exact periodicity test, and refutes two published claims.",
+    "why_it_matters": "Replaces erroneous published behavior claims with an exact closed-form formula and full periodicity test for discrete-dynamics researchers.",
+    "honest_size": "wall",
+    "honest_size_reason": "Gives a complete parameter classification and explicit counterexamples to Rabago (2017) Theorem 1(i),(iii) in Lean 4.",
+    "if_scaled": "If extended to higher-dimensional product recurrences, this multiplicative-invariant method could classify wider families of nonlinear systems.",
+    "limits": "Applies to nonzero real parameters and integer lags 1 <= p < q; independent external peer review is pending."
+  }
 }
