@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21885",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Addresses Djakov & Mityagin (2012, IEOT 73:149-155, arXiv:1210.0835) Question 6 for k=3 and sharpens Eq. (26)/(27): proves closed-form rational evaluation of B(3,m) and exact leading asymptotics m^3*B(3,m) -> 3/8 (refuting the stated Eq. (27) leading term 1/4 by factor 3/2 and identifying the missing boundary term in Eq. (26) for every m>=2), plus exact walk-sum identities and generating formulas for k=1,2,3 (general k>=4 remains open).",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-djakov-mityagin-walks/README.md",
+  "proof_file": "artifacts/noeloo6-djakov-mityagin-walks/DjakovMityaginWalks.lean",
+  "paper": "artifacts/noeloo6-djakov-mityagin-walks/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21885/djakov-mityagin-walks"
+  ]
+}
