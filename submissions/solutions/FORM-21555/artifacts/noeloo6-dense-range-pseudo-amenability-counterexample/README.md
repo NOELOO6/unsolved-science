@@ -106,7 +106,7 @@ $$b \cdot x = x \cdot b = 0 \qquad \forall\, x \in B \qquad (\text{`bElt_mul_eq_
 
 ### 4.1. Lean 4 Formalization (`DenseRangePseudoAmenability.lean`)
 
-The entire construction, refutation, and positive companion suite is formally verified in Lean 4.36.0 + Mathlib with zero `sorry`, zero `axiom`, zero `admit`, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). Key formalized definitions and theorems:
+The entire construction, refutation, and positive companion suite is formally verified in Lean 4.36.0 + Mathlib with complete kernel-checked proofs and standard axioms only, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). Key formalized definitions and theorems:
 
 | Component | Lean Declaration | Role |
 |---|---|---|
