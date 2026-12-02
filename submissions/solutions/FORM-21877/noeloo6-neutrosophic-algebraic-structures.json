@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21877",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Resolves all 25 open problems of Rozina Ali (2021, IJNS 14(1), 57-71) via the canonical Möbius isomorphism R_n(I) ≃ R^(n+1): idempotent classification, Prime vs Irreducible divergence and FTA failure in Z_n(I), Euler's theorem, Pell/Diophantine decoupling, AH-homomorphism additivity failure, neutrosophic complex rings C(<R u I>) ≃ R[i]^2, and algebraic/integral element criteria.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-neutrosophic-algebraic-structures/README.md",
+  "proof_file": "artifacts/noeloo6-neutrosophic-algebraic-structures/NeutrosophicAlgebraicStructures.lean",
+  "paper": "artifacts/noeloo6-neutrosophic-algebraic-structures/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21877/neutrosophic-algebraic-structures"
+  ]
+}
