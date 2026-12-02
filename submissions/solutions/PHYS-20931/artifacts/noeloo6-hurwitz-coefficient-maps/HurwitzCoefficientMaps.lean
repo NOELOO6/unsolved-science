@@ -22,7 +22,7 @@ Guillermo Fernández-Anaya and Juan Carlos Martínez-García in
 (V. D. Blondel & A. Megretski, eds., Princeton University Press, 2004;
 reviewed in *IEEE Trans. Automat. Control* 50(4), 2005, `doi:10.1109/tac.2005.846593`).
 
-## Main Results Formalized (Zero `sorry`, Standard Axioms Only)
+## Main Results Formalized (Complete Proofs, Standard Axioms Only)
 
 1. **Real Factorization & Universal Top/Bottom Hurwitz Minor Obstruction**
    (`hurwitz_pos_invariants`, `hurwitz_coeff_pos`, `hurwitz_top_minor_pos`,

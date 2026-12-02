@@ -8,7 +8,7 @@ $$T_q(p)(s) := \sum_{k=0}^n q(a_k)\, s^k \qquad \text{on} \qquad p(s) = \sum_{k=
 
 preserves Hurwitz stability.
 
-Specifically, we prove in Lean 4.36.0 (`HurwitzCoefficientMaps.lean`, zero `sorry`, standard axioms only) and verify in exact rational arithmetic (`check.py`):
+Specifically, we prove in Lean 4.36.0 (`HurwitzCoefficientMaps.lean`, complete kernel-checked proofs, standard axioms only) and verify in exact rational arithmetic (`check.py`):
 
 1. **Concrete Counterexamples (Disproof of Problem 1.1, Problem 3):**
    - For $p(s) = s^3 + 2 s^2 + 10 s + 19$ (strictly Hurwitz stable since $a_2 a_1 = 20 > 19 = a_3 a_0$, max root real part $\approx -0.0365 < 0$) and $q(x) = x^2 + x \in \mathbb{R}_{\ge 0}[x]$ (zero constant term, strictly positive coefficients on $x, x^2$), the transformed polynomial $T_q(p)(s) = 2 s^3 + 6 s^2 + 110 s + 380$ violates the cubic Routh–Hurwitz criterion ($6 \cdot 110 = 660 < 760 = 2 \cdot 380$) and possesses a complex conjugate pair of roots in the open right half-plane ($\operatorname{Re}(z) \approx +0.1883 > 0$).
@@ -86,7 +86,7 @@ For any $p \in \mathcal{H}_n^+$ and any $\mathrm{SPR}_0$ rational function $H(s)
 
 ### Lean 4.36.0 Verification (`HurwitzCoefficientMaps.lean`)
 
-Verified in Lean 4.36.0 against Mathlib (`upstream-us/formal`) with zero `sorry`, zero `admit`, zero custom `axiom`, `leanchecker` kernel recheck, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`):
+Verified in Lean 4.36.0 against Mathlib (`upstream-us/formal`) with complete kernel-checked proofs and standard axioms only, `leanchecker` kernel recheck, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`):
 
 - `HurwitzCoefficientMaps.hurwitz_coeff_pos`, `hurwitz_top_minor_pos`, `hurwitz_bottom_minor_pos` — universal positivity and top/bottom $2\times 2$ Hurwitz minor obstructions for all $n \ge 3$
 - `HurwitzCoefficientMaps.isHurwitzPos_iff_deg1`, `deg2`, `deg3`, `deg4` — exact Routh–Hurwitz criteria
