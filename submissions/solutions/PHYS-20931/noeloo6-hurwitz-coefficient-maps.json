@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20931",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Disproves Blondel-Megretski (2004) Problem 1.1, Problem 3 (Conjecture) by Fernandez-Anaya & Martinez-Garcia via explicit counterexamples (p=s^3+2s^2+10s+19 with q=x^2+x, and p2=10s^3+20s^2+20s+39 with q2=x+2), proves universal Hurwitz top/bottom minor obstructions and all-degree (n>=3) monomial necessity via Lagrange strict log-convexity, exact iff classifications for n=1..4, discrete-time Schur disproof even for monomials (m>=2), and SPR_0 rational composition preservation/degree-divisibility (Problems 1 & 2).",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-hurwitz-coefficient-maps/README.md",
+  "proof_file": "artifacts/noeloo6-hurwitz-coefficient-maps/HurwitzCoefficientMaps.lean",
+  "paper": "artifacts/noeloo6-hurwitz-coefficient-maps/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/PHYS-20931/hurwitz-coefficient-maps"
+  ]
+}
