@@ -14,7 +14,7 @@ Formal Lean 4.36 resolution of the concrete open problems and conjectures in:
 > (`arXiv:1003.2153v1`, 2010; expanded in v2 as *Nine Solved and Nine Open Problems in
 > Elementary Geometry*, `arXiv:1003.2153`).
 
-## Main Theorems Formalized (Zero `sorry`, Zero Axioms)
+## Main Theorems Formalized (Complete Proofs, Standard Axioms Only)
 
 1. **Open Problem 1 (1.1 & 1.2 — 3D / `d`-D Polyhedral Projections onto Edges & Faces):**
    - `open_problem_1_1_edge_cycle`: Closed skew edge-cycle projection identity in any inner-product

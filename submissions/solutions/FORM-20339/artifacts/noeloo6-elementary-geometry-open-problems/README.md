@@ -21,7 +21,7 @@ Florentin Smarandache's monograph *Eight Solved and Eight Open Problems in Eleme
 
 ## Method and Main Results
 
-All theorems are proved cleanly in arbitrary real inner-product spaces $E$ (`[NormedAddCommGroup E] [InnerProductSpace ℝ E]`) or $\mathbb{R}^2$ in [ElementaryGeometryOpenProblems.lean](ElementaryGeometryOpenProblems.lean), with zero `sorry`, zero custom axioms, and standard Lean 4.36 axioms only.
+All theorems are proved cleanly in arbitrary real inner-product spaces $E$ (`[NormedAddCommGroup E] [InnerProductSpace ℝ E]`) or $\mathbb{R}^2$ in [ElementaryGeometryOpenProblems.lean](ElementaryGeometryOpenProblems.lean), with complete kernel-checked proofs and standard axioms only, and standard Lean 4.36 axioms only.
 
 ### 1. Open Problem 1 (1.1 & 1.2): Homological Edge-Cycle & Face-Projection Laws
 
@@ -94,7 +94,7 @@ $$\|A - ((1 - k)B + k C)\|^2 = (1 - k)\|A - B\|^2 + k\|A - C\|^2 - k(1 - k)\|B -
 
 ## Verification and Reproduction
 
-1. **Lean 4.36 Kernel & Axiom Audit** (zero `sorry`, zero custom axioms, `leanchecker` verified):
+1. **Lean 4.36 Kernel & Axiom Audit** (complete kernel-checked proofs and standard axioms only, `leanchecker` verified):
    ```bash
    python3 tools/lean_check.py --require-compile \
      submissions/solutions/FORM-20339/artifacts/noeloo6-elementary-geometry-open-problems/ElementaryGeometryOpenProblems.lean
