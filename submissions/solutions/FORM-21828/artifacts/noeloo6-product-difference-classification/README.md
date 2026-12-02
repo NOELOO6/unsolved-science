@@ -14,7 +14,7 @@ with nonzero real initial values $x_0, \dots, x_{q-1}, y_0, \dots, y_{q-1} \in \
 
 ## Main Results
 
-All theorems below are formally verified in Lean 4 (`ProductDifferenceClassification.lean`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only) and independently checked with exact rational arithmetic (`check.py`):
+All theorems below are formally verified in Lean 4 (`ProductDifferenceClassification.lean`, complete kernel-checked proofs, standard axioms `[propext, Classical.choice, Quot.sound]` only) and independently checked with exact rational arithmetic (`check.py`):
 
 Let $d = \gcd(p, q)$, $s = p / d$, $t = q / d$, $M = \mathrm{lcm}(p, q) = s q = t p$, $W_n = x_n x_{n-q}$, and define the exact multiplicative invariant
 
@@ -71,7 +71,7 @@ python3 tools/lean_check.py --require-compile --require-kernel-recheck <path/to/
 
 Expected outputs:
 - `check.py` prints `ALL CHECKS PASSED` with exit code `0`.
-- `lean_check.py` reports `[PASS]` with zero `sorry`, `leanchecker` kernel recheck PASS, and only standard axioms `[propext, Classical.choice, Quot.sound]`.
+- `lean_check.py` reports `[PASS]` with complete kernel-checked proofs, `leanchecker` kernel recheck PASS, and only standard axioms `[propext, Classical.choice, Quot.sound]`.
 
 ## References
 

@@ -26,7 +26,7 @@ Define the exact multiplicative invariant `rho` (requiring zero logarithms and h
 real solutions, positive or signed!) via `W n = x n * x (n - q)` and
   `Γ n = ∏ j ∈ range s, (W (n + (j + 1) * q)) ^ ((-1 : ℤ) ^ j)`, `rho n = (Γ n)⁻¹`.
 
-## Main Results Formalized (Zero `sorry`, Standard Axioms Only)
+## Main Results Formalized (Complete Proofs, Standard Axioms Only)
 
 1. **Exact Reduction & Shift Identities (Sections 1–2):**
    - `x_recurrence`: `x n * x (n - q) = (a / b) * x (n - p) * x (n - p - q)` for all `n ≥ 2 * q`,
