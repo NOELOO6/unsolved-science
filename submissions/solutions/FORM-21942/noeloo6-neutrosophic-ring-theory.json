@@ -15,5 +15,30 @@
   "paper": "artifacts/noeloo6-neutrosophic-ring-theory/README.md",
   "references": [
     "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21942/neutrosophic-ring-theory"
-  ]
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Resolves all 25 open problems of Dagher (2020, hal-03267655) on neutrosophic ring theory via the splitting isomorphism R_n(I) ~= R^(n+1), including the full unit group classification of C(Z_n) and algebraic/integral element criteria.",
+    "prior_art": [
+      {
+        "source": "other",
+        "ref": "Dagher 2020 hal-03267655",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Answers all 25 open questions from Dagher (2020) on neutrosophic rings by splitting them into products of ordinary rings and classifying their unit groups.",
+    "why_it_matters": "Provides exact, machine-checked answers and counterexamples across the entire 25-problem list from Dagher (2020).",
+    "honest_size": "wall",
+    "honest_size_reason": "Verifies complete answers to all 25 open problems from Dagher (2020) in Lean 4.",
+    "if_scaled": "If adapted to module or ideal lattices over neutrosophic rings, this splitting approach could classify further structures in the same area.",
+    "limits": "Targets the commutative ring definitions in Dagher (2020); independent external peer review is pending."
+  }
 }
