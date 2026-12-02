@@ -17,5 +17,29 @@
     "https://arxiv.org/abs/1803.06194",
     "https://doi.org/10.1016/j.cam.2018.09.045",
     "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21756/projection-factorization-criterion"
-  ]
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "mathlib",
+      "unsolved-science-catalog"
+    ],
+    "claim_delta": "Establishes an exact iff spectral solvability criterion and constructive Bezout-Euclidean lifting algorithm for Eq. (11) projection factorization in twisted dual algebras, dual quaternions, and dual split quaternions, correcting Example 8 of Li-Scharler-Schrocker (2019).",
+    "prior_art": [
+      {
+        "source": "arxiv",
+        "ref": "arXiv:1803.06194",
+        "relation": "weaker"
+      }
+    ]
+  },
+  "impact": {
+    "what": "Finds an exact test and step-by-step method to tell when dual-algebra polynomials can be lifted from a known factor, and fixes a sign error in a published example.",
+    "why_it_matters": "Helps robotics and kinematics researchers who use dual quaternion polynomials to design and factor rigid-body linkages.",
+    "honest_size": "wall",
+    "honest_size_reason": "Answers the Section 6.5 open question of Li, Scharler & Schrocker (2019) with an iff criterion and explicit counterexamples.",
+    "if_scaled": "If integrated into symbolic kinematics software, this criterion could automate exact linkage synthesis and detect impossible factorizations early.",
+    "limits": "Covers the dual-algebra lifting criterion and matrix obstructions in Section 6.5; independent external peer review is pending."
+  }
 }
