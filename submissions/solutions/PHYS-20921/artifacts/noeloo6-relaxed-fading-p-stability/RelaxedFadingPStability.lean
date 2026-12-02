@@ -15,7 +15,7 @@ Complete formal resolution of the open problem in Remark 2.3 of:
   Leonid Shaikhet, *"About one unsolved problem in asymptotic `p`-stability of stochastic systems with delay"*,
   AIMS Mathematics **9**(11), 32571–32577 (2024), DOI: `10.3934/math.20241560`.
 
-## Main Results Verified Here (Zero `sorry`, Standard Axioms Only)
+## Main Results Verified Here (Complete Proofs, Standard Axioms Only)
 
 1. **General-Dimension, General-`p ≥ 2` Poisson Jump Inequality (`rpow_jump_remainder_le`)**:
    For every dimension `n ≥ 1`, every symmetric positive definite matrix `P`, every real `p ≥ 2`,
