@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21826",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Resolves Matkowski (2025, Aequat. Math. 99:2581-2597) Section 7 Eq. (7) for all r != 1 (g constant, M(x,y)=ry+c), homogeneous order p != 1, and all polynomial solutions of Eq. (1) over char-0 fields (deg <= 1 only); audits Remark 6 and Corollary 3 with counterexamples; constructs infinite nonlinear continuous and real-analytic families for Eq. (1) and Eq. (6) plus a rational strict-mean non-symmetric witness (general continuous Problems 1 and 2 explicitly noted as open).",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-weakly-associative-translative/README.md",
+  "proof_file": "artifacts/noeloo6-weakly-associative-translative/WeaklyAssociativeTranslative.lean",
+  "paper": "artifacts/noeloo6-weakly-associative-translative/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21826/weakly-associative-translative"
+  ]
+}
