@@ -35,7 +35,7 @@
   },
   "impact": {
     "what": "Disproves a 2008 semigroup open problem by showing the polycyclic inverse monoid P_2 has infinitely many cyclic right acts with no Condition (P)-cover.",
-    "why_it_matters": "Answers a published question in semigroup homological classification and shows that inverse monoids need not admit (P)-covers for all cyclic acts.",
+    "why_it_matters": "Answers a published question in semigroup homological classification and shows that inverse monoids need not possess (P)-covers for all cyclic acts.",
     "honest_size": "wall",
     "honest_size_reason": "Gives a complete negative answer to Open Problem 2 of Mahmoudi-Renshaw (2008) / Qiao-Wei (2014) in Lean 4.",
     "if_scaled": "If applied to other inverse monoids, this obstruction test could help classify exactly which monoids have (P)-covers for all cyclic acts.",

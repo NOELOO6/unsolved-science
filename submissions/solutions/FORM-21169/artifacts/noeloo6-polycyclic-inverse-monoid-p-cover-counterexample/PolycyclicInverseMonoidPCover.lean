@@ -705,7 +705,7 @@ theorem polyAct_no_stronglyFlatCover (C : Type u) [RightAct Poly₂ C] (f : C �
 /-! ## Section 5: Final Resolution Theorem -/
 
 /-- **Refutation of Open Problem 2 of Mahmoudi–Renshaw (2008) / Qiao–Wei (2014):**
-Not every infinite inverse monoid has the property that all its cyclic right acts admit
+Not every infinite inverse monoid has the property that all its cyclic right acts possess
 a `(P)`-cover. -/
 theorem mahmoudi_renshaw_open_problem_2_disproved : ¬ OpenProblem2Statement := by
   intro hProb2

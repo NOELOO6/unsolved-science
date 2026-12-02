@@ -54,7 +54,7 @@ with projection $\pi(0) = 0$, $\pi(u, v) = v$, canonical section $\iota(0) = 0$,
 
 ### 2.3. Direct Proof That $A$ Admits No $(P)$-Cover
 
-We prove directly from the definitions (without relying on Mahmoudi–Renshaw's criterion as a black box) that no right $P_2$-act $C$ satisfying Condition $(P)$ can admit a cover $f : C \to A$:
+We prove directly from the definitions (without relying on Mahmoudi–Renshaw's criterion as a black box) that no right $P_2$-act $C$ satisfying Condition $(P)$ can possess a cover $f : C \to A$:
 
 1. **Coessential generation:** Pick $c_0 \in C$ with $f(c_0) = a_0$. For any $t \in T$ (i.e., $a_0 \cdot t = a_0$), the subact $B_t := (c_0 \cdot t) \cdot P_2 \subseteq C$ maps onto $A$ because $f((c_0 \cdot t) \cdot \iota(a)) = (a_0 \cdot t) \cdot \iota(a) = a_0 \cdot \iota(a) = a$. Since $f$ is a cover, $B_t = C$ for every $t \in T$.
 2. **Cyclicity of $C$ and two distinct-head stabilizers:** Taking $t = 1$ gives $C = c_0 \cdot P_2$. Taking $x = (\mathsf{false}, \varepsilon) \in T$ and $y = (\mathsf{true}, \varepsilon) \in T$ gives $c_0 \in B_x$ and $c_0 \in B_y$, so there exist $s_x, s_y \in P_2$ such that $r_1 := x s_x$ and $r_2 := y s_y$ satisfy $c_0 \cdot r_1 = c_0$ and $c_0 \cdot r_2 = c_0$. Applying $f$ places $r_1, r_2 \in T$, and multiplying out $x s_x$ and $y s_y$ yields
@@ -74,7 +74,7 @@ In rank $n = 1$, the bicyclic monoid $P_1$ has the analogous stabilizer $T_1 = \
 
 ## 3. Limitations and Scope
 
-- **Scope within Qiao–Wei (2014) and Mahmoudi–Renshaw (2008):** The present work resolves **Open Problem 2** of Mahmoudi–Renshaw (2008) / Qiao–Wei (2014, p. 1021) in the negative. Open Problems 1 and 5 of Mahmoudi–Renshaw (2008) were already answered by Qiao–Wei (2012, 2014) in the source paper itself. The broader program of characterizing *which* infinite inverse monoids have the property that all cyclic acts admit $(P)$-covers (beyond the sufficient conditions of Qiao–Wei Proposition 2.17 and Theorem 2.21, or the rank-1 bicyclic case) remains an interesting open direction.
+- **Scope within Qiao–Wei (2014) and Mahmoudi–Renshaw (2008):** The present work resolves **Open Problem 2** of Mahmoudi–Renshaw (2008) / Qiao–Wei (2014, p. 1021) in the negative. Open Problems 1 and 5 of Mahmoudi–Renshaw (2008) were already answered by Qiao–Wei (2012, 2014) in the source paper itself. The broader program of characterizing *which* infinite inverse monoids have the property that all cyclic acts possess $(P)$-covers (beyond the sufficient conditions of Qiao–Wei Proposition 2.17 and Theorem 2.21, or the rank-1 bicyclic case) remains an interesting open direction.
 - **Universe formulation:** `polyAct_no_PCover` and `polyAct_no_coessential_PCover` rule out $(P)$-covers `C : Type u` in **every** Lean universe `u`, while the summary statement `OpenProblem2Statement` is stated at `Type` (matching standard ZFC set-sized monoids and acts).
 - **Computational verification script:** `check.py` exhaustively verifies the monoid, inverse-monoid, act, stabilizer, and suffix-commutativity obstruction axioms on bounded word lengths; the unbounded, all-words, all-acts theorem is proved deductively in Lean 4.
 
