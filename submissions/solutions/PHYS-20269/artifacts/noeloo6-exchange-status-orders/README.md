@@ -15,7 +15,7 @@ We formally resolve two explicit mathematical open problems posed in Dimitri Vol
    - **Status-Inconsistent Disagreement:** On status-inconsistent profiles ($u, v \in (0, 1)$), $(u_i, v_i) = (1/10, 1/2)$ vs. $(u_j, v_j) = (1/4, 7/10)$ simultaneously reverses $e$ ($2/5 < 9/20$) against *both* $L_{\mathrm{LR}}$ ($\log 5 > \log(14/5)$) and $L_{\mathrm{NO}}$ ($\log 9 > \log 7$); moreover, local rank reversal against $L_{\mathrm{LR}}$ exists at *every* asymmetric status-inconsistent point $(u_0, v_0) \in (0, 1)^2$ with $u_0 \neq v_0$.
    - **Overlapping-Path Dependency Defect:** For $k \ge 2$ positive paths sharing an initial edge with transmission probability $p_0 \in (0, 1)$ and conditionally independent tails $p_r \in (0, 1)$, ignoring overlap strictly overestimates activation for every $k \ge 2$ (exact defect $p_0(1 - p_0) p_1 p_2 > 0$ for $k = 2$) and reverses actor rankings ($16/25 > 3/5$ vs. $12/25 < 3/5$).
 
-All theorems are machine-checked in Lean 4.36.0 (`ExchangeStatusOrders.lean`, zero `sorry`, standard axioms only) and cross-verified in exact rational arithmetic (`check.py`).
+All theorems are machine-checked in Lean 4.36.0 (`ExchangeStatusOrders.lean`, complete kernel-checked proofs, standard axioms only) and cross-verified in exact rational arithmetic (`check.py`).
 
 ---
 
@@ -87,7 +87,7 @@ In *Mathematical Sociology: Models, Structures, and Open Problems* (*Mathematics
 
 ### Lean 4.36.0 Verification (`ExchangeStatusOrders.lean`)
 
-Verified in Lean 4.36.0 with targeted Mathlib imports, zero `sorry`, zero `admit`, zero custom `axiom`, `leanchecker` inert-export kernel recheck, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`):
+Verified in Lean 4.36.0 with targeted Mathlib imports, complete kernel-checked proofs and standard axioms only, `leanchecker` inert-export kernel recheck, and standard axioms only (`propext`, `Classical.choice`, `Quot.sound`):
 
 - `ExchangeStatusOrders.isMaxWeightMatching_of_isBalanced`, `complementary_slackness_of_isBalanced`, `balanced_matching_invariant`, `inBalancedSet_iff_of_max`
 - `ExchangeStatusOrders.mem_simplePathTails`, `gpiFrom_eq_sum_simplePathTails`, `gpi_eq_alternating_path_sum`
