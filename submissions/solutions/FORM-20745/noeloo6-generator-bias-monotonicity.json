@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20745",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Addresses Question 1 of Crestani & Lucchini (2015, IJGT 4(2):49-67) on monotonicity of generator bias beta_t(G): proves beta_{t1}(G) <= beta_{t2}(G) (and monotonicity of every convex f-divergence) for all finite nilpotent and finitely generated pronilpotent groups via explicit doubly stochastic Markov kernels; proves coprime direct-product closure, Frattini invariance, and strict monotonicity for Frobenius groups C_{p^a} rtimes C_q and Sym(4); and proves exact combinatorial barrier theorems (K_4 + K_{3,3} and pointed H_m) showing pure set-system methods cannot settle arbitrary finite groups.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-generator-bias-monotonicity/README.md",
+  "proof_file": "artifacts/noeloo6-generator-bias-monotonicity/GeneratorBiasMonotonicity.lean",
+  "paper": "artifacts/noeloo6-generator-bias-monotonicity/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-20745/generator-bias-monotonicity"
+  ]
+}
