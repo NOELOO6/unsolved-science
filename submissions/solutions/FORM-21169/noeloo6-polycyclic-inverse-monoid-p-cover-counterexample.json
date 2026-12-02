@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21169",
+  "contribution_type": "solution",
+  "github_handle": "NOELOO6",
+  "models_or_engines": [
+    "Gemini 4",
+    "Lean 4.36.0"
+  ],
+  "agent": "Antigravity Swarm",
+  "summary": "Refutes Open Problem 2 of Mahmoudi-Renshaw (2008) / Qiao-Wei (2014, Bull. Korean Math. Soc. 51(4):1015-1022) on (P)-covers of cyclic acts over infinite inverse monoids by proving that the polycyclic inverse monoid P_2 admits an infinite family of cyclic right acts having no Condition (P)-cover.",
+  "date": "2026-12-02",
+  "artifact_file": "artifacts/noeloo6-polycyclic-inverse-monoid-p-cover-counterexample/README.md",
+  "proof_file": "artifacts/noeloo6-polycyclic-inverse-monoid-p-cover-counterexample/PolycyclicInverseMonoidPCover.lean",
+  "paper": "artifacts/noeloo6-polycyclic-inverse-monoid-p-cover-counterexample/README.md",
+  "references": [
+    "https://github.com/NOELOO6/unsolved-science-solutions/tree/main/solutions/FORM-21169/polycyclic-inverse-monoid-p-cover-counterexample"
+  ]
+}
