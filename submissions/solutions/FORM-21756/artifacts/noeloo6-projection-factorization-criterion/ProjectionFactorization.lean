@@ -811,7 +811,7 @@ lemma isCoprime_list_prod_right {R : Type*} [CommRing R] {x : R} :
 /-- **Theorem B (General Constructive Sufficiency & Unique Lifting for Eq. (11))**:
 Over ANY commutative ring `k`, ANY nontrivial associative `k`-algebra `D`, and ANY
 `k`-algebra endomorphism `α : D →ₐ[k] D` (covering untwisted `𝔻ℍ`, `𝔻𝕊`, `M_m(k)[ε]`
-as well as grade-involution twisted `Cl_{(p,q,1)}`), if the primal roots `as` admit
+as well as grade-involution twisted `Cl_{(p,q,1)}`), if the primal roots `as` possess
 pairwise coprime central annihilating polynomials `ms` in `k[X]`, then the projection
 lifting operator `liftingList α.toRingHom as` is **bijective**: every dual perturbation
 `B` of degree `< as.length` yields a unique lifted factorization in `(D_α[ε])[X]`. -/
